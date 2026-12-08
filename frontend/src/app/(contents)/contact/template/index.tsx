@@ -45,11 +45,9 @@ const ContactTemplate = () => {
     }
 
     const fields = [
-        ['name', 'お名前', 'text', 'name', true],
-        ['email', 'メールアドレス', 'email', 'email', true],
-        ['company', '会社名', 'text', 'organization', false],
-        ['phoneNumber', '電話番号(-を入れずに入力)', 'tel', 'tel', false],
-        ['content', 'お問い合わせ内容', 'textarea', 'off', true],
+        ['name', 'お名前', 'text', 'name'],
+        ['email', 'メールアドレス', 'email', 'email'],
+        ['content', 'お問い合わせ内容', 'textarea', 'off'],
     ] as const
     return (
         <section className={styles['page']}>
@@ -64,20 +62,20 @@ const ContactTemplate = () => {
                 <>
                     <p>作品や色の組み合わせについて、ご質問をお送りください。</p>
                     <form noValidate onSubmit={handleSubmit(onSubmit)}>
-                        {fields.map(([id, label, type, autoComplete, required]) => {
+                        {fields.map(([id, label, type, autoComplete]) => {
                             const message = errors[id]?.message
                             const props = {
                                 ...register(id),
                                 id,
                                 autoComplete,
-                                required,
+                                required: true,
                                 'aria-invalid': !!message,
                                 'aria-describedby': message ? id + '-error' : undefined,
                             }
                             return (
                                 <div data-reveal="" key={id}>
                                     <label htmlFor={id}>{label}</label>
-                                    <small>{required ? '（必須）' : '（任意）'}</small>
+                                    <small>（必須）</small>
                                     {type === 'textarea' ? <textarea {...props} maxLength={2000} rows={6} /> : <input {...props} type={type} />}
                                     {message && (
                                         <span id={id + '-error'} role="alert">
