@@ -5,7 +5,7 @@ import { getSalesSiteList } from '@/apis/salesSite'
 import { getSnsList } from '@/apis/sns'
 import About from '@/app/(contents)/about/page'
 
-import { fireEvent, render, screen, waitFor } from '../helpers'
+import { render, screen, waitFor } from '../helpers'
 
 // APIモック
 vi.mock('@/apis/creator')
@@ -57,7 +57,12 @@ describe('About Page Integration Test', () => {
         // コンポーネントをレンダリング
         render(await About())
 
-        expect(screen.getAllByText(/^(Story|Concept|Profile|Relation|Link)$/).map((title) => title.textContent)).toEqual(['Story', 'Concept', 'Link'])
+        expect(screen.getAllByRole('heading', { level: 2 }).map((el) => el.textContent)).toEqual([
+            'とこりりのはじまり',
+            'マクラメ編みの繊細さ',
+            'オシャレなだけじゃない＋α',
+            '販売先・SNS',
+        ])
 
         // 販売サイトの表示を確認
         await waitFor(() => {
@@ -72,16 +77,14 @@ describe('About Page Integration Test', () => {
             expect(screen.getByText('Instagram')).toBeInTheDocument()
         })
 
-        const open = vi.spyOn(window, 'open').mockReturnValue(null)
-        try {
-            fireEvent.click(screen.getByText('Instagram'))
-            fireEvent.click(screen.getByText('Creema'))
-            fireEvent.click(screen.getByText('Mercari Shops'))
-            expect(open).toHaveBeenNthCalledWith(1, 'https://www.instagram.com/tocoriri/', '_blank', 'noopener')
-            expect(open).toHaveBeenNthCalledWith(2, 'https://www.creema.jp/c/tku_accessory/item/onsale', '_blank', 'noopener')
-            expect(open).toHaveBeenNthCalledWith(3, 'https://mercari-shops.com/shops/jzQWRyiKK67Q4FR5q75PMZ', '_blank', 'noopener')
-        } finally {
-            open.mockRestore()
+        for (const [name, href] of [
+            ['Instagram', 'https://www.instagram.com/tocoriri/'],
+            ['Creema', 'https://www.creema.jp/c/tku_accessory/item/onsale'],
+            ['Mercari Shops', 'https://mercari-shops.com/shops/jzQWRyiKK67Q4FR5q75PMZ'],
+        ]) {
+            const link = screen.getByRole('link', { name })
+            expect(link).toHaveAttribute('href', href)
+            expect(link).toHaveAttribute('target', '_blank')
         }
     })
 

@@ -1,135 +1,74 @@
-.container {
-    .content {
+.about {
+    max-width: 720px;
+    margin: auto;
+    h1,
+    h2 {
+        font-weight: 400;
+        line-height: 1.7;
+        letter-spacing: 0.09em;
+    }
+    h1 {
+        font-size: clamp(24px, 3vw, 36px);
+        margin-bottom: 1.3em;
+    }
+    h2 {
+        font-size: clamp(18px, 2.4vw, 24px);
+        margin: 2.4em 0 1em;
+    }
+    p {
+        line-height: 2.15;
+        margin: 1em 0;
+        font-size: clamp(14px, 1.5vw, 16px);
+    }
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    section {
+        border-top: 1px solid #dacec1;
+        margin: 46px 0;
+    }
+    ul {
         display: flex;
-
-        @include media(md) {
-            display: block;
+        flex-wrap: wrap;
+        gap: 0 2em;
+        list-style: none;
+        padding: 0;
+    }
+    a {
+        color: inherit;
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        gap: 12px;
+    }
+    nav {
+        font-size: 12px;
+        color: #755f4f;
+    }
+    nav a {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .action {
+        margin-top: 22px;
+        min-height: 56px;
+        padding: 0 36px;
+        gap: 32px;
+        background: #594536;
+        color: #fffdf9;
+        letter-spacing: 0.12em;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        a span {
+            transition: transform 0.35s;
         }
-
-        &.relation {
-            @include media(md) {
-                display: flex;
-            }
-
-            @include media(sm) {
-                display: block;
-            }
-
-            .column {
-                &:nth-child(2) {
-                    @include media(md) {
-                        margin-top: 0;
-                    }
-                }
-
-                &:nth-child(2) {
-                    @include media(sm) {
-                        margin-top: 48px;
-                    }
-                }
-
-                @include media(sm) {
-                    width: 100%;
-                }
-            }
+        a:hover span {
+            transform: translate(3px, -3px);
         }
-
-        .column {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 50%;
-
-            &:nth-child(2) {
-                @include media(md) {
-                    margin-top: 48px;
-                }
-            }
-
-            @include media(md) {
-                width: 100%;
-            }
-
-            .image {
-                position: relative;
-                border-radius: 12px;
-                width: 564px;
-                height: 564px;
-
-                @include media(lg) {
-                    width: 45vw;
-                    height: 45vw;
-                }
-
-                @include media(md) {
-                    width: 80vw;
-                    height: 80vw;
-                }
-
-                &.small {
-                    width: 550px;
-                    height: 420px;
-
-                    @include media(lg) {
-                        width: 44vw;
-                        height: 34vw;
-                    }
-
-                    @include media(md) {
-                        width: 76vw;
-                        height: 56vw;
-                    }
-                }
-            }
-
-            .sub-title {
-                color: $black-text-color;
-                font-size: $font-xlarge;
-                text-align: center;
-                margin: 24px 0;
-            }
-
-            .message {
-                line-height: 32px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-
-                @include media(sm) {
-                    font-size: $font-medium;
-                }
-            }
-
-            .site {
-                font-size: 32px;
-                text-align: center;
-                margin-bottom: 48px;
-            }
-
-            .button-area {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                align-items: center;
-                gap: 24px;
-
-                .sns-icon {
-                    text-align: center;
-                    height: 14px;
-                    margin-bottom: 6px;
-                }
-
-                .sns-name {
-                    font-size: $font-medium;
-                }
-
-                .sales-site-name {
-                    max-width: 76px;
-                    font-size: $font-normal;
-                    line-height: 1.25;
-                    text-align: center;
-                }
-            }
+        .action:hover span {
+            transform: translate(5px);
         }
     }
 }
