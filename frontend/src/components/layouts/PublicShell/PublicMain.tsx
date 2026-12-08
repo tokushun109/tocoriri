@@ -10,7 +10,6 @@ export const PublicMain = ({ children }: { children: React.ReactNode }) => {
         const main = ref.current
         if (!main || !main.animate || !window.matchMedia) return
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-        if (reduced.matches) return
         const running = new Set<Animation>()
         const enter = (node: Element, scroll = false, delay = 0) => {
             if (node.matches(':focus-within') || reduced.matches) return
@@ -55,15 +54,17 @@ export const PublicMain = ({ children }: { children: React.ReactNode }) => {
             })
             additions.observe(main, { childList: true, subtree: true })
         }
-        const stop = () => {
+        // 軽減中も通過済みの要素を記録し、解除後は未表示の要素だけを動かす。
+        const cancelRunning = () => running.forEach((animation) => animation.cancel())
+        const onMotionChange = () => {
+            if (reduced.matches) cancelRunning()
+        }
+        reduced.addEventListener('change', onMotionChange)
+        return () => {
             observer?.disconnect()
             additions?.disconnect()
-            running.forEach((animation) => animation.cancel())
-        }
-        reduced.addEventListener('change', stop)
-        return () => {
-            stop()
-            reduced.removeEventListener('change', stop)
+            cancelRunning()
+            reduced.removeEventListener('change', onMotionChange)
         }
     }, [path])
     return <main ref={ref}>{children}</main>

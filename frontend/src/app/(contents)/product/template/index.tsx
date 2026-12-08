@@ -33,7 +33,17 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
         mobile.addEventListener('change', update)
         return () => mobile.removeEventListener('change', update)
     }, [])
-    const { activeCount, failed, isFetchingProducts, loadingCategoryUUIDs, onClickMore, onSelect, visibleProductsByCategory } = useProductTemplate({
+    const {
+        activeCount,
+        categoryRef,
+        targetRef,
+        failed,
+        isFetchingProducts,
+        loadingCategoryUUIDs,
+        onClickMore,
+        onSelect,
+        visibleProductsByCategory,
+    } = useProductTemplate({
         initialProductsByCategory,
     })
 
@@ -54,12 +64,7 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
                     {fields.map(([key, label, options]) => (
                         <label key={key}>
                             {label}
-                            <select
-                                onChange={(e) => {
-                                    const selected = options.find((o) => o.uuid === e.target.value)
-                                    onSelect(selected ? { label: selected.name, value: selected.uuid } : undefined, key)
-                                }}
-                            >
+                            <select onChange={onSelect} ref={key === 'category' ? categoryRef : targetRef}>
                                 <option value="all">すべて</option>
                                 {options.map((o) => (
                                     <option key={o.uuid} value={o.uuid}>
