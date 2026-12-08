@@ -10,3 +10,5 @@ export const Mobile: StoryObj<typeof ProductTemplate> = {
     globals: { viewport: { value: 'mobile1' } },
     args: { categories: [{ uuid: 'bracelet', name: 'ブレスレット' }], targets: [{ uuid: 'women', name: 'レディース' }], productsByCategory: [] },
 }
+
+export const WithFilters: StoryObj<typeof ProductTemplate> = { ...Mobile, globals: { viewport: { value: 'desktop' } } }

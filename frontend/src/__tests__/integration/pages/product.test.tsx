@@ -47,7 +47,7 @@ describe('Product Page Integration Test', () => {
         mockGetTargets.mockResolvedValue([{ uuid: 'women', name: 'レディース' }])
         mockGetProductsByCategory.mockResolvedValue([])
         render(await Product())
-        const toggle = screen.getByText('絞り込み', { selector: 'summary' })
+        const toggle = screen.getByText('絞り込み').closest('summary')!
         expect(toggle.closest('details')).not.toHaveAttribute('open')
         fireEvent.click(toggle)
         expect(toggle.closest('details')).toHaveAttribute('open')

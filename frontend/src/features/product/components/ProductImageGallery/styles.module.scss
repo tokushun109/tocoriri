@@ -1,10 +1,15 @@
+.album {
+    min-width: 0;
+}
 .frame {
     position: relative;
-    aspect-ratio: 4/5;
+    aspect-ratio: 1;
     display: grid;
     place-items: center;
     transform-origin: top left;
     background: #f6f0e9;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
     img {
         object-fit: contain;
     }
@@ -14,23 +19,101 @@
         }
     }
 }
-.options {
+.navigator {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 16px 2px 0;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 0;
     button {
-        width: 58px;
-        height: 58px;
+        width: 46px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        &::before {
+            content: '';
+            width: 29px;
+            height: 8px;
+            clip-path: polygon(0 86%, 91% 86%, 70% 14%, 76% 14%, 100% 88%, 100% 100%, 0 100%);
+            background: currentColor;
+            transform: translateY(-3px);
+        }
+        &:first-child::before {
+            transform: translateY(-3px) scaleX(-1);
+        }
+        &:hover {
+            color: #9b7155;
+        }
+    }
+}
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font: 15px/1 var(--roman, serif);
+    color: #806855;
+    letter-spacing: 0.11em;
+    > :first-child {
+        color: var(--ink);
+    }
+}
+.separator {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.track {
+    height: 1px;
+    width: 64px;
+    background: #dfd3c6;
+    span:last-child {
+        display: block;
+        height: 100%;
+        background: #967251;
+        @media (prefers-reduced-motion: no-preference) {
+            transition: width 0.4s;
+        }
+    }
+}
+.options {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(6px, 1vw, 12px);
+    margin: 0 3px;
+    button {
         position: relative;
+        aspect-ratio: 1;
+        min-width: 0;
         background: #f5efe8;
         img {
             object-fit: cover;
         }
-        &[aria-pressed='true'] {
-            outline: 1px solid #907461;
-            outline-offset: 2px;
+        &[aria-pressed='true']::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border: 1px solid #a28266;
         }
+        &:hover {
+            opacity: 0.82;
+        }
+    }
+}
+@media (max-width: 640px) {
+    .navigator {
+        margin: 3px 5.5%;
+    }
+    .options {
+        margin: 0 5.5%;
+        gap: clamp(5px, 1.6vw, 10px);
+    }
+}
+@media (max-width: 345px) {
+    .options {
+        margin: 0 4%;
+        gap: 5px;
     }
 }
 @keyframes show {

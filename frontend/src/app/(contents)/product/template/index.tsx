@@ -52,53 +52,65 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
         ['target', '対象', targets],
     ] as const
     return (
-        <div className={styles['catalog']}>
-            <h1>作品一覧</h1>
-            <p>天然石の色や、手元に着けたときの雰囲気から。</p>
-            <details ref={filters} suppressHydrationWarning>
-                <summary aria-controls="product-filters" className={styles['toggle']}>
-                    <Tune fontSize="small" />
-                    絞り込み{activeCount > 0 && <span>{activeCount}件適用中</span>}
-                </summary>
-                <div className={styles['filters']} id="product-filters">
-                    {fields.map(([key, label, options]) => (
-                        <label key={key}>
-                            {label}
-                            <select onChange={onSelect} ref={key === 'category' ? categoryRef : targetRef}>
-                                <option value="all">すべて</option>
-                                {options.map((o) => (
-                                    <option key={o.uuid} value={o.uuid}>
-                                        {o.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
+        <div className={styles['catalog']} data-full-width="">
+            <div className={styles['ribbon']}>
+                <h1>作品一覧</h1>
+
+                <details ref={filters} suppressHydrationWarning>
+                    <summary aria-controls="product-filters" className={styles['toggle']}>
+                        <Tune fontSize="small" />
+                        <span className={styles['visually-hidden']}>絞り込み</span>
+                        {activeCount > 0 && (
+                            <>
+                                <span aria-hidden="true" className={styles['badge']}>
+                                    {activeCount}
+                                </span>
+                                <span className={styles['visually-hidden']}>{activeCount}件適用中</span>
+                            </>
+                        )}
+                    </summary>
+                    <div className={styles['filters']} id="product-filters">
+                        {fields.map(([key, label, options]) => (
+                            <label key={key}>
+                                {label}
+                                <select onChange={onSelect} ref={key === 'category' ? categoryRef : targetRef}>
+                                    <option value="all">すべて</option>
+                                    {options.map((o) => (
+                                        <option key={o.uuid} value={o.uuid}>
+                                            {o.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                        ))}
+                    </div>
+                </details>
+            </div>
+            <div className={styles['shelf']}>
+                <p role="status">
+                    {isFetchingProducts
+                        ? '読み込み中…'
+                        : failed
+                          ? '作品を取得できませんでした。条件を選び直してください。'
+                          : !visibleProductsByCategory.length
+                            ? '条件に合う作品が見つかりませんでした。'
+                            : ''}
+                </p>
+                {!failed &&
+                    !isFetchingProducts &&
+                    visibleProductsByCategory.map((v) => (
+                        <ProductsByCategoryDisplay
+                            hasMore={v.pageInfo.hasMore}
+                            isLoadingMore={loadingCategoryUUIDs.includes(v.category.uuid)}
+                            key={v.category.uuid}
+                            onClickMoreButton={() => onClickMore(v.category.uuid)}
+                            productsByCategory={v}
+                        />
                     ))}
-                </div>
-            </details>
-            <p role="status">
-                {isFetchingProducts
-                    ? '読み込み中…'
-                    : failed
-                      ? '作品を取得できませんでした。条件を選び直してください。'
-                      : !visibleProductsByCategory.length
-                        ? '条件に合う作品が見つかりませんでした。'
-                        : ''}
-            </p>
-            {!failed &&
-                !isFetchingProducts &&
-                visibleProductsByCategory.map((v) => (
-                    <ProductsByCategoryDisplay
-                        hasMore={v.pageInfo.hasMore}
-                        isLoadingMore={loadingCategoryUUIDs.includes(v.category.uuid)}
-                        key={v.category.uuid}
-                        onClickMoreButton={() => onClickMore(v.category.uuid)}
-                        productsByCategory={v}
-                    />
-                ))}
-            <nav aria-label="パンくず">
-                <Link href="/">トップ</Link> / 作品一覧
-            </nav>
+                <nav aria-label="パンくず">
+                    <Link href="/">トップ</Link> / 作品一覧
+                </nav>
+            </div>
         </div>
     )
 }
