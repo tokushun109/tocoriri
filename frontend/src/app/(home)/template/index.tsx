@@ -25,16 +25,17 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
         <>
             <div className={styles['hero']}>
                 <Photo
-                    alt="アイボリーのニットの袖口に、淡いピンクと緑の天然石のブレスレット"
+                    alt="耳に髪をかけた手元に、水色の天然石をあしらった小福の彩り"
                     fallback={null}
                     fill
                     priority
-                    sizes="(max-width: 640px) 220vw, 100vw"
                     src="/image/renewal/wrist.webp"
+                    unoptimized
                 />
                 <div>
                     <Strand />
                     <h1>好きも、大切も、編み込んで</h1>
+                    <p>いつもの装いに、天然石と手編みのアクセサリー。</p>
                     <Link className={styles['action']} href="/product">
                         作品を見る
                     </Link>
@@ -71,11 +72,11 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
             </section>
             <section className={styles['story']} data-reveal="">
                 <Image
-                    alt="生成りの糸に淡いピンクと緑の石を並べた編みかけのブレスレット"
-                    height={1024}
+                    alt="小さな容器に色ごとに分けた天然石"
+                    height={1800}
                     sizes="(max-width: 640px) 100vw, 48vw"
-                    src="/image/renewal/handwork.webp"
-                    width={1536}
+                    src="/image/renewal/beads.webp"
+                    width={1800}
                 />
                 <div>
                     <Strand />

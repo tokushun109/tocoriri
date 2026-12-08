@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="720" viewBox="0 0 240 720" fill="none">
+<g transform="translate(240 0) scale(-1 1)">
+ <defs><linearGradient id="silk" x2=".95" y2=".22"><stop stop-color="#87adac" stop-opacity=".48"/><stop offset=".54" stop-color="#a2babe" stop-opacity=".21"/><stop offset="1" stop-color="#c3a582" stop-opacity=".29"/></linearGradient>
+ <path id="line" d="M-15 54C73 116 207 159 143 269S-10 335 41 470Q88 560-19 646"/>
+ </defs>
+ <g stroke="url(#silk)" stroke-width="1.1">
+  <use href="#line"/><use href="#line" transform="translate(-9 -2)"/><use href="#line" transform="translate(-19 -3)"/><use href="#line" transform="translate(-30 -3)"/><use href="#line" transform="translate(-43 0)"/><use href="#line" transform="translate(-57 7)"/><use href="#line" transform="translate(-73 18)"/><use href="#line" transform="translate(-91 32)"/><use href="#line" transform="translate(-113 49)"/>
+ </g>
+</g></svg>

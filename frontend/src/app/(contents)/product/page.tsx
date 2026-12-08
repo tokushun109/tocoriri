@@ -5,28 +5,18 @@ import { getProductsByCategory } from '@/apis/product'
 import { getTargets } from '@/apis/target'
 import ProductTemplate from '@/app/(contents)/product/template'
 import { INITIAL_CATEGORY_PRODUCT_LIMIT } from '@/features/product/constants'
+import { getShareMetadata } from '@/features/site/shareMetadata'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
     const title = '商品一覧 | とこりり'
     const description = 'とこりりの商品一覧ページです。'
-    const image = '/image/about/story.jpg'
     return {
+        ...getShareMetadata('/product'),
         metadataBase: new URL(process.env.DOMAIN_URL || ''),
         title,
         description,
-        openGraph: {
-            title,
-            description,
-            type: 'article',
-            images: [image],
-        },
-        twitter: {
-            title,
-            description,
-            images: [image],
-        },
     }
 }
 

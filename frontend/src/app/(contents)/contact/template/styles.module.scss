@@ -35,11 +35,13 @@
         resize: vertical;
         &:focus {
             outline: none;
-            background: #f0e4d7;
+            border: 2px solid #ad927c;
+            padding: 11px 13px;
         }
         @media (forced-colors: active) {
             &:focus {
-                outline: 1px solid Highlight;
+                outline: 2px solid Highlight;
+                outline-offset: -2px;
             }
         }
         &[aria-invalid='true'] {

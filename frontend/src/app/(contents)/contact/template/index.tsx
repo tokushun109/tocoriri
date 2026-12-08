@@ -60,7 +60,7 @@ const ContactTemplate = () => {
                 </p>
             ) : (
                 <>
-                    <p>作品や色の組み合わせについて、ご質問をお送りください。</p>
+                    <p>お問い合わせ・ご意見・ご相談はこちらから</p>
                     <form noValidate onSubmit={handleSubmit(onSubmit)}>
                         {fields.map(([id, label, type, autoComplete]) => {
                             const message = errors[id]?.message

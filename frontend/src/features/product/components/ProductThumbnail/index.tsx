@@ -1,10 +1,11 @@
 'use client'
 import Link from 'next/link'
 
+import { IThumbnail } from '../../type'
 import { Photo } from '../Photo'
 import { rememberPhoto } from '../photoTransition'
 import styles from './styles.module.scss'
-import { IThumbnail } from '../../type'
+
 const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) => (
     <Link
         className={styles['tile']}

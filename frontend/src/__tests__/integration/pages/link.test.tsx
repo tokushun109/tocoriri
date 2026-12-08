@@ -17,7 +17,7 @@ describe('Link Page Integration Test', () => {
         expect(screen.getByRole('heading', { level: 1, name: '天然石と手編みのアクセサリー' })).toBeInTheDocument()
         expect(screen.getByRole('button', { name: 'メニューを開く' })).toBeInTheDocument()
         const footer = within(screen.getByRole('contentinfo'))
-        expect(screen.getByRole('img', { name: /水色の天然石/ })).toBeInTheDocument()
+        expect(screen.getByRole('img', { name: /シトリンとローズクォーツ.*双星の光/ })).toHaveAttribute('src', '/image/renewal/link.webp')
         expect(footer.queryByRole('link')).toBeNull()
         expect(footer.queryByRole('button')).toBeNull()
         expect(footer.getByText('© tocoriri')).toBeInTheDocument()
@@ -59,6 +59,9 @@ describe('Link Page Integration Test', () => {
         expect(metadata.metadataBase?.origin).toBe(domain)
         expect(metadata.description).toContain('お問い合わせフォーム')
         expect(metadata.alternates?.canonical).toBe('/link')
-        expect(metadata.openGraph).toMatchObject({ images: [{ url: '/image/link/bracelets.png' }] })
+        expect(metadata.openGraph).toMatchObject({
+            images: [{ height: 630, url: '/image/renewal/share/shops.jpg', width: 1200 }],
+            title: '販売先・SNS｜とこりり',
+        })
     })
 })

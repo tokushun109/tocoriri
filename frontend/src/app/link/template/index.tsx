@@ -15,9 +15,17 @@ type Props = {
 }
 
 const LinkTemplate = ({ shopLinks, socialLinks }: Props) => (
-    <>
+    <div className={styles['layout']}>
         <div className={styles['hero']}>
-            <Image alt="光を透かす水色の天然石と手編みのブレスレット" fill priority src="/image/renewal/link.webp" unoptimized />
+            <div className={styles['photo']}>
+                <Image
+                    alt="シトリンとローズクォーツを並べた生成りの手編みブレスレット「双星の光」"
+                    fill
+                    priority
+                    src="/image/renewal/link.webp"
+                    unoptimized
+                />
+            </div>
             <h1>{DESCRIPTION}</h1>
         </div>
         <div className={styles['panel']} data-page-copy="">
@@ -71,6 +79,6 @@ const LinkTemplate = ({ shopLinks, socialLinks }: Props) => (
                 )}
             </div>
         </div>
-    </>
+    </div>
 )
 export default LinkTemplate

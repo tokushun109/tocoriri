@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -16,7 +15,6 @@ export const MenuScreen = ({ onCloseClick }: { onCloseClick: () => void }) => {
     const path = usePathname()
     return (
         <nav aria-label="ページ一覧" className={styles['panel']}>
-            <Image alt="" className={styles['art']} height={625} src="/image/renewal/stills.webp" width={500} />
             <div>
                 {links.map(([href, label, en]) => (
                     <Link aria-current={path === href ? 'page' : undefined} href={href} key={href} onClick={onCloseClick}>
@@ -25,6 +23,11 @@ export const MenuScreen = ({ onCloseClick }: { onCloseClick: () => void }) => {
                     </Link>
                 ))}
             </div>
+            <span aria-hidden="true" className={styles['ornament']}>
+                <span />
+                <span />
+                <span />
+            </span>
         </nav>
     )
 }

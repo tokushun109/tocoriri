@@ -1,6 +1,5 @@
 .about {
-    --surface: var(--paper, #fffdf9);
-    background: var(--surface);
+    --surface: var(--paper, #fbfaf9);
     text-align: center;
     img {
         display: block;
@@ -56,14 +55,14 @@
     justify-content: flex-end;
     img {
         z-index: -2;
-        object-position: 42% 50%;
+        object-position: 50% 50%;
     }
     &::after {
         content: '';
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(transparent 50%, #fffdf954 65%, #fffdf9ec 88%, var(--surface));
+        background: linear-gradient(transparent 50%, #fbfaf954 65%, #fbfaf9ec 88%, var(--surface));
     }
 }
 .intro {
@@ -81,7 +80,7 @@
         width: 81%;
         height: 72%;
         left: 0;
-        object-position: 50% 57%;
+        object-position: 50% 38%;
     }
     img + img {
         width: 49%;
@@ -92,7 +91,7 @@
         border: 6px solid var(--surface);
         border-right: 0;
         border-bottom: 0;
-        object-position: 61% 71%;
+        object-position: 50% 50%;
     }
 }
 .copy {
@@ -111,12 +110,12 @@
 }
 .wear {
     --stone: #aa815a;
-    background: #f7f2eb;
+    background: var(--silk-pattern, none), #f4f3f1;
     img {
         width: 100%;
         height: auto;
         aspect-ratio: 1.23;
-        object-position: 55% 53%;
+        object-position: 100% 42%;
     }
     .copy {
         padding-bottom: 48px;
@@ -154,12 +153,14 @@
 }
 @media (min-width: 768px) {
     .hero {
-        height: min(49vw, 760px);
+        width: min(58vw, 880px);
+        height: min(38vw, 570px);
+        margin-inline: auto;
         img {
-            object-position: 50% 53%;
+            object-position: 50% 68%;
         }
         &::after {
-            background: linear-gradient(transparent 55%, #fffdf9ca 85%, var(--surface));
+            background: linear-gradient(transparent 62%, #fbfaf9ca 89%, var(--surface));
         }
     }
     .intro {

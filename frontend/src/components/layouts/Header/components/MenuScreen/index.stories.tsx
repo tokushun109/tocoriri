@@ -21,3 +21,7 @@ export default meta
 type Story = StoryObj<typeof MenuScreen>
 
 export const Default: Story = {}
+
+export const About: Story = {
+    parameters: { nextjs: { navigation: { pathname: '/about' } } },
+}

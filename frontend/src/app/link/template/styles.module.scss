@@ -1,14 +1,22 @@
-.hero {
+.photo {
     position: relative;
-    height: clamp(298px, 85vw, 400px);
+    overflow: hidden;
+    height: 123vw;
+    mask-image: linear-gradient(#000 85%, transparent);
     img {
         object-fit: cover;
-        object-position: center 51%;
-        mask-image: linear-gradient(#000 66%, #000b 77%, #0003 90%, transparent);
+        object-position: center top;
+        transform-origin: 58% 81%;
+        transform: scale(1.16);
     }
+}
+.hero {
+    position: relative;
     h1 {
         position: absolute;
-        top: 108px;
+        @media (max-width: 767px) {
+            top: calc(68vw + 24px);
+        }
         width: 100%;
         text-align: center;
         font-size: 12px;
@@ -21,7 +29,7 @@
     --type: Didot, 'Bodoni 72', var(--roman);
     position: relative;
     width: var(--link-panel);
-    margin: -25px 0 0 auto;
+    margin: -14px 0 0 auto;
     padding-inline: max(9%, (100% - 480px) / 2);
     text-align: center;
     h2 {
@@ -79,9 +87,9 @@
     }
 }
 .shops {
-    border-top: 1px solid #dbcabb;
+    border-top: 1px solid var(--line, #dcd7d2);
     li {
-        border-bottom: 1px solid #dbcabb;
+        border-bottom: 1px solid var(--line, #dcd7d2);
         &:nth-child(2) {
             --stone: #abb385;
         }
@@ -96,7 +104,7 @@
         font: 23px/1.35 var(--type);
         letter-spacing: 0.055em;
         &:is(:hover, :focus-visible, :active) {
-            background: #f6efe6;
+            background: #f4f2ef;
             .arrow {
                 transform: translate(3px, -3px);
             }
@@ -160,7 +168,7 @@
     nav + nav {
         font: 16px var(--type);
         padding-left: 17px;
-        background: linear-gradient(#dbcabb, #dbcabb) left center / 1px 15px no-repeat;
+        background: linear-gradient(var(--line, #dcd7d2), var(--line, #dcd7d2)) left center / 1px 15px no-repeat;
     }
     a {
         gap: 7px;
@@ -174,22 +182,45 @@
     }
 }
 @media (min-width: 768px) {
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--link-panel);
+        min-height: 100svh;
+        align-items: center;
+    }
     .hero {
+        align-self: stretch;
+    }
+    .photo {
         position: absolute;
-        inset: 0 var(--link-panel) 0 0;
-        height: auto;
+        inset: 0;
+        height: min(100%, 87vw);
+        margin-block: auto;
+        mask-image: linear-gradient(90deg, #000 84%, #000000f0 90%, #000000b8 94%, #00000042 98%, transparent);
         img {
-            mask-image: linear-gradient(90deg, #000 74%, transparent);
+            object-position: 50% 60%;
+            transform: none;
         }
-        h1 {
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0 0 0 89%;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            mask-image: linear-gradient(90deg, transparent, #000 88%);
         }
     }
+    .hero h1 {
+        top: 0;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
     .panel {
-        padding: 96px max(5.61%, (51% - 480px) / 2) 0;
+        width: 100%;
+        margin: 0;
+        padding: 96px max(8%, (100% - 480px) / 2) 72px;
     }
     .strand i {
         background: radial-gradient(circle at 30% 15%, white, #94b6b1 48%, #6a8b8e);

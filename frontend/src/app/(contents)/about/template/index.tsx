@@ -6,7 +6,13 @@ import styles from './styles.module.scss'
 const AboutTemplate = () => (
     <article className={styles['about']} data-full-width="">
         <div className={styles['hero']}>
-            <Image alt="花のそばで色とりどりの天然石を選ぶ様子" fill priority sizes="100vw" src="/image/renewal/about-stones.webp" />
+            <Image
+                alt="黒とベージュの糸で仕立てた星屑のささやきのブレスレット2本"
+                fill
+                priority
+                sizes="(max-width: 767px) 100vw, (max-width: 1517px) 58vw, 880px"
+                src="/image/renewal/stones-pair.webp"
+            />
             <h1>とこりりについて</h1>
         </div>
         <section className={styles['intro']} data-reveal="">
@@ -30,18 +36,18 @@ const AboutTemplate = () => (
         <section className={styles['craft']}>
             <div className={styles['photos']} data-reveal="">
                 <Image
-                    alt="指先で天然石と糸を合わせていく様子"
-                    height={693}
+                    alt="指先で白い糸を編む手元"
+                    height={1652}
                     sizes="(max-width: 767px) 81vw, 41vw"
-                    src="/image/renewal/hands.webp"
-                    width={1040}
+                    src="/image/renewal/braid.webp"
+                    width={1652}
                 />
                 <Image
-                    alt="淡いピンクと若草色の天然石と編み目の細部"
-                    height={600}
+                    alt="小さな容器に色ごとに分けた天然石"
+                    height={1800}
                     sizes="(max-width: 767px) 49vw, 25vw"
-                    src="/image/renewal/handwork.webp"
-                    width={900}
+                    src="/image/renewal/beads.webp"
+                    width={1800}
                 />
             </div>
             <div className={styles['copy']} data-reveal="">
@@ -72,12 +78,12 @@ const AboutTemplate = () => (
         </section>
         <section className={styles['wear']}>
             <Image
-                alt="ニットの袖口からのぞく天然石のブレスレット"
+                alt="白と紫の花を生ける手もとに、同じ色の天然石をあしらったブレスレット"
                 data-reveal=""
-                height={787}
-                sizes="(max-width: 767px) 100vw, 50vw"
+                height={1254}
                 src="/image/renewal/about-wrist.webp"
-                width={1180}
+                unoptimized
+                width={1254}
             />
             <div className={styles['copy']} data-reveal="">
                 <h2>あなただけの、好きと大切。</h2>

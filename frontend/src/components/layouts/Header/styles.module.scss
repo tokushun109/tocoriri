@@ -8,19 +8,23 @@
     right: 0;
     width: var(--link-panel);
     z-index: 1;
-    background: linear-gradient(#fffcf488, transparent);
+    background: linear-gradient(
+        color-mix(in srgb, var(--paper) 87%, transparent),
+        color-mix(in srgb, var(--paper) 61%, transparent) 48%,
+        transparent
+    );
     .dialog {
         background: var(--paper);
     }
     > .bar {
-        height: 60px;
+        height: 52px;
         padding: 0 13px;
         .label {
             display: none;
         }
         .brand {
-            font-size: 36px;
-            transform: translateY(54px);
+            font-size: clamp(30px, 9vw, 36px);
+            transform: translateY(calc(68vw - 26px));
         }
         .trigger,
         .contact {
