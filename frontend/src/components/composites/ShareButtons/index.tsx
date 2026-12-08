@@ -20,15 +20,13 @@ export const ShareButtons = ({ url }: Props) => {
         return ''
     }
 
-    const shareUrl = getShareUrl()
-
     const handleXShare = () => {
-        const xShareUrl = `https://twitter.com/share?url=${encodeURIComponent(shareUrl)}`
+        const xShareUrl = `https://twitter.com/share?url=${encodeURIComponent(getShareUrl())}`
         window.open(xShareUrl, '_blank', 'nofollow')
     }
 
     const handleFacebookShare = () => {
-        const facebookShareUrl = `https://www.facebook.com/share.php?u=${encodeURIComponent(shareUrl)}`
+        const facebookShareUrl = `https://www.facebook.com/share.php?u=${encodeURIComponent(getShareUrl())}`
         window.open(facebookShareUrl, '_blank', 'nofollow,noopener')
     }
 
