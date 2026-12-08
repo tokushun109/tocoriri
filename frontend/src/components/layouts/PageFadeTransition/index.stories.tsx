@@ -45,3 +45,5 @@ export const WithComplexContent: Story = {
         ),
     },
 }
+
+export const Admin: Story = { parameters: { nextjs: { appDirectory: true, navigation: { pathname: '/admin/product' } } } }
