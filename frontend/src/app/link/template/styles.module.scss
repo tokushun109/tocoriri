@@ -1,81 +1,205 @@
-.page {
-    width: min(88%, 540px);
-    margin: clamp(44px, 6vw, 86px) auto clamp(72px, 10vw, 142px);
+.hero {
+    position: relative;
+    height: clamp(298px, 85vw, 400px);
+    img {
+        object-fit: cover;
+        object-position: center 51%;
+        mask-image: linear-gradient(#000 66%, #000b 77%, #0003 90%, transparent);
+    }
     h1 {
+        position: absolute;
+        top: 108px;
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
         font-weight: 400;
-        font-size: clamp(18px, 4.7vw, 30px);
-        letter-spacing: 0.08em;
+        letter-spacing: 0.13em;
         line-height: 1.7;
-        text-wrap: balance;
+    }
+}
+.panel {
+    --type: Didot, 'Bodoni 72', var(--roman);
+    position: relative;
+    width: var(--link-panel);
+    margin: -25px 0 0 auto;
+    padding-inline: max(9%, (100% - 480px) / 2);
+    text-align: center;
+    h2 {
+        font-size: 20px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 1.55;
     }
     p {
-        margin: 16px 0 32px;
-        color: #6b5748;
-        font-size: 14px;
-    }
-    ul {
-        list-style: none;
-        padding: 0;
+        color: #705849;
+        margin: 9px -5px 23px;
+        font-size: clamp(12px, 3.45vw, 14px);
+        line-height: 1.8;
+        letter-spacing: 0.035em;
+        text-wrap: balance;
     }
     a {
         color: inherit;
-        display: inline-flex;
-        min-height: 46px;
+        display: flex;
         align-items: center;
-        gap: 0.6em;
-        &::after {
-            content: '↗';
-            margin-left: 0.8em;
-            transition: transform 0.35s;
-        }
-        &:hover::after {
-            transform: translate(3px, -3px);
-        }
-        &[href='/contact']::after {
-            content: '→';
-        }
-        &[href='/contact']:hover::after {
-            transform: translateX(4px);
+        min-height: 44px;
+        transition:
+            background 0.32s,
+            transform 0.35s;
+        &:active {
+            transform: scale(0.975);
         }
     }
     svg {
-        vertical-align: middle;
+        transition: transform 0.44s var(--ease);
     }
 }
-.work-links {
-    display: grid;
-    gap: 14px;
-    margin-bottom: 32px;
-    li a {
-        width: 100%;
-        border: 1px solid #ae9883;
-        min-height: 60px;
+.strand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    height: 12px;
+    margin-bottom: 16px;
+    &::before,
+    &::after {
+        content: '';
+        width: 26px;
+        height: 1px;
+        background: #c8a47a;
+    }
+    i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 17%, #fff6e4, #d9997b 52%, #ab7860);
+        box-shadow:
+            11px 0 0 -2.5px #b58956,
+            -11px 0 0 -2.5px #b58956;
+    }
+}
+.shops {
+    border-top: 1px solid #dbcabb;
+    li {
+        border-bottom: 1px solid #dbcabb;
+        &:nth-child(2) {
+            --stone: #abb385;
+        }
+        &:nth-child(3) {
+            --stone: #93b6bf;
+        }
+    }
+    a {
+        min-height: 63px;
+        gap: 21px;
+        padding: 6px 6%;
+        font: 23px/1.35 var(--type);
+        letter-spacing: 0.055em;
+        &:is(:hover, :focus-visible, :active) {
+            background: #f6efe6;
+            .arrow {
+                transform: translate(3px, -3px);
+            }
+            .gem {
+                transform: rotate(35deg) scale(1.12);
+            }
+        }
+    }
+    .arrow {
+        color: #795941;
+        margin-left: auto;
+        font:
+            19px/1 'Hiragino Mincho ProN',
+            serif;
+        transition: transform 0.44s var(--ease);
+    }
+}
+.mercari {
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    span {
+        font: 20px var(--type);
+        letter-spacing: 0.045em;
+    }
+}
+.gem {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 28% 22%, #fffdf6 3%, transparent 28%),
+        conic-gradient(
+            from 32deg,
+            #fff8ec99,
+            transparent 10%,
+            #92684135 30%,
+            #fff7d9a6 42%,
+            transparent 52%,
+            #fff6ef80 66%,
+            transparent 80%,
+            #fff7e966
+        ),
+        var(--stone, #d19b8b);
+    box-shadow:
+        inset 0 -1px 3px #6d573545,
+        1px 2px 3px #75522c29;
+    transition: transform 0.5s;
+}
+.secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 21px;
+    color: #5d493c;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    nav + nav {
+        font: 16px var(--type);
+        padding-left: 17px;
+        background: linear-gradient(#dbcabb, #dbcabb) left center / 1px 15px no-repeat;
+    }
+    a {
+        gap: 7px;
         justify-content: center;
-        letter-spacing: 0.08em;
-        transition: background 0.35s;
-        &:hover {
-            background: #f6eee4;
+        &:is(:hover, :focus-visible, :active) svg {
+            transform: translateY(-2px) rotate(-8deg);
         }
     }
-    li:first-child a {
-        background: #594537;
-        color: #fffdf9;
-        &:hover {
-            background: #72594a;
-        }
+    svg {
+        font-size: 16px;
     }
 }
-.section-title {
-    position: absolute;
-    overflow: hidden;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    white-space: nowrap;
+@media (min-width: 768px) {
+    .hero {
+        position: absolute;
+        inset: 0 var(--link-panel) 0 0;
+        height: auto;
+        img {
+            mask-image: linear-gradient(90deg, #000 74%, transparent);
+        }
+        h1 {
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+    }
+    .panel {
+        padding: 96px max(5.61%, (51% - 480px) / 2) 0;
+    }
+    .strand i {
+        background: radial-gradient(circle at 30% 15%, white, #94b6b1 48%, #6a8b8e);
+    }
 }
 @media (prefers-reduced-motion: reduce) {
-    .page a,
-    .page a::after {
+    .panel a,
+    .shops .arrow,
+    .panel svg,
+    .gem {
         transition: none;
     }
 }

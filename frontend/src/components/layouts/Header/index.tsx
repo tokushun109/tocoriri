@@ -7,7 +7,7 @@ import { useRef } from 'react'
 import { MenuScreen } from './components/MenuScreen'
 import styles from './styles.module.scss'
 
-export const Header = ({ isDisabled = false }: { isDisabled?: boolean }) => {
+export const Header = ({ isDisabled = false, isLinkPage = false }: { isDisabled?: boolean; isLinkPage?: boolean }) => {
     const menu = useRef<HTMLDialogElement>(null)
     const close = () => menu.current?.close()
     const bar = (open: boolean) => (
@@ -36,7 +36,7 @@ export const Header = ({ isDisabled = false }: { isDisabled?: boolean }) => {
         </div>
     )
     return (
-        <header className={styles['header']}>
+        <header className={styles['header']} data-links={isLinkPage || undefined}>
             {bar(false)}
             {!isDisabled && (
                 <dialog

@@ -2,6 +2,44 @@
     color: var(--ink, #483c34);
     background: var(--paper, #fffdf9);
 }
+.header[data-links] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--link-panel);
+    z-index: 1;
+    background: linear-gradient(#fffcf488, transparent);
+    .dialog {
+        background: var(--paper);
+    }
+    > .bar {
+        height: 60px;
+        padding: 0 13px;
+        .label {
+            display: none;
+        }
+        .brand {
+            font-size: 36px;
+            transform: translateY(54px);
+        }
+        .trigger,
+        .contact {
+            justify-content: center;
+        }
+        .lines {
+            width: 23px;
+            gap: 8px;
+        }
+        @media (min-width: 768px) {
+            height: 84px;
+            padding: 0 7%;
+            .brand {
+                transform: none;
+                font-size: 31px;
+            }
+        }
+    }
+}
 .bar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;

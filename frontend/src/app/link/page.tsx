@@ -26,7 +26,7 @@ export function generateMetadata(): Metadata {
 }
 
 const LinkPage = () => (
-    <PublicShell>
+    <PublicShell isLinkPage>
         <LinkTemplate shopLinks={SHOP_LINKS} socialLinks={SOCIAL_LINKS} />
     </PublicShell>
 )
