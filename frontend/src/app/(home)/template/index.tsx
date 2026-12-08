@@ -32,7 +32,7 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
                 />
                 <div>
                     <Strand />
-                    <h1>日々に、ひと粒の彩りを。</h1>
+                    <h1>好きも、大切も、編み込んで</h1>
                     <Link className={styles['action']} href="/product">
                         作品を見る
                     </Link>
