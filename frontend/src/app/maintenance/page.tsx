@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
 import { healthCheck } from '@/apis/healthCheck'
-import ErrorPage from '@/app/error'
+import { Notice } from '@/components/layouts/Notice'
 
 const MaintenancePage = () => {
     const router = useRouter()
@@ -23,17 +23,6 @@ const MaintenancePage = () => {
         checkHealthStatus()
     }, [router])
 
-    return (
-        <ErrorPage
-            errorMessage={
-                <>
-                    <p>ただいまメンテナンス中です</p>
-                    <p>しばらく経ってからお試しください</p>
-                </>
-            }
-            showHomeButton={false}
-        />
-    )
+    return <Notice state="maintenance" />
 }
-
 export default MaintenancePage

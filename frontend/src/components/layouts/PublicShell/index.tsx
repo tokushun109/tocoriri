@@ -5,11 +5,11 @@ import { Header } from '@/components/layouts/Header'
 
 import styles from './styles.module.scss'
 
-export const PublicShell = ({ children }: { children: React.ReactNode }) => (
+export const PublicShell = ({ children, track = true }: { children: React.ReactNode; track?: boolean }) => (
     <div className={styles['shell']}>
         <Header />
         <main>{children}</main>
         <Footer />
-        {process.env.GOOGLE_TAG && <GoogleAnalytics gaId={process.env.GOOGLE_TAG} />}
+        {track && process.env.GOOGLE_TAG && <GoogleAnalytics gaId={process.env.GOOGLE_TAG} />}
     </div>
 )
