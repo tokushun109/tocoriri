@@ -33,6 +33,15 @@
         background: white;
         color: inherit;
         resize: vertical;
+        &:focus {
+            outline: none;
+            background: #f8f1e9;
+        }
+        @media (forced-colors: active) {
+            &:focus {
+                outline: 1px solid Highlight;
+            }
+        }
         &[aria-invalid='true'] {
             border-color: #a04031;
         }
