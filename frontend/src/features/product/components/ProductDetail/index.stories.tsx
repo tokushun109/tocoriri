@@ -119,3 +119,5 @@ export const SingleImage: Story = {
         },
     },
 }
+
+export const LongName: Story = { args: { product: { ...mockProduct, name: '手編みのブレスレットと天然石'.repeat(5) } } }

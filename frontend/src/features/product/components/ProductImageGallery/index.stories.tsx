@@ -77,3 +77,5 @@ export const ManyImages: Story = {
         },
     },
 }
+
+export const Missing: Story = { args: { product: { ...mockProduct, productImages: [] } } }
