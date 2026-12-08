@@ -1,5 +1,3 @@
-import Link from 'next/link'
-
 import { ProductImageGallery } from '@/features/product/components/ProductImageGallery'
 import { IProduct } from '@/features/product/type'
 
@@ -46,9 +44,6 @@ export const ProductDetail = ({ product }: { product: IProduct }) => (
                     )}
                 </div>
                 {product.siteDetails.length > 0 && <p className={styles['price']}>価格は各販売サイトにてご確認ください</p>}
-                <Link className={styles['contact']} href="/contact">
-                    作品についてお問い合わせ<span aria-hidden="true">→</span>
-                </Link>
             </div>
         </div>
         {product.description?.trim() && <ProductDescription key={`description-${product.uuid}`} text={product.description} />}

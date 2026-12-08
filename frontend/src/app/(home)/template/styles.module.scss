@@ -114,7 +114,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.4vw;
     div {
-        aspect-ratio: 4/5;
+        aspect-ratio: 1;
         position: relative;
         overflow: hidden;
         background: #f6f1ea;
@@ -212,9 +212,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 26px 4vw;
         a:first-child:not(:has(+ a:last-child)) {
-            div {
-                aspect-ratio: 1.32;
-            }
             h3 {
                 font-size: 16px;
             }

@@ -40,7 +40,7 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
             </div>
             <section className={styles['featured']}>
                 <div className={styles['heading']} data-reveal="">
-                    <h2>季節のおすすめ</h2>
+                    <h2>おすすめ</h2>
                     <Link className={styles['action']} href="/product">
                         すべての作品
                     </Link>

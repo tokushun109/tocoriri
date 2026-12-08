@@ -123,15 +123,6 @@
         }
     }
 }
-.contact {
-    color: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    min-height: 44px;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-}
 @media (prefers-reduced-motion: no-preference) {
     .detail a span,
     .shops a::before {
@@ -144,9 +135,6 @@
         &::before {
             transform: rotate(32deg) scale(1.12);
         }
-    }
-    .contact:hover span {
-        transform: translateX(5px);
     }
 }
 .story {
