@@ -1,47 +1,99 @@
-.container {
-    text-align: center;
-    background: $primary;
-    width: 100vw;
-    height: 100vh;
-
-    .logo-area {
-        display: inline-block;
-        user-select: none;
-        margin-top: 24px;
-        cursor: pointer;
-    }
-
-    .close-icon {
-        display: inline-block;
-        position: fixed;
-        top: 32px;
-        right: 32px;
-
-        @include media(sm) {
-            display: none;
+.panel {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: clamp(30px, 9vw, 120px);
+    max-width: 1320px;
+    margin: auto;
+    padding: clamp(20px, 3vw, 44px) min(9vw, 110px) min(7vw, 90px);
+    a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line, #d7ccc1);
+        color: #47382e;
+        font-size: 17px;
+        letter-spacing: 0.11em;
+        animation: rise 0.39s var(--ease, ease) both;
+        @for $i from 1 through 5 {
+            &:nth-child(#{$i}) {
+                animation-delay: 50ms + ($i - 1) * 43ms;
+            }
+        }
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 -1px;
+            height: 1px;
+            background: #a38469;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s ease;
+        }
+        &:hover::after,
+        &:focus-visible::after {
+            transform: scaleX(1);
+        }
+        &[aria-current] span::after {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            margin-left: 8px;
+            background: #bc8869;
+            vertical-align: middle;
         }
     }
-
-    .icon-card-area {
-        align-items: center;
-        max-width: $lg;
-        text-align: center;
-        margin: 0 auto;
-        padding: 24px;
-
-        &-wrapper {
-            display: flex;
-            gap: 24px;
-            width: 100%;
-
-            .icon-card {
-                width: calc(100% / 3 - 16px);
-                transition: $transition;
-
-                &:hover {
-                    transform: translateY(-16px);
-                }
-            }
+    em {
+        font: italic 17px var(--roman, Baskerville, serif);
+        letter-spacing: 0.035em;
+        color: #806c59;
+    }
+}
+.art {
+    width: 100%;
+    height: clamp(325px, 40vw, 440px);
+    object-fit: cover;
+}
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 760px) {
+    .panel {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 24px;
+        padding: 10px 8vw 8vw;
+        a {
+            padding: 16px 0;
+            font-size: clamp(13px, 3.9vw, 16px);
+            letter-spacing: 0.055em;
+        }
+        em {
+            font-size: 15px;
+        }
+    }
+    .art {
+        height: 34vw;
+        object-position: center 69%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .panel a {
+        animation: none;
+        &::after {
+            transition: none;
         }
     }
 }

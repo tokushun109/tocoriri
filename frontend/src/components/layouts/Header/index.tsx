@@ -1,72 +1,56 @@
 'use client'
 
-import { Menu } from '@mui/icons-material'
-import classNames from 'classnames'
-import { AnimatePresence, motion } from 'motion/react'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import MailOutline from '@mui/icons-material/MailOutline'
+import Link from 'next/link'
+import { useRef } from 'react'
 
-import { Icon } from '@/components/bases/Icon'
-import { ColorType } from '@/types'
-
-import { slideAnimation } from './animations'
 import { MenuScreen } from './components/MenuScreen'
 import styles from './styles.module.scss'
 
-type Props = {
-    isDisabled?: boolean
-}
-
-export const Header = ({ isDisabled = false }: Props) => {
-    const [isVisibleMenu, setIsVisibleMenu] = useState<boolean>(false)
-    const router = useRouter()
-
-    return (
-        <div className={styles['container']}>
-            <header className={classNames(styles['header'], styles['sm'])}>
-                <h1
-                    className={styles['logo-area']}
-                    onClick={() => {
-                        router.push('/')
-                    }}
+export const Header = ({ isDisabled = false }: { isDisabled?: boolean }) => {
+    const menu = useRef<HTMLDialogElement>(null)
+    const close = () => menu.current?.close()
+    const bar = (open: boolean) => (
+        <div className={styles['bar']}>
+            {!isDisabled && (
+                <button
+                    aria-haspopup={open ? undefined : 'dialog'}
+                    aria-label={open ? 'メニューを閉じる' : 'メニューを開く'}
+                    className={styles['trigger']}
+                    onClick={open ? close : () => menu.current?.showModal()}
+                    type="button"
                 >
-                    <Image
-                        alt="とこりり"
-                        height={48}
-                        priority
-                        src="/logo/tocoriri_logo_white.png"
-                        style={{
-                            objectFit: 'cover',
-                        }}
-                        width={96}
-                    />
-                </h1>
-            </header>
-            {!isDisabled && !isVisibleMenu && (
-                <div className={classNames(styles['menu-icon'], styles['default'])}>
-                    <Icon
-                        color={ColorType.Primary}
-                        onClick={() => {
-                            setIsVisibleMenu(true)
-                        }}
-                        size={72}
-                    >
-                        <Menu fontSize="large" />
-                    </Icon>
-                </div>
+                    <span aria-hidden="true" className={styles['lines']} />
+                    <span className={styles['label']}>{open ? 'Close' : 'Menu'}</span>
+                </button>
             )}
-            <AnimatePresence>
-                {isVisibleMenu && (
-                    <motion.div className={classNames(styles['menu-screen'], styles['default'])} {...slideAnimation}>
-                        <MenuScreen
-                            onCloseClick={() => {
-                                setIsVisibleMenu(false)
-                            }}
-                        />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <Link aria-label="とこりり トップ" className={styles['brand']} href="/" onClick={close}>
+                tocoriri
+            </Link>
+            {!isDisabled && (
+                <Link aria-label="お問い合わせ" className={styles['contact']} href="/contact" onClick={close}>
+                    <span className={styles['label']}>Contact</span>
+                    <MailOutline fontSize="small" />
+                </Link>
+            )}
         </div>
+    )
+    return (
+        <header className={styles['header']}>
+            {bar(false)}
+            {!isDisabled && (
+                <dialog
+                    aria-label="メインメニュー"
+                    className={styles['dialog']}
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) close()
+                    }}
+                    ref={menu}
+                >
+                    {bar(true)}
+                    <MenuScreen onCloseClick={close} />
+                </dialog>
+            )}
+        </header>
     )
 }

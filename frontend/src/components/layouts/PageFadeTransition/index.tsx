@@ -14,6 +14,9 @@ interface Props {
 export const PageFadeTransition = ({ children }: Props) => {
     const pathname = usePathname() as NavigationType
 
+    // 公開ページは各画面で遷移を制御し、管理画面の演出を維持する。
+    if (!pathname.startsWith('/admin')) return children
+
     return (
         <div>
             <AnimatePresence mode="wait">

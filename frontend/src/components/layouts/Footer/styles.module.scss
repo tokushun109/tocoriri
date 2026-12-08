@@ -1,32 +1,51 @@
-.container {
-    position: relative;
-    background: $primary;
-    color: $white-text-color;
-    text-align: center;
-    width: 100%;
-    padding: 12px;
-
-    @include media(sm) {
-        padding-bottom: 78px;
+.footer {
+    padding: 44px max(6vw, 18px) 14px;
+    background: var(--paper, #fffdf9);
+    color: var(--ink, #483c34);
+    border-top: 1px solid #ebe3dc;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    nav {
+        display: flex;
+        gap: 24px;
     }
-
-    span {
-        font-size: 10px;
+    a {
+        color: inherit;
+        font-size: 13px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
     }
-
-    .mobile-menu {
-        display: none;
-        width: 100vw;
-        position: fixed;
-        background: $primary-bg-color;
-        color: $primary;
-        z-index: 9999;
-        bottom: 0;
-        left: 0;
-        box-shadow: $box-shadow;
-
-        @include media(sm) {
-            display: block;
+    .brand {
+        font:
+            34px/1 Didot,
+            'Bodoni 72',
+            var(--roman, Baskerville, serif);
+        letter-spacing: 0.16em;
+    }
+    a:hover {
+        color: #956f54;
+    }
+}
+.credit {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #715f51;
+    border-top: 1px solid #ebe3dc;
+    padding-top: 10px;
+    font: 14px var(--roman, Baskerville, serif);
+}
+@media (max-width: 640px) {
+    .footer {
+        justify-content: center;
+        gap: 12px;
+        .brand {
+            font-size: 30px;
         }
     }
 }
