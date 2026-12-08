@@ -1,10 +1,9 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { getProductsByCategory } from '@/apis/product'
-import { SelectOption } from '@/components/bases/Select'
 import { INITIAL_CATEGORY_PRODUCT_LIMIT, MORE_CATEGORY_PRODUCT_LIMIT } from '@/features/product/constants'
 import { IProductsByCategory } from '@/features/product/type'
 
@@ -12,13 +11,10 @@ type UseProductTemplateProps = {
     initialProductsByCategory: IProductsByCategory[]
 }
 
-interface IFilteredCondition {
-    category: SelectOption | undefined
-    target: SelectOption | undefined
-}
-
 export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemplateProps) => {
-    const [filteredCondition, setFilteredCondition] = useState<IFilteredCondition>({ category: undefined, target: undefined })
+    const categoryRef = useRef<HTMLSelectElement>(null)
+    const targetRef = useRef<HTMLSelectElement>(null)
+    const [filteredCondition, setFilteredCondition] = useState<{ category: string; target: string }>({ category: 'all', target: 'all' })
     const [productsByCategory, setProductsByCategory] = useState<IProductsByCategory[]>(initialProductsByCategory)
     const [isFetchingProducts, setIsFetchingProducts] = useState<boolean>(false)
     const [loadingCategoryUUIDs, setLoadingCategoryUUIDs] = useState<string[]>([])
@@ -27,7 +23,11 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
 
     const visibleProductsByCategory = productsByCategory.filter((v) => v.products.length > 0)
 
-    const fetchProducts = async (condition: IFilteredCondition) => {
+    const onSelect = useCallback(async () => {
+        const category = categoryRef.current?.value || 'all'
+        const target = targetRef.current?.value || 'all'
+        if (category === filteredCondition.category && target === filteredCondition.target) return
+        setFilteredCondition({ category, target })
         const requestId = latestRequestIdRef.current + 1
         latestRequestIdRef.current = requestId
 
@@ -37,9 +37,9 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
 
         try {
             const nextProductsByCategory = await getProductsByCategory({
-                category: condition.category?.value || 'all',
+                category,
                 limit: INITIAL_CATEGORY_PRODUCT_LIMIT,
-                target: condition.target?.value || 'all',
+                target,
             })
 
             if (latestRequestIdRef.current !== requestId) return
@@ -56,14 +56,12 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
                 setIsFetchingProducts(false)
             }
         }
-    }
+    }, [filteredCondition])
 
-    const onSelect = (option: SelectOption | undefined, key: keyof IFilteredCondition) => {
-        const nextFilteredCondition = { ...filteredCondition, [key]: option }
-
-        setFilteredCondition(nextFilteredCondition)
-        void fetchProducts(nextFilteredCondition)
-    }
+    // JavaScript の起動前に選ばれた条件も、両方まとめて一度だけ反映する。
+    useLayoutEffect(() => {
+        if (latestRequestIdRef.current === 0) void onSelect()
+    }, [onSelect])
 
     const onClickMore = async (categoryUUID: string) => {
         if (isFetchingProducts || loadingCategoryUUIDs.includes(categoryUUID)) return
@@ -79,7 +77,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
                 category: categoryUUID,
                 cursor: targetCategory.pageInfo.nextCursor,
                 limit: MORE_CATEGORY_PRODUCT_LIMIT,
-                target: filteredCondition.target?.value || 'all',
+                target: filteredCondition.target,
             })
             const nextCategoryProducts = nextProductsByCategory[0]
             if (latestRequestIdRef.current !== requestId || nextCategoryProducts?.category.uuid !== categoryUUID) return
@@ -114,7 +112,9 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
     }
 
     return {
-        activeCount: Number(!!filteredCondition.category) + Number(!!filteredCondition.target),
+        activeCount: Number(filteredCondition.category !== 'all') + Number(filteredCondition.target !== 'all'),
+        categoryRef,
+        targetRef,
         failed,
         isFetchingProducts,
         loadingCategoryUUIDs,

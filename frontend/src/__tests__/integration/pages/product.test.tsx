@@ -1,3 +1,4 @@
+import { renderToString } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getCategories } from '@/apis/category'
@@ -19,6 +20,24 @@ const mockGetTargets = vi.mocked(getTargets)
 describe('Product Page Integration Test', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+    })
+
+    it('読み込み前に選択された2条件をまとめて一度だけ検索する', async () => {
+        mockGetCategories.mockResolvedValue([{ uuid: 'cat', name: 'リング' }])
+        mockGetTargets.mockResolvedValue([{ uuid: 'women', name: 'レディース' }])
+        mockGetProductsByCategory.mockResolvedValue([])
+        const page = await Product()
+        mockGetProductsByCategory.mockClear()
+        const container = document.body.appendChild(document.createElement('div'))
+        container.innerHTML = renderToString(page)
+        const [category, target] = container.querySelectorAll('select')
+        category.value = 'cat'
+        target.value = 'women'
+        render(page, { container, hydrate: true })
+        await screen.findByText('条件に合う作品が見つかりませんでした。')
+        expect(mockGetProductsByCategory).toHaveBeenCalledTimes(1)
+        expect(mockGetProductsByCategory).toHaveBeenCalledWith(expect.objectContaining({ category: 'cat', target: 'women' }))
+        expect(screen.getByText('2件適用中')).toBeInTheDocument()
     })
 
     it('条件の開閉で選択値と適用数を維持する', async () => {
