@@ -2,7 +2,7 @@
 
 import Tune from '@mui/icons-material/Tune'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 import { IClassification } from '@/features/classification/type'
 import { ProductsByCategoryDisplay } from '@/features/product/components/ProductsByCategoryDisplay'
@@ -18,7 +18,21 @@ type Props = {
 }
 
 const ProductTemplate = ({ productsByCategory: initialProductsByCategory, categories, targets }: Props) => {
-    const [expanded, setExpanded] = useState<boolean>(false)
+    const filters = useRef<HTMLDetailsElement>(null)
+    useLayoutEffect(() => {
+        const panel = filters.current
+        if (!panel || !window.matchMedia) return
+        const mobile = window.matchMedia('(max-width: 640px)')
+        // 読み込み中のタップで開いた状態も維持する。
+        let mobileOpen = panel.open
+        const update = () => {
+            if (!mobile.matches) mobileOpen = panel.open
+            panel.open = !mobile.matches || mobileOpen
+        }
+        update()
+        mobile.addEventListener('change', update)
+        return () => mobile.removeEventListener('change', update)
+    }, [])
     const { activeCount, failed, isFetchingProducts, loadingCategoryUUIDs, onClickMore, onSelect, visibleProductsByCategory } = useProductTemplate({
         initialProductsByCategory,
     })
@@ -29,40 +43,34 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
     ] as const
     return (
         <div className={styles['catalog']}>
-            <div className={styles['heading']}>
-                <h1>作品一覧</h1>
-                <button
-                    aria-controls="product-filters"
-                    aria-expanded={expanded}
-                    className={styles['toggle']}
-                    onClick={() => setExpanded((open) => !open)}
-                    type="button"
-                >
+            <h1>作品一覧</h1>
+            <p>天然石の色や、手元に着けたときの雰囲気から。</p>
+            <details ref={filters} suppressHydrationWarning>
+                <summary aria-controls="product-filters" className={styles['toggle']}>
                     <Tune fontSize="small" />
                     絞り込み{activeCount > 0 && <span>{activeCount}件適用中</span>}
-                </button>
-            </div>
-            <p>天然石の色や、手元に着けたときの雰囲気から。</p>
-            <div className={styles['filters']} data-expanded={expanded} id="product-filters">
-                {fields.map(([key, label, options]) => (
-                    <label key={key}>
-                        {label}
-                        <select
-                            onChange={(e) => {
-                                const selected = options.find((o) => o.uuid === e.target.value)
-                                onSelect(selected ? { label: selected.name, value: selected.uuid } : undefined, key)
-                            }}
-                        >
-                            <option value="all">すべて</option>
-                            {options.map((o) => (
-                                <option key={o.uuid} value={o.uuid}>
-                                    {o.name}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                ))}
-            </div>
+                </summary>
+                <div className={styles['filters']} id="product-filters">
+                    {fields.map(([key, label, options]) => (
+                        <label key={key}>
+                            {label}
+                            <select
+                                onChange={(e) => {
+                                    const selected = options.find((o) => o.uuid === e.target.value)
+                                    onSelect(selected ? { label: selected.name, value: selected.uuid } : undefined, key)
+                                }}
+                            >
+                                <option value="all">すべて</option>
+                                {options.map((o) => (
+                                    <option key={o.uuid} value={o.uuid}>
+                                        {o.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    ))}
+                </div>
+            </details>
             <p role="status">
                 {isFetchingProducts
                     ? '読み込み中…'
