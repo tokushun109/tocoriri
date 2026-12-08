@@ -14,12 +14,8 @@ describe('Link Page Integration Test', () => {
     it('3ショップの案内、お問い合わせ、Instagramを分けて表示する', () => {
         render(<LinkPage />)
 
-        expect(screen.getByRole('heading', { level: 1, name: 'とこりり' })).toBeInTheDocument()
-        expect(screen.getByRole('img', { name: '白い石をあしらった手編みのブレスレットを着けた、二人の手元' })).toHaveAttribute(
-            'src',
-            '/image/link/bracelets.png',
-        )
-
+        expect(screen.getByRole('heading', { level: 1, name: '天然石と手編みのアクセサリー' })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: 'メニューを開く' })).toBeInTheDocument()
         const workNavigation = screen.getByRole('navigation', { name: '作品を見る・購入する' })
         expect(workNavigation).toHaveAccessibleDescription('お持ちのアカウントに合わせて、ショップをお選びください。')
         const workLinks = within(workNavigation).getAllByRole('link')
@@ -30,12 +26,12 @@ describe('Link Page Integration Test', () => {
         ])
 
         const inquiryNavigation = screen.getByRole('navigation', { name: 'お問い合わせ' })
-        const inquiryLink = within(inquiryNavigation).getByRole('link', { name: 'とこりり公式サイトのフォームへ' })
+        const inquiryLink = within(inquiryNavigation).getByRole('link', { name: '作品についてお問い合わせ' })
         expect(inquiryLink).toHaveAttribute('href', '/contact')
         expect(inquiryLink).not.toHaveAttribute('target')
 
         const socialNavigation = screen.getByRole('navigation', { name: 'SNS' })
-        expect(screen.getAllByRole('navigation')).toEqual([workNavigation, inquiryNavigation, socialNavigation])
+        expect(within(screen.getByRole('main')).getAllByRole('navigation')).toEqual([workNavigation, inquiryNavigation, socialNavigation])
         const instagramLink = within(socialNavigation).getByRole('link', { name: 'Instagram' })
         expect(instagramLink).toHaveAttribute('href', 'https://www.instagram.com/tocoriri/')
         expect(within(instagramLink).getByTestId('InstagramIcon')).toBeInTheDocument()
