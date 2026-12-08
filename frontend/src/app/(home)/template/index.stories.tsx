@@ -26,3 +26,8 @@ export const Featured: Story = {
     },
 }
 export const MobileFeatured: Story = { ...Featured, globals: { viewport: { value: 'mobile1' } } }
+export const UnavailablePhoto: Story = {
+    args: {
+        carouselImages: Featured.args!.carouselImages!.map((item, index) => (index === 1 ? { ...item, apiPath: '/image/unavailable.webp' } : item)),
+    },
+}

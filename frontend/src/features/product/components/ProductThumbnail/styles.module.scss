@@ -35,15 +35,16 @@
     }
 }
 .tile .photo {
-    > div,
-    > div img {
-        border-radius: 0;
-        background: #f5efe7;
-    }
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: #745e50;
+    font-size: 12px;
+    letter-spacing: 0.05em;
     aspect-ratio: 1;
     overflow: hidden;
     background: #f5efe7;
-    > div img {
+    img {
         object-fit: cover;
         transition: transform 0.75s var(--ease, ease);
     }

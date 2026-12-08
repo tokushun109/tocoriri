@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { Photo } from '@/features/product/components/Photo'
 import { IThumbnail } from '@/features/product/type'
 
 import styles from './styles.module.scss'
@@ -23,8 +24,9 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
     return (
         <>
             <div className={styles['hero']}>
-                <Image
+                <Photo
                     alt="アイボリーのニットの袖口に、淡いピンクと緑の天然石のブレスレット"
+                    fallback={null}
                     fill
                     priority
                     sizes="(max-width: 640px) 220vw, 100vw"
@@ -50,7 +52,13 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
                         {featured.map(({ apiPath, product }) => (
                             <Link data-reveal="" href={`/product/${product.uuid}`} key={product.uuid}>
                                 <div>
-                                    <Image alt="" fill sizes="(max-width: 640px) 88vw, 28vw" src={apiPath} />
+                                    <Photo
+                                        alt=""
+                                        fallback={<span>写真を表示できません</span>}
+                                        fill
+                                        sizes="(max-width: 640px) 88vw, 28vw"
+                                        src={apiPath}
+                                    />
                                 </div>
                                 <h3>{product.name}</h3>
                                 <p>{product.category.name}</p>

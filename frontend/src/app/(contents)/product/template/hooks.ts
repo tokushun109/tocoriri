@@ -26,7 +26,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
     const onSelect = useCallback(async () => {
         const category = categoryRef.current?.value || 'all'
         const target = targetRef.current?.value || 'all'
-        if (category === filteredCondition.category && target === filteredCondition.target) return
+        if (!failed && category === filteredCondition.category && target === filteredCondition.target) return
         setFilteredCondition({ category, target })
         const requestId = latestRequestIdRef.current + 1
         latestRequestIdRef.current = requestId
@@ -50,13 +50,12 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
 
             setFailed(true)
             console.error('商品の一覧取得に失敗しました:', error)
-            toast.error('商品の一覧取得に失敗しました。もう一度お試しください。')
         } finally {
             if (latestRequestIdRef.current === requestId) {
                 setIsFetchingProducts(false)
             }
         }
-    }, [filteredCondition])
+    }, [failed, filteredCondition])
 
     // JavaScript の起動前に選ばれた条件も、両方まとめて一度だけ反映する。
     useLayoutEffect(() => {

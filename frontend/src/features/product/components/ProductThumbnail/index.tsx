@@ -1,8 +1,7 @@
 'use client'
 import Link from 'next/link'
 
-import { Image } from '@/components/bases/Image'
-
+import { Photo } from '../Photo'
 import { rememberPhoto } from '../photoTransition'
 import styles from './styles.module.scss'
 import { IThumbnail } from '../../type'
@@ -17,7 +16,13 @@ const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) 
         }}
     >
         <div className={styles['photo']}>
-            <Image alt="" src={apiPath} />
+            <Photo
+                alt=""
+                fallback={<span>写真を表示できません</span>}
+                fill
+                sizes="(max-width: 640px) 42vw, (max-width: 1364px) 22vw, 300px"
+                src={apiPath}
+            />
         </div>
         <h3>{product.name}</h3>
     </Link>

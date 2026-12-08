@@ -4,7 +4,7 @@ import { getCarouselImages } from '@/apis/product'
 import Home from '@/app/(home)/page'
 import { IThumbnail } from '@/features/product/type'
 
-import { render, screen } from '../helpers'
+import { fireEvent, render, screen } from '../helpers'
 vi.mock('@/apis/product')
 const photo = (uuid: string): IThumbnail => ({
     apiPath: '/image/' + uuid + '.jpg',
@@ -41,6 +41,15 @@ describe('トップページ', () => {
             '/product/A',
             '/product/C',
         ])
+    })
+    it('写真の配信失敗後も作品名とリンクを残す', async () => {
+        vi.mocked(getCarouselImages).mockResolvedValueOnce([photo('A'), photo('B')])
+        render(await Home())
+        const card = screen.getByRole('link', { name: /作品A/ })
+        fireEvent.error(card.querySelector('img')!)
+        expect(screen.getByText('写真を表示できません')).toBeInTheDocument()
+        expect(card).toHaveAttribute('href', '/product/A')
+        expect(screen.getByRole('link', { name: /作品B/ }).querySelector('img')).toBeInTheDocument()
     })
     it('通信失敗はエラー画面へ伝え、再取得後は作品を表示する', async () => {
         vi.mocked(getCarouselImages)

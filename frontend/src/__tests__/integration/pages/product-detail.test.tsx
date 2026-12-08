@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getProduct } from '@/apis/product'
 import ProductDetail from '@/app/(contents)/product/[uuid]/page'
+import { ApiError } from '@/utils/error'
 
 import { fireEvent, render, screen, waitFor } from '../helpers'
 
@@ -103,19 +104,30 @@ describe('Product Detail Page Integration Test', () => {
             const images = screen.getAllByRole('img')
             expect(images.length).toBeGreaterThanOrEqual(2)
         })
+        fireEvent.error(screen.getByAltText('女性向けイヤリング1 2'))
+        expect(screen.getByRole('button', { name: '写真2を表示' })).toHaveTextContent('2')
         fireEvent.click(screen.getByRole('button', { name: '次の写真' }))
+        expect(screen.getByAltText('女性向けイヤリング1')).toHaveAttribute('src', '/image/earrings-women-1-2.jpg')
         expect(screen.getByRole('button', { name: '写真2を表示' })).toHaveAttribute('aria-pressed', 'true')
         fireEvent.click(screen.getByRole('button', { name: '前の写真' }))
         expect(screen.getByRole('button', { name: '写真1を表示' })).toHaveAttribute('aria-pressed', 'true')
+        fireEvent.error(screen.getByAltText('女性向けイヤリング1'))
+        expect(screen.getByText('写真を表示できません')).toBeInTheDocument()
+        expect(screen.getByAltText('女性向けイヤリング1 1')).toBeInTheDocument()
     })
 
     it('商品が見つからない場合のエラーハンドリング', async () => {
         // モックで404エラーを発生させる
-        mockGetProduct.mockRejectedValue(new Error('Product not found'))
+        mockGetProduct.mockRejectedValue(new ApiError(new Response(null, { status: 404 })))
 
         // notFound()が呼び出されることを確認
         const params = Promise.resolve({ uuid: 'non-existent-uuid' })
         await expect(ProductDetail({ params })).rejects.toThrow('NEXT_NOT_FOUND')
+    })
+
+    it.each([new ApiError(new Response(null, { status: 503 })), new Error('offline')])('通信障害は一般エラー画面に渡す %s', async (error) => {
+        mockGetProduct.mockRejectedValueOnce(error)
+        await expect(ProductDetail({ params: Promise.resolve({ uuid: 'sample' }) })).rejects.toBe(error)
     })
 
     it('画像がない商品の場合でも正常に表示される', async () => {
