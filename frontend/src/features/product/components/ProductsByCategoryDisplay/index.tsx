@@ -1,9 +1,4 @@
-import classNames from 'classnames'
-
-import { Slide } from '@/components/animations/Slide'
-import { AnimatedButton } from '@/components/bases/AnimatedButton'
 import ProductThumbnail from '@/features/product/components/ProductThumbnail'
-import { mainFontFace } from '@/utils/font'
 
 import styles from './styles.module.scss'
 import { IProductsByCategory } from '../../type'
@@ -16,39 +11,26 @@ type Props = {
 }
 
 export const ProductsByCategoryDisplay = ({ productsByCategory, hasMore, isLoadingMore = false, onClickMoreButton }: Props) => {
-    // 商品がなければ表示しない
-    if (productsByCategory.products.length === 0) {
-        return undefined
-    }
-
+    const { category, products } = productsByCategory
+    if (!products.length) return null
     return (
-        <div className={styles['container']}>
-            <div className={classNames(styles['category-name'], mainFontFace.className)}>{productsByCategory.category.name}</div>
-            <div className={styles['product-list']}>
-                {productsByCategory.products.map((v) => (
-                    <div className={styles['product-thumbnail']} key={v.uuid}>
-                        <Slide>
-                            <ProductThumbnail item={{ product: v, apiPath: v.productImages?.[0]?.apiPath || '' }} />
-                        </Slide>
-                    </div>
+        <section className={styles['group']}>
+            <h2>{category.name}</h2>
+            <div className={styles['grid']}>
+                {products.map((product) => (
+                    <ProductThumbnail item={{ product, apiPath: product.productImages?.[0]?.apiPath || '' }} key={product.uuid} />
                 ))}
             </div>
             {hasMore && (
-                <div className={styles['more-button']}>
-                    <AnimatedButton
-                        enabledAnimation={!isLoadingMore}
-                        onClick={
-                            isLoadingMore || !onClickMoreButton
-                                ? undefined
-                                : () => {
-                                      void onClickMoreButton()
-                                  }
-                        }
-                    >
-                        {isLoadingMore ? '読み込み中...' : 'もっと見る'}
-                    </AnimatedButton>
-                </div>
+                <button
+                    aria-label={category.name + (isLoadingMore ? 'を読み込み中' : 'をもっと見る')}
+                    disabled={isLoadingMore}
+                    onClick={onClickMoreButton}
+                    type="button"
+                >
+                    {isLoadingMore ? '読み込み中…' : 'もっと見る'}
+                </button>
             )}
-        </div>
+        </section>
     )
 }
