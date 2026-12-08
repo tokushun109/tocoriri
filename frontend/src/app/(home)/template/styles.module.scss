@@ -20,7 +20,7 @@
     isolation: isolate;
     overflow: hidden;
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     height: clamp(475px, 61vw, 900px);
     padding: 0 0 9vw 8.7vw;
     img {
@@ -29,8 +29,10 @@
         object-position: 63% 49%;
         transition: transform 0.85s var(--ease);
     }
-    &:has(.action:active) img {
-        transform: scale(1.045);
+    @media (prefers-reduced-motion: no-preference) {
+        &:has(.action:active) img {
+            transform: scale(1.045);
+        }
     }
     &::before {
         content: '';
@@ -174,8 +176,10 @@
             object-position: 70% 50%;
             transform: translateY(-9%) scale(1.04);
         }
-        &:has(.action:active) img {
-            transform: translateY(-9%) scale(1.08);
+        @media (prefers-reduced-motion: no-preference) {
+            &:has(.action:active) img {
+                transform: translateY(-9%) scale(1.08);
+            }
         }
         &::before {
             background: linear-gradient(0deg, #fbf5ee 8%, #fbf5eef0 20%, #fbf5ee87 33%, transparent 48%);
@@ -244,6 +248,9 @@
     }
 }
 @media (prefers-reduced-motion: reduce) {
+    .gallery a:is(:hover, :focus-visible, :active) img {
+        transform: none;
+    }
     .hero img,
     .hero .action,
     .action::after,
