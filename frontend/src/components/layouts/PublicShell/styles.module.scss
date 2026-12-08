@@ -23,3 +23,29 @@
         outline-offset: 4px;
     }
 }
+
+.shell[data-links] {
+    --paper: #fcf8f1;
+    --ink: #42352a;
+    --link-panel: 100%;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    @media (min-width: 768px) {
+        --link-panel: 51%;
+        align-content: center;
+    }
+}
+.copyright {
+    width: var(--link-panel);
+    justify-self: end;
+    padding: 21px 0 28px;
+    text-align: center;
+    font:
+        12px/1 Didot,
+        'Bodoni 72',
+        var(--roman);
+    letter-spacing: 0.13em;
+    color: #806d60;
+}

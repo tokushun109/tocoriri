@@ -17,20 +17,21 @@ describe('Link Page Integration Test', () => {
         expect(screen.getByRole('heading', { level: 1, name: '天然石と手編みのアクセサリー' })).toBeInTheDocument()
         expect(screen.getByRole('button', { name: 'メニューを開く' })).toBeInTheDocument()
         const footer = within(screen.getByRole('contentinfo'))
-        expect(footer.getAllByRole('link').map((el) => el.getAttribute('href'))).toEqual(['/link', '/contact'])
+        expect(screen.getByRole('img', { name: /水色の天然石/ })).toBeInTheDocument()
+        expect(footer.queryByRole('link')).toBeNull()
         expect(footer.queryByRole('button')).toBeNull()
-        expect(footer.getByText('© 2022 tocoriri')).toBeInTheDocument()
+        expect(footer.getByText('© tocoriri')).toBeInTheDocument()
         const workNavigation = screen.getByRole('navigation', { name: '作品を見る・購入する' })
-        expect(workNavigation).toHaveAccessibleDescription('お持ちのアカウントに合わせて、ショップをお選びください。')
+        expect(workNavigation).toHaveAccessibleDescription('お使いのショップをお選びください。')
         const workLinks = within(workNavigation).getAllByRole('link')
-        expect(workLinks.map((link) => [link.textContent, link.getAttribute('href'), link.getAttribute('target')])).toEqual([
-            ['Creema', 'https://www.creema.jp/c/tku_accessory/item/onsale', '_blank'],
-            ['minne', 'https://minne.com/@tku001', '_blank'],
-            ['メルカリShops', 'https://mercari-shops.com/shops/jzQWRyiKK67Q4FR5q75PMZ', '_blank'],
+        expect(workLinks.map((link) => [link.getAttribute('aria-label'), link.getAttribute('href'), link.getAttribute('target')])).toEqual([
+            ['Creemaの作品一覧', 'https://www.creema.jp/c/tku_accessory/item/onsale', '_blank'],
+            ['minneの作品一覧', 'https://minne.com/@tku001', '_blank'],
+            ['メルカリShopsの作品一覧', 'https://mercari-shops.com/shops/jzQWRyiKK67Q4FR5q75PMZ', '_blank'],
         ])
 
         const inquiryNavigation = screen.getByRole('navigation', { name: 'お問い合わせ' })
-        const inquiryLink = within(inquiryNavigation).getByRole('link', { name: '作品についてお問い合わせ' })
+        const inquiryLink = within(inquiryNavigation).getByRole('link', { name: 'お問い合わせ' })
         expect(inquiryLink).toHaveAttribute('href', '/contact')
         expect(inquiryLink).not.toHaveAttribute('target')
 
