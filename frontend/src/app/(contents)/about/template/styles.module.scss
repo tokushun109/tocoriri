@@ -1,74 +1,220 @@
 .about {
-    max-width: 720px;
-    margin: auto;
+    --surface: var(--paper, #fffdf9);
+    background: var(--surface);
+    text-align: center;
+    img {
+        display: block;
+        object-fit: cover;
+    }
     h1,
-    h2 {
+    h2,
+    p {
+        margin: 0;
         font-weight: 400;
-        line-height: 1.7;
-        letter-spacing: 0.09em;
     }
     h1 {
-        font-size: clamp(24px, 3vw, 36px);
-        margin-bottom: 1.3em;
+        font-size: clamp(22px, 6.35vw, 32px);
+        line-height: 1.6;
+        letter-spacing: 0.18em;
+        margin-top: 5px;
+        padding-left: 0.18em;
     }
     h2 {
-        font-size: clamp(18px, 2.4vw, 24px);
-        margin: 2.4em 0 1em;
+        font-size: clamp(18px, 5.2vw, 25px);
+        line-height: 1.85;
+        letter-spacing: 0.105em;
+        margin-bottom: 21px;
     }
     p {
+        font-size: clamp(12px, 3.52vw, 15px);
+        letter-spacing: 0.045em;
         line-height: 2.15;
-        margin: 1em 0;
-        font-size: clamp(14px, 1.5vw, 16px);
     }
-    img {
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-    section {
-        border-top: 1px solid #dacec1;
-        margin: 46px 0;
-    }
-    ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 2em;
-        list-style: none;
-        padding: 0;
+    p + p {
+        margin-top: 1.25em;
     }
     a {
         color: inherit;
         display: inline-flex;
         align-items: center;
-        min-height: 46px;
-        gap: 12px;
+        min-height: 44px;
     }
     nav {
+        text-align: left;
+        margin: 0 7% 16px;
         font-size: 12px;
-        color: #755f4f;
+        color: #796555;
+        word-spacing: 9px;
     }
-    nav a {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+}
+.hero {
+    position: relative;
+    isolation: isolate;
+    height: min(99vw, 540px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    img {
+        z-index: -2;
+        object-position: 42% 50%;
     }
-    .action {
-        margin-top: 22px;
-        min-height: 56px;
-        padding: 0 36px;
-        gap: 32px;
-        background: #594536;
-        color: #fffdf9;
-        letter-spacing: 0.12em;
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(transparent 50%, #fffdf954 65%, #fffdf9ec 88%, var(--surface));
+    }
+    span {
+        font:
+            italic 17px/1.8 Didot,
+            'Bodoni 72',
+            var(--roman, serif);
+        letter-spacing: 0.1em;
+        color: #815d49;
+    }
+}
+.intro {
+    padding: 47px 3% 72px;
+    h2 {
+        font-size: clamp(17px, 4.85vw, 24px);
+        letter-spacing: 0.08em;
+    }
+}
+.photos {
+    position: relative;
+    height: min(88vw, 550px);
+    img {
+        position: absolute;
+        width: 81%;
+        height: 72%;
+        left: 0;
+        object-position: 50% 57%;
+    }
+    img + img {
+        width: 49%;
+        height: 49%;
+        bottom: 0;
+        left: auto;
+        right: 5%;
+        border: 6px solid var(--surface);
+        border-right: 0;
+        border-bottom: 0;
+        object-position: 61% 71%;
+    }
+}
+.copy {
+    text-align: left;
+    padding: 38px 6% 72px 9%;
+    &::before {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 8px;
+        margin: 0 0 20px;
+        background:
+            radial-gradient(circle, var(--stone, #a56568) 3.5px, transparent 4px),
+            linear-gradient(to right, #bf9b78 33%, transparent 33% 67%, #bf9b78 67%) center / 100% 1px no-repeat;
+    }
+}
+.wear {
+    --stone: #aa815a;
+    background: #f7f2eb;
+    img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.23;
+        object-position: 55% 53%;
+    }
+    .copy {
+        padding-bottom: 48px;
+    }
+}
+.end {
+    padding: clamp(50px, 6vw, 72px) 0;
+}
+.action {
+    border: 1px solid #aa917b;
+    min-width: 218px;
+    justify-content: center;
+    padding: 10px 24px;
+    gap: 29px;
+    letter-spacing: 0.16em;
+    &::after {
+        content: '';
+        width: 30px;
+        height: 7px;
+        background: currentColor;
+        clip-path: polygon(0 85%, 91% 85%, 76% 15%, 81% 15%, 100% 85%, 100% 100%, 0 100%);
+        transform: translateY(-3px);
+    }
+    &:is(:hover, :focus-visible) {
+        background: #f6efe6;
     }
     @media (prefers-reduced-motion: no-preference) {
-        a span {
-            transition: transform 0.35s;
+        &::after {
+            transition: transform 0.38s var(--ease, ease);
         }
-        a:hover span {
-            transform: translate(3px, -3px);
+        &:is(:hover, :focus-visible, :active)::after {
+            transform: translate(6px, -3px);
         }
-        .action:hover span {
-            transform: translate(5px);
+    }
+}
+@media (min-width: 768px) {
+    .hero {
+        height: min(49vw, 760px);
+        img {
+            object-position: 50% 53%;
+        }
+        &::after {
+            background: linear-gradient(transparent 55%, #fffdf9ca 85%, var(--surface));
+        }
+    }
+    .intro {
+        padding: 54px 0 88px;
+        br {
+            display: none;
+        }
+        p {
+            line-height: 2.25;
+            max-width: 35em;
+            margin-inline: auto;
+            text-wrap: balance;
+        }
+    }
+    .craft,
+    .wear {
+        display: grid;
+        grid-template-columns: 52% 48%;
+        align-items: center;
+    }
+    .craft {
+        max-width: 1520px;
+        margin: auto;
+        padding: 0 0 min(9vw, 130px) 4%;
+    }
+    .photos {
+        height: min(47vw, 720px);
+    }
+    .copy {
+        padding: 4vw 1vw 4vw 5vw;
+        p {
+            font-size: clamp(13px, 1.58vw, 16px);
+        }
+        h2 {
+            font-size: clamp(19px, 2.55vw, 27px);
+        }
+    }
+    .wear {
+        grid-template-columns: 50% 50%;
+        img {
+            grid-area: 1/2;
+            height: 100%;
+            aspect-ratio: auto;
+            min-height: min(45vw, 760px);
+        }
+        .copy {
+            padding: 5vw 0 5vw 8vw;
         }
     }
 }
