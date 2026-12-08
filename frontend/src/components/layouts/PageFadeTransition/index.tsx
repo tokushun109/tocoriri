@@ -3,8 +3,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { usePathname } from 'next/navigation'
 
-import { NavigationType } from '@/types'
-
 import { FrozenRouter } from './components'
 
 interface Props {
@@ -12,10 +10,10 @@ interface Props {
 }
 
 export const PageFadeTransition = ({ children }: Props) => {
-    const pathname = usePathname() as NavigationType
+    const pathname = usePathname()
 
     // 公開ページは各画面で遷移を制御し、管理画面の演出を維持する。
-    if (!pathname.startsWith('/admin')) return children
+    if (!pathname?.startsWith('/admin')) return children
 
     return (
         <div>
