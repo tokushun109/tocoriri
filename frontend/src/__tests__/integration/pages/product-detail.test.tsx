@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getProduct } from '@/apis/product'
 import ProductDetail from '@/app/(contents)/product/[uuid]/page'
 
-import { render, screen, waitFor } from '../helpers'
+import { fireEvent, render, screen, waitFor } from '../helpers'
 
 // APIモック
 vi.mock('@/apis/product')
@@ -101,6 +101,10 @@ describe('Product Detail Page Integration Test', () => {
             const images = screen.getAllByRole('img')
             expect(images.length).toBeGreaterThanOrEqual(2)
         })
+        fireEvent.click(screen.getByRole('button', { name: '次の写真' }))
+        expect(screen.getByRole('button', { name: '写真2を表示' })).toHaveAttribute('aria-pressed', 'true')
+        fireEvent.click(screen.getByRole('button', { name: '前の写真' }))
+        expect(screen.getByRole('button', { name: '写真1を表示' })).toHaveAttribute('aria-pressed', 'true')
     })
 
     it('商品が見つからない場合のエラーハンドリング', async () => {
@@ -135,7 +139,8 @@ describe('Product Detail Page Integration Test', () => {
         // 商品情報の表示を確認
         await waitFor(() => {
             expect(screen.getAllByText('女性向けイヤリング1')).toHaveLength(2)
-            expect(screen.getByText('価格は各販売サイトにてご確認ください')).toBeInTheDocument()
+            expect(screen.getByText('現在、販売先の掲載はありません。')).toBeInTheDocument()
+            expect(screen.queryByRole('button', { name: '次の写真' })).not.toBeInTheDocument()
         })
 
         // エラーが発生しないことを確認

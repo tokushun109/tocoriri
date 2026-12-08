@@ -1,37 +1,42 @@
 .detail {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 6vw;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(30px, 5.5vw, 74px);
+    align-items: center;
+    width: 89%;
+    max-width: 1200px;
+    margin: 30px auto 42px;
     overflow-wrap: anywhere;
-    padding-bottom: 5vw;
     h1,
     h2 {
         font-weight: 400;
         line-height: 1.65;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.13em;
     }
     h1 {
-        font-size: clamp(24px, 2.8vw, 36px);
-        margin: 10px 0 24px;
+        font-size: clamp(25px, 3.1vw, 34px);
+        margin: 8px 0 0;
     }
     h2 {
-        font-size: 20px;
-        margin: 32px 0 16px;
+        font-size: 18px;
+        letter-spacing: 0.15em;
+        margin: 0 0 14px;
     }
     dl:empty {
         display: none;
     }
     dl {
-        border-block: 1px solid #ded2c6;
         display: grid;
-        grid-template-columns: 4em 1fr;
-        margin: 28px 0;
-        padding: 18px 0;
-        gap: 8px;
-        font-size: 14px;
+        border-block: 1px solid #e3d7c8;
+        grid-template-columns: 3.3em minmax(0, 1fr);
+        margin: clamp(14px, 2.1vw, 28px) 0 clamp(16px, 2.6vw, 32px);
+        padding: clamp(10px, 1.5vw, 20px) 0;
+        gap: 6px;
+        font-size: 13px;
+        line-height: 1.95;
     }
     dt {
-        color: #765d4b;
+        color: #86694f;
     }
     dd {
         margin: 0;
@@ -41,35 +46,80 @@
         max-width: 100%;
         margin-right: 1em;
     }
-    @media (max-width: 720px) {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-    }
 }
 .caption {
-    font-size: 13px;
-    color: #715d4d;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: #806047;
+    &::before {
+        content: '';
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex: none;
+        background: radial-gradient(circle at 33% 24%, #fffef6, #e7c697 40%, #a78059);
+    }
 }
-.copy {
-    white-space: pre-wrap;
-    line-height: 2.1;
-    font-size: 15px;
+.price {
+    font-size: 12px;
+    color: #785e4c;
+    margin: 12px 0 10px;
+    letter-spacing: 0.03em;
 }
 .shops {
     display: grid;
-    gap: 12px;
-    margin-bottom: 16px;
     a {
+        --stone: #cf8d77;
         display: flex;
-        min-height: 54px;
         align-items: center;
-        justify-content: center;
-        gap: 18px;
-        border: 1px solid #aa927f;
-        color: inherit;
+        gap: 17px;
+        padding: 6px 5%;
+        color: #503c30;
+        background: #fcf8f1;
+        border-bottom: 1px solid #dfcfbd;
+        min-height: 60px;
+        font:
+            21px/1.4 Didot,
+            'Bodoni 72',
+            Baskerville,
+            serif;
+        letter-spacing: 0.055em;
         &:first-child {
-            background: #574335;
-            color: #fffdf9;
+            border-top: 1px solid #dfcfbd;
+        }
+        &[data-market='minne' i] {
+            --stone: #a6ae78;
+        }
+        &[data-market*='メルカリ'],
+        &[data-market*='mercari' i] {
+            --stone: #92b5bd;
+            font:
+                15px 'Hiragino Mincho ProN',
+                'Yu Mincho',
+                serif;
+        }
+        &::before {
+            content: '';
+            width: 13px;
+            height: 13px;
+            flex: none;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 28% 20%, #fffef9 2%, transparent 40%),
+                linear-gradient(145deg, transparent 57%, #ffffff55 60%, transparent 71%),
+                conic-gradient(from 15deg, var(--stone), #fff4dd 20%, var(--stone) 38%, #826039 57%, var(--stone) 73%, #fbe8cc 85%, var(--stone));
+            box-shadow: 1px 2px 3px #69452426;
+        }
+        span {
+            margin-left: auto;
+            font: 18px serif;
+            color: #806249;
+        }
+        &:is(:hover, :focus-visible, :active) {
+            background: #f3eadd;
         }
     }
 }
@@ -77,16 +127,178 @@
     color: inherit;
     display: inline-flex;
     align-items: center;
-    gap: 1em;
-    min-height: 48px;
-    margin-top: 22px;
-    font-size: 14px;
+    gap: 15px;
+    min-height: 44px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .detail a span {
-        transition: transform 0.35s;
+    .detail a span,
+    .shops a::before {
+        transition: transform 0.36s;
     }
-    .detail a:hover span {
+    .shops a:is(:hover, :focus-visible) {
+        span {
+            transform: translate(3px, -3px);
+        }
+        &::before {
+            transform: rotate(32deg) scale(1.12);
+        }
+    }
+    .contact:hover span {
         transform: translateX(5px);
+    }
+}
+.story {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 4%;
+    align-items: start;
+    padding: clamp(28px, 4.2vw, 58px) 5%;
+    background: #f8f3eb;
+    h2 {
+        font-size: clamp(16px, 1.95vw, 23px);
+        letter-spacing: 0.13em;
+        line-height: 1.8;
+    }
+    h2::after {
+        content: '';
+        display: block;
+        width: 68px;
+        height: 9px;
+        margin-top: 17px;
+        background:
+            radial-gradient(circle, #c6a675 0 3px, transparent 4px),
+            linear-gradient(90deg, #c7a881 35%, transparent 35% 65%, #c7a881 65%) center/100% 1px no-repeat;
+    }
+}
+.reader {
+    position: relative;
+    line-height: 2.1;
+    font-size: clamp(14px, 1.5vw, 16px);
+    &[data-fade]::after {
+        content: '';
+        position: absolute;
+        inset: auto 14px 0 0;
+        height: 2.6em;
+        pointer-events: none;
+        background: linear-gradient(transparent, #f8f3eb);
+    }
+    p {
+        white-space: pre-line;
+        font: inherit;
+        letter-spacing: 0.055em;
+        margin: 0;
+    }
+    button {
+        position: relative;
+        margin-left: 0.42em;
+        white-space: nowrap;
+        font: inherit;
+        font-size: 13px;
+        letter-spacing: 0.035em;
+        color: #816650;
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -9px -4px;
+        }
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    }
+}
+.copy {
+    max-height: 8lh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b89c80 transparent;
+    p {
+        max-width: 39em;
+        padding-right: 15px;
+    }
+}
+.probe {
+    display: none;
+}
+@media (min-width: 641px) and (max-width: 855px) {
+    .detail {
+        width: 92%;
+        gap: 4vw;
+        dl {
+            font-size: 12px;
+            margin: 12px 0 14px;
+            gap: 3px;
+        }
+        h2 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+    }
+    .shops a {
+        min-height: 49px;
+    }
+}
+@media (max-width: 640px) {
+    .detail {
+        width: 100%;
+        margin: 0 auto 40px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        h1 {
+            margin-bottom: 19px;
+        }
+        dl {
+            margin: 23px 0 28px;
+            padding: 16px 0;
+        }
+    }
+    .information {
+        display: contents;
+    }
+    .identity,
+    .purchase,
+    .story {
+        margin-inline: 7%;
+        min-width: 0;
+    }
+    .identity {
+        margin-top: 34px;
+    }
+    .story {
+        grid-row: 3;
+        display: block;
+        padding: 0;
+        background: transparent;
+        h2 {
+            display: none;
+        }
+    }
+    .purchase {
+        grid-row: 4;
+    }
+    .copy {
+        max-height: none;
+        overflow: visible;
+        scroll-margin-top: 24px;
+        p {
+            max-width: none;
+            padding: 0;
+        }
+    }
+    .reader[data-fade]::after {
+        display: none;
+    }
+    .probe {
+        display: block;
+        position: absolute;
+        inset: 0 0 auto;
+        height: 0;
+        visibility: hidden;
+        pointer-events: none;
+        clip-path: inset(50%);
+        overflow: hidden;
     }
 }

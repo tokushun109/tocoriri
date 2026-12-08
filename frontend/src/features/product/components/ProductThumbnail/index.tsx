@@ -20,7 +20,6 @@ const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) 
             <Image alt="" src={apiPath} />
         </div>
         <h3>{product.name}</h3>
-        <p>{product.category.name}</p>
     </Link>
 )
 export default ProductThumbnail
