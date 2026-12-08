@@ -76,6 +76,8 @@ describe('Product Detail Page Integration Test', () => {
         const params = Promise.resolve({ uuid: 'earrings-women-1' })
         render(await ProductDetail({ params }))
 
+        expect(screen.queryByRole('link', { name: '作品についてお問い合わせ' })).not.toBeInTheDocument()
+
         // 商品情報の表示を確認
         await waitFor(() => {
             expect(screen.getAllByText('女性向けイヤリング1')).toHaveLength(2)

@@ -25,3 +25,4 @@ export const Featured: Story = {
         })),
     },
 }
+export const MobileFeatured: Story = { ...Featured, globals: { viewport: { value: 'mobile1' } } }

@@ -26,6 +26,7 @@ describe('トップページ', () => {
     it.each([0, 1, 2, 3])('おすすめが%d件でも一覧と紹介への導線を保つ', async (n) => {
         vi.mocked(getCarouselImages).mockResolvedValueOnce(Array.from({ length: n }, (_, i) => photo(String(i))))
         render(await Home())
+        expect(screen.getByRole('heading', { level: 2, name: 'おすすめ' })).toBeInTheDocument()
         expect(screen.getByRole('heading', { level: 1, name: '好きも、大切も、編み込んで' })).toBeInTheDocument()
         expect(screen.getByRole('link', { name: '作品を見る' })).toHaveAttribute('href', '/product')
         expect(screen.getByRole('link', { name: 'とこりりについて' })).toHaveAttribute('href', '/about')

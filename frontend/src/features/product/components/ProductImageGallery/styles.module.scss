@@ -88,7 +88,7 @@
         min-width: 0;
         background: #f5efe8;
         img {
-            object-fit: cover;
+            object-fit: contain;
         }
         &[aria-pressed='true']::after {
             content: '';
