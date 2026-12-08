@@ -1,3 +1,4 @@
 import { PublicShell } from '@/components/layouts/PublicShell'
 
-export default PublicShell
+const HomeLayout = ({ children }: { children: React.ReactNode }) => <PublicShell>{children}</PublicShell>
+export default HomeLayout
