@@ -1,0 +1,25 @@
+.shell {
+    --paper: #fffdf9;
+    --ink: #483c34;
+    --line: #d7ccc1;
+    --roman: Baskerville, 'Times New Roman', serif;
+    --ease: cubic-bezier(0.21, 0.8, 0.22, 1);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif;
+    font-size: 15px;
+    letter-spacing: 0.055em;
+    line-height: 2;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+
+    > main {
+        flex: 1;
+        min-width: 0;
+    }
+    :focus-visible {
+        outline: 2px solid #886846;
+        outline-offset: 4px;
+    }
+}

@@ -1,43 +1,16 @@
-.container {
-    .message {
-        position: relative;
-        font-size: 12px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 4px;
-        margin-bottom: 4px;
-
-        .reply {
-            display: inline-block;
-            transform: scaleX(-1);
-            position: relative;
-            top: 2px;
-        }
-    }
-
-    .icon-area {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 24px;
-    }
-
-    .share-button {
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        transition: transform 0.2s ease;
-
-        &:hover {
-            transform: scale(1.1);
-        }
-
-        &:focus {
-            outline: 2px solid $primary;
-            outline-offset: 2px;
-            border-radius: 4px;
-        }
+.container,
+.icon-area {
+    display: flex;
+    align-items: center;
+}
+.share-button {
+    display: grid;
+    place-items: center;
+    color: inherit;
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+    &:hover {
+        color: #483c34;
     }
 }

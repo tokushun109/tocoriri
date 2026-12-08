@@ -1,37 +1,5 @@
-.container {
-    .main {
-        margin: 0 auto;
-        max-width: $xl;
-        min-height: calc(100svh - $pc-footer-height);
-        padding: 0 48px;
-
-        @include media(sm) {
-            padding: 0 16px;
-            min-height: calc(100svh - $sp-footer-height - $sp-menu-height);
-        }
-
-        .title {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 160px;
-            font-size: 70px;
-            font-weight: 700;
-            color: $primary;
-
-            &.default {
-                @include media(sm) {
-                    display: none;
-                }
-            }
-        }
-
-        .no-title-space {
-            height: 32px;
-
-            @include media(sm) {
-                height: 0;
-            }
-        }
-    }
+.main {
+    max-width: 1280px;
+    margin: auto;
+    padding: clamp(36px, 6vw, 84px) clamp(18px, 6vw, 80px);
 }

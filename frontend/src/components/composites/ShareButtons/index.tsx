@@ -1,9 +1,6 @@
 'use client'
 
-import { Facebook, Reply, X } from '@mui/icons-material'
-
-import { Icon } from '@/components/bases/Icon'
-import { ColorType } from '@/types'
+import { Facebook, X } from '@mui/icons-material'
 
 import styles from './styles.module.scss'
 
@@ -37,25 +34,15 @@ export const ShareButtons = ({ url }: Props) => {
 
     return (
         <div className={styles['container']}>
-            <div className={styles['message']}>
-                <div className={styles['reply']}>
-                    <Reply />
-                </div>
-                <div>Share This Page♪</div>
-            </div>
             <div className={styles['icon-area']}>
                 <div>
                     <button aria-label="X(Twitter)でシェア" className={styles['share-button']} onClick={handleXShare} type="button">
-                        <Icon color={ColorType.Primary} contrast shadow={false} size={40}>
-                            <X />
-                        </Icon>
+                        <X fontSize="inherit" />
                     </button>
                 </div>
                 <div>
                     <button aria-label="Facebookでシェア" className={styles['share-button']} onClick={handleFacebookShare} type="button">
-                        <Icon color={ColorType.Primary} contrast shadow={false} size={40}>
-                            <Facebook />
-                        </Icon>
+                        <Facebook fontSize="inherit" />
                     </button>
                 </div>
             </div>

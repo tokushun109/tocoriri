@@ -1,18 +1,21 @@
-import classNames from 'classnames'
+import Link from 'next/link'
 
 import { ShareButtons } from '@/components/composites/ShareButtons'
 
-import { MobileMenu } from './components/MobileMenu'
 import styles from './styles.module.scss'
 
-export const Footer = () => {
-    return (
-        <footer className={styles['container']}>
+export const Footer = () => (
+    <footer className={styles['footer']}>
+        <Link aria-label="とこりり トップ" className={styles['brand']} href="/">
+            tocoriri
+        </Link>
+        <nav aria-label="フッター">
+            <Link href="/link">販売先・SNS</Link>
+            <Link href="/contact">お問い合わせ</Link>
+        </nav>
+        <div className={styles['credit']}>
+            <small>© 2022 tocoriri</small>
             <ShareButtons />
-            <span>©︎ 2022 とこりり</span>
-            <div className={classNames(styles['mobile-menu'], styles['sm'])}>
-                <MobileMenu />
-            </div>
-        </footer>
-    )
-}
+        </div>
+    </footer>
+)
