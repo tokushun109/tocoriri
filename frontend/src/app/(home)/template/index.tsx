@@ -1,90 +1,88 @@
-'use client'
-
-import classNames from 'classnames'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
-import { Slide } from '@/components/animations/Slide'
-import { Indicator } from '@/components/bases/Indicator'
-import { Carousel } from '@/components/composites/Carousel'
-import SlideShow from '@/components/composites/SlideShow'
-import Section from '@/components/layouts/Section'
 import { IThumbnail } from '@/features/product/type'
-import { ColorType } from '@/types'
-import { NavigationType } from '@/types/enum/navigation'
 
 import styles from './styles.module.scss'
 
-type Props = {
-    carouselImages: IThumbnail[]
-}
+const Strand = () => (
+    <span aria-hidden="true" className={styles['strand']}>
+        <i />
+    </span>
+)
 
-const HomeTemplate = ({ carouselImages }: Props) => {
-    const router = useRouter()
-
+const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
+    const seen = new Set<string>()
+    const featured = carouselImages
+        .filter(({ product, apiPath }) => {
+            if (!apiPath || seen.has(product.uuid)) return false
+            seen.add(product.uuid)
+            return true
+        })
+        .slice(0, 3)
     return (
-        <div className={styles['container']}>
-            <div className={classNames(styles['logo-area'], styles['default'])}>
-                <h1>
-                    <Image
-                        alt="とこりり"
-                        height={200}
-                        priority
-                        src="/logo/tocoriri_logo.png"
-                        style={{
-                            objectFit: 'cover',
-                        }}
-                        width={400}
-                    />
-                </h1>
+        <>
+            <div className={styles['hero']}>
+                <Image
+                    alt="アイボリーのニットの袖口に、淡いピンクと緑の天然石のブレスレット"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 220vw, 100vw"
+                    src="/image/renewal/wrist.webp"
+                />
+                <div>
+                    <Strand />
+                    <h1>日々に、ひと粒の彩りを。</h1>
+                    <Link className={styles['action']} href="/product">
+                        作品を見る
+                    </Link>
+                </div>
             </div>
-            <Slide>
-                <div className={classNames(styles['carousel-area'], styles['default'])}>
-                    <Carousel items={carouselImages} />
+            <section className={styles['featured']}>
+                <div className={styles['heading']}>
+                    <h2>季節のおすすめ</h2>
+                    <Link className={styles['action']} href="/product">
+                        すべての作品
+                    </Link>
                 </div>
-            </Slide>
-            <Slide>
-                <div className={classNames(styles['slide-show-area'], styles['sm'])}>
-                    <SlideShow items={carouselImages} size="90vw" />
+                {featured.length ? (
+                    <div className={styles['gallery']}>
+                        {featured.map(({ apiPath, product }) => (
+                            <Link href={`/product/${product.uuid}`} key={product.uuid}>
+                                <div>
+                                    <Image alt="" fill sizes="(max-width: 640px) 88vw, 28vw" src={apiPath} />
+                                </div>
+                                <h3>{product.name}</h3>
+                                <p>{product.category.name}</p>
+                            </Link>
+                        ))}
+                    </div>
+                ) : (
+                    <p>ただいま、おすすめの作品を準備しています。</p>
+                )}
+            </section>
+            <section className={styles['story']}>
+                <Image
+                    alt="生成りの糸に淡いピンクと緑の石を並べた編みかけのブレスレット"
+                    height={1024}
+                    sizes="(max-width: 640px) 100vw, 48vw"
+                    src="/image/renewal/handwork.webp"
+                    width={1536}
+                />
+                <div>
+                    <Strand />
+                    <h2>石と糸を、ひとつずつ。</h2>
+                    <p>
+                        ふと手元を見たときに、好きな色が目に入る。
+                        <br />
+                        そんな小さな楽しみを、一緒に編み込んでいます。
+                    </p>
+                    <Link className={styles['action']} href="/about">
+                        とこりりについて
+                    </Link>
                 </div>
-            </Slide>
-            <Section
-                button
-                buttonLabel="詳しくはこちら"
-                color={ColorType.Primary}
-                onButtonClick={() => {
-                    router.push(NavigationType.About)
-                }}
-                title="About"
-            >
-                <p>仕事や出産、育児、家事...</p>
-                <p>頑張る女性の味方になりたい、</p>
-                <p>
-                    そんな想いで
-                    <br className={styles['sm']} />
-                    マクラメ編みのアクセサリーを作っています。
-                </p>
-            </Section>
-            <Section
-                button
-                buttonLabel="お問い合わせフォーム"
-                color={ColorType.Primary}
-                contrast
-                onButtonClick={() => {
-                    router.push(NavigationType.Contact)
-                }}
-                title="Contact"
-            >
-                <p>お問い合わせ・ご意見・ご相談はこちらから</p>
-            </Section>
-            <div className={styles['border']} />
-            <span className={styles['indicator']}>
-                <Indicator>
-                    Scroll<span className={styles['arrow']}>→</span>
-                </Indicator>
-            </span>
-        </div>
+            </section>
+        </>
     )
 }
-
 export default HomeTemplate
