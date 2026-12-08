@@ -7,7 +7,6 @@ const AboutTemplate = () => (
     <article className={styles['about']} data-full-width="">
         <div className={styles['hero']}>
             <Image alt="花のそばで色とりどりの天然石を選ぶ様子" fill priority sizes="100vw" src="/image/renewal/about-stones.webp" />
-            <span aria-hidden="true">About</span>
             <h1>とこりりについて</h1>
         </div>
         <section className={styles['intro']} data-reveal="">
