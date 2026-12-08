@@ -65,6 +65,7 @@ export default defineConfig({
                         '@emotion/styled',
                         '@mui/material',
                         '@mui/icons-material',
+                        '@mui/icons-material/Tune',
                         'framer-motion',
                         'classnames',
                         'sonner',

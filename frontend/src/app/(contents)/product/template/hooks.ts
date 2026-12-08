@@ -114,6 +114,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
     }
 
     return {
+        activeCount: Number(!!filteredCondition.category) + Number(!!filteredCondition.target),
         failed,
         isFetchingProducts,
         loadingCategoryUUIDs,

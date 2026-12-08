@@ -20,21 +20,17 @@
         text-decoration: underline;
         text-underline-offset: 4px;
     }
-    @media (prefers-reduced-motion: no-preference) {
-        animation: appear 0.55s var(--ease) both;
-    }
 }
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
 }
-.filters {
+.toggle {
+    display: none;
+}
+.catalog .filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(16px, 3vw, 40px);
@@ -45,6 +41,16 @@
         font-size: 13px;
     }
     select {
+        &:focus {
+            outline: none;
+            border-color: #735039;
+            box-shadow: 0 1px #735039;
+        }
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 2px #735039;
+            background: #f8f1e9;
+        }
         appearance: auto;
         display: block;
         cursor: pointer;
@@ -57,5 +63,44 @@
         color: var(--ink);
         font: inherit;
         font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        font: inherit;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: #624936;
+        span {
+            font-size: 11px;
+            border-bottom: 1px solid #aa8260;
+        }
+        &[aria-expanded='true'] {
+            color: #794c2c;
+        }
+    }
+    .catalog .filters {
+        margin: 24px 0 32px;
+        &[data-expanded='false'] {
+            display: none;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            animation: unfold 0.32s var(--ease) both;
+        }
+    }
+}
+@keyframes unfold {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }

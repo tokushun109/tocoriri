@@ -16,6 +16,10 @@ describe('Link Page Integration Test', () => {
 
         expect(screen.getByRole('heading', { level: 1, name: '天然石と手編みのアクセサリー' })).toBeInTheDocument()
         expect(screen.getByRole('button', { name: 'メニューを開く' })).toBeInTheDocument()
+        const footer = within(screen.getByRole('contentinfo'))
+        expect(footer.getAllByRole('link').map((el) => el.getAttribute('href'))).toEqual(['/link', '/contact'])
+        expect(footer.queryByRole('button')).toBeNull()
+        expect(footer.getByText('© 2022 tocoriri')).toBeInTheDocument()
         const workNavigation = screen.getByRole('navigation', { name: '作品を見る・購入する' })
         expect(workNavigation).toHaveAccessibleDescription('お持ちのアカウントに合わせて、ショップをお選びください。')
         const workLinks = within(workNavigation).getAllByRole('link')

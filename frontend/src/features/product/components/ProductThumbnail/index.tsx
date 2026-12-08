@@ -9,6 +9,7 @@ import { IThumbnail } from '../../type'
 const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) => (
     <Link
         className={styles['tile']}
+        data-reveal=""
         href={`/product/${product.uuid}`}
         onClick={(e) => {
             const photo = e.currentTarget.querySelector('div')

@@ -7,11 +7,11 @@ import styles from './styles.module.scss'
 export const ProductDetail = ({ product }: { product: IProduct }) => (
     <article className={styles['detail']}>
         <ProductImageGallery key={product.uuid} product={product} />
-        <div>
+        <div data-page-copy="">
             <p className={styles['caption']}>{product.category.name}</p>
             <h1>{product.name}</h1>
             <p className={styles['copy']}>{product.description}</p>
-            <dl>
+            <dl data-reveal="">
                 {product.target.uuid && (
                     <>
                         <dt>対象</dt>
@@ -30,7 +30,7 @@ export const ProductDetail = ({ product }: { product: IProduct }) => (
                 )}
             </dl>
             <h2>購入先</h2>
-            <div className={styles['shops']}>
+            <div className={styles['shops']} data-reveal="">
                 {product.siteDetails.length ? (
                     product.siteDetails.map((site) => (
                         <a href={site.detailUrl} key={site.uuid} rel="noopener noreferrer" target="_blank">
