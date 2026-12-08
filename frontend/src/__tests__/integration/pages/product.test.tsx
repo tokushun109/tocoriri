@@ -40,6 +40,20 @@ describe('Product Page Integration Test', () => {
         expect(screen.getByText('2件適用中')).toBeInTheDocument()
     })
 
+    it('絞り込みに失敗しても同じ条件を選び直さずに再取得できる', async () => {
+        mockGetCategories.mockResolvedValue([{ uuid: 'cat', name: 'リング' }])
+        mockGetTargets.mockResolvedValue([])
+        mockGetProductsByCategory.mockResolvedValue([]).mockResolvedValueOnce([]).mockRejectedValueOnce(new Error('offline'))
+        render(await Product())
+        fireEvent.change(screen.getByLabelText('作品の種類'), { target: { value: 'cat' } })
+        fireEvent.click(await screen.findByRole('button', { name: 'もう一度読み込む' }))
+        await screen.findByText('条件に合う作品が見つかりませんでした。')
+        expect(mockGetProductsByCategory).toHaveBeenCalledTimes(3)
+        expect(mockGetProductsByCategory.mock.calls[2]).toEqual(mockGetProductsByCategory.mock.calls[1])
+        expect(screen.getByLabelText('作品の種類')).toHaveValue('cat')
+        expect(screen.queryByRole('button', { name: 'もう一度読み込む' })).not.toBeInTheDocument()
+    })
+
     it('条件の開閉で選択値と適用数を維持する', async () => {
         const media = window.matchMedia('(max-width: 640px)')
         vi.mocked(window.matchMedia).mockReturnValueOnce({ ...media, matches: true })

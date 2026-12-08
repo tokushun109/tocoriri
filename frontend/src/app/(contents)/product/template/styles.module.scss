@@ -39,6 +39,25 @@
         text-align: center;
         font-size: 14px;
     }
+    p[role='status']:has(+ .retry) {
+        padding: 54px 0 20px;
+    }
+    .retry {
+        display: block;
+        margin: 0 auto 54px;
+        border: 1px solid #ab9078;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        padding: 0 25px;
+        min-height: 46px;
+        background: transparent;
+        cursor: pointer;
+        &:is(:hover, :focus-visible, :active) {
+            background: #f0e4d7;
+        }
+    }
     nav {
         margin-top: 64px;
         font-size: 12px;

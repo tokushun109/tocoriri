@@ -16,6 +16,7 @@
     }
 }
 .hero {
+    background: #f6f1ea;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -114,6 +115,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.4vw;
     div {
+        display: grid;
+        place-items: center;
+        color: #745e50;
+        font-size: 12px;
+        letter-spacing: 0.05em;
         aspect-ratio: 1;
         position: relative;
         overflow: hidden;

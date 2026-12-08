@@ -1,14 +1,14 @@
 'use client'
-import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import { IProduct } from '../../type'
+import { Photo } from '../Photo'
 import { revealPhoto } from '../photoTransition'
 import styles from './styles.module.scss'
 export const ProductImageGallery = ({ product }: { product: IProduct }) => {
     const photos = product.productImages || []
     const [index, setIndex] = useState<number>(0)
-    const [broken, setBroken] = useState<string[]>([])
+
     const frame = useRef<HTMLDivElement>(null)
     useEffect(() => {
         const id = requestAnimationFrame(() => {
@@ -20,7 +20,7 @@ export const ProductImageGallery = ({ product }: { product: IProduct }) => {
     const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length)
     const number = (n: number) => String(n).padStart(2, '0')
     const current = photos[index]
-    const fail = (uuid: string) => setBroken((prev) => (prev.includes(uuid) ? prev : [...prev, uuid]))
+
     return (
         <div className={styles['album']}>
             <div
@@ -41,19 +41,19 @@ export const ProductImageGallery = ({ product }: { product: IProduct }) => {
                 }}
                 ref={frame}
             >
-                {current?.apiPath && !broken.includes(current.uuid) ? (
-                    <Image
+                {current ? (
+                    <Photo
                         alt={product.name}
                         draggable={false}
+                        fallback={<p>写真を表示できません</p>}
                         fill
                         key={current.uuid}
-                        onError={() => fail(current.uuid)}
                         priority
                         sizes="(max-width:640px) 100vw, (max-width:1350px) 47vw, 630px"
                         src={current.apiPath}
                     />
                 ) : (
-                    <p>{current ? '写真を表示できません' : '写真を準備しています'}</p>
+                    <p>写真を準備しています</p>
                 )}
             </div>
             {photos.length > 1 && (
@@ -94,11 +94,7 @@ export const ProductImageGallery = ({ product }: { product: IProduct }) => {
                                 onClick={() => setIndex(i)}
                                 type="button"
                             >
-                                {photo.apiPath && !broken.includes(photo.uuid) ? (
-                                    <Image alt={`${product.name} ${i + 1}`} fill onError={() => fail(photo.uuid)} sizes="60px" src={photo.apiPath} />
-                                ) : (
-                                    i + 1
-                                )}
+                                <Photo alt={`${product.name} ${i + 1}`} fallback={i + 1} fill sizes="60px" src={photo.apiPath} />
                             </button>
                         ))}
                     </div>

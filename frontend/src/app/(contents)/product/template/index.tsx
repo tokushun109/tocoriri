@@ -91,11 +91,16 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
                     {isFetchingProducts
                         ? '読み込み中…'
                         : failed
-                          ? '作品を取得できませんでした。条件を選び直してください。'
+                          ? '作品を読み込めませんでした。'
                           : !visibleProductsByCategory.length
                             ? '条件に合う作品が見つかりませんでした。'
                             : ''}
                 </p>
+                {failed && (
+                    <button className={styles['retry']} onClick={onSelect} type="button">
+                        もう一度読み込む
+                    </button>
+                )}
                 {!failed &&
                     !isFetchingProducts &&
                     visibleProductsByCategory.map((v) => (
