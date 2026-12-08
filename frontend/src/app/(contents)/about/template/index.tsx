@@ -1,64 +1,120 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { ISite } from '@/features/site/type'
-
 import styles from './styles.module.scss'
-const SiteLinks = ({ items }: { items: ISite[] }) => (
-    <ul>
-        {items.map((site) => (
-            <li key={site.uuid || site.name}>
-                {site.url ? (
-                    <a href={site.url} rel="noopener noreferrer" target="_blank">
-                        {site.name}
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                ) : (
-                    site.name
-                )}
-            </li>
-        ))}
-    </ul>
-)
-const AboutTemplate = ({ snsList, salesSiteList }: { salesSiteList: ISite[]; snsList: ISite[] }) => (
-    <article className={styles['about']}>
-        <h1>とこりりについて</h1>
-        <Image
-            alt="石を通した細い糸を指先で結び、編み目を整える様子"
-            height={1024}
-            priority
-            sizes="(max-width:800px) 88vw, 720px"
-            src="/image/renewal/hands.webp"
-            width={1536}
-        />
-        <h2 data-reveal="">とこりりのはじまり</h2>
-        <p data-reveal="">とこりりはハンドメイドのマクラメ編みアクセサリーを制作・販売しているお店です。</p>
-        <p data-reveal="">仕事や出産、育児、家事… 慌ただしい毎日の中で頑張る女性の味方になりたい、そんな想いでとこりりは生まれました。</p>
-        <p data-reveal="">
-            とこりりのモノづくりの根底には「人の役に立ちたい」「私の作品で元気づけたい」という思いがあり、制作活動の原動力となっています。
-        </p>
-        <h2 data-reveal="">マクラメ編みの繊細さ</h2>
-        <p data-reveal="">マクラメ編みとは手で紐を「結ぶ」という工程を繰り返し模様を生み出す技法のこと。</p>
-        <p data-reveal="">
-            同じデザインで編んでも使用する糸によって仕上がりの印象が大きく変化するマクラメ。作品に合わせて材質・艶感・質感・太さなどを選定しています。
-        </p>
-        <p data-reveal="">ハンドメイドだからこそ生み出せる繊細な模様をぜひお楽しみください♪</p>
-        <h2 data-reveal="">オシャレなだけじゃない＋α</h2>
-        <p data-reveal="">「日常の小さな悩みを解決する」「目に留まるたび励まされる」そんなモノづくりを大切にしています。</p>
-        <p data-reveal="">
-            アロマを楽しむアイテムや、静電気対策に役立つアイテム、大事な人と分かち合うお揃いアイテムなど「オシャレなだけじゃない！」「あったら、ちょっと嬉しい♪」アクセサリーを制作しています。
-        </p>
-        <Link className={styles['action']} href="/product">
-            作品を見る<span aria-hidden="true">→</span>
-        </Link>
-        <section data-reveal="">
-            <h2>販売先・SNS</h2>
-            <SiteLinks items={salesSiteList} />
-            {snsList.length > 0 && <SiteLinks items={snsList} />}
+
+const AboutTemplate = () => (
+    <article className={styles['about']} data-full-width="">
+        <div className={styles['hero']}>
+            <Image alt="花のそばで色とりどりの天然石を選ぶ様子" fill priority sizes="100vw" src="/image/renewal/about-stones.webp" />
+            <span aria-hidden="true">About</span>
+            <h1>とこりりについて</h1>
+        </div>
+        <section className={styles['intro']} data-reveal="">
+            <h2>好きも、大切も、編み込んで</h2>
+            <p>
+                とこりりは、天然石のブレスレットを中心に、
+                <br />
+                日々の装いにそっとなじむ
+                <br />
+                アクセサリーを作っています。
+            </p>
+            <p>
+                慌ただしい朝、袖をまくったときに
+                <br />
+                ふと、手もとの好きな色が目に入る。
+                <br />
+                それだけで、ちょっと元気になれたら。
+            </p>
+            <p>そんな想いから、とこりりは生まれました。</p>
         </section>
+        <section className={styles['craft']}>
+            <div className={styles['photos']} data-reveal="">
+                <Image
+                    alt="指先で天然石と糸を合わせていく様子"
+                    height={693}
+                    sizes="(max-width: 767px) 81vw, 41vw"
+                    src="/image/renewal/hands.webp"
+                    width={1040}
+                />
+                <Image
+                    alt="淡いピンクと若草色の天然石と編み目の細部"
+                    height={600}
+                    sizes="(max-width: 767px) 49vw, 25vw"
+                    src="/image/renewal/handwork.webp"
+                    width={900}
+                />
+            </div>
+            <div className={styles['copy']} data-reveal="">
+                <h2>小さなところまで、丁寧に。</h2>
+                <p>
+                    天然石の色や透明感、
+                    <br />
+                    ひと粒の大きさや、隣り合う色のバランス。
+                </p>
+                <p>
+                    ほんの少しの違いで、
+                    <br />
+                    アクセサリーの表情は変わります。
+                </p>
+                <p>
+                    ひとつで身につけても、
+                    <br />
+                    お気に入りのアクセサリーと重ねても、
+                    <br />
+                    自然と手もとになじむように。
+                </p>
+                <p>
+                    そんなさりげない華奢さを大切に、
+                    <br />
+                    ひとつひとつ、手作業で仕立てています。
+                </p>
+            </div>
+        </section>
+        <section className={styles['wear']}>
+            <Image
+                alt="ニットの袖口からのぞく天然石のブレスレット"
+                data-reveal=""
+                height={787}
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/image/renewal/about-wrist.webp"
+                width={1180}
+            />
+            <div className={styles['copy']} data-reveal="">
+                <h2>あなただけの、好きと大切。</h2>
+                <p>
+                    いつも惹かれる、好きな色。
+                    <br />
+                    自分が生まれた月の石。
+                    <br />
+                    大切な人を思い浮かべて選ぶ色。
+                </p>
+                <p>
+                    アクセサリーを選ぶ理由は、
+                    <br />
+                    きっと、人それぞれです。
+                </p>
+                <p>
+                    自分への小さなご褒美にも、
+                    <br />
+                    大切な人への贈りものにも。
+                </p>
+                <p>
+                    あなたにとって特別なひとつが、
+                    <br />
+                    ここで見つかりますように。
+                </p>
+            </div>
+        </section>
+        <div className={styles['end']}>
+            <Link className={styles['action']} href="/product">
+                作品を見る
+            </Link>
+        </div>
         <nav aria-label="パンくず">
             <Link href="/">トップ</Link> / とこりりについて
         </nav>
     </article>
 )
+
 export default AboutTemplate
