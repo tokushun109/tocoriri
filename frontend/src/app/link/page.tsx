@@ -1,4 +1,4 @@
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { PublicShell } from '@/components/layouts/PublicShell'
 
 import { DESCRIPTION, HERO_IMAGE, SHOP_LINKS, SOCIAL_LINKS } from './constants'
 import LinkTemplate from './template'
@@ -25,15 +25,9 @@ export function generateMetadata(): Metadata {
     }
 }
 
-const LinkPage = () => {
-    const googleTag = process.env.GOOGLE_TAG
-
-    return (
-        <>
-            <LinkTemplate shopLinks={SHOP_LINKS} socialLinks={SOCIAL_LINKS} />
-            {googleTag ? <GoogleAnalytics gaId={googleTag} /> : null}
-        </>
-    )
-}
-
+const LinkPage = () => (
+    <PublicShell>
+        <LinkTemplate shopLinks={SHOP_LINKS} socialLinks={SOCIAL_LINKS} />
+    </PublicShell>
+)
 export default LinkPage
