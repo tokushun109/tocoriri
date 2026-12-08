@@ -183,10 +183,10 @@ describe('Product Detail Page Integration Test', () => {
 
         // ボタンが正しく表示されていることを確認
         await waitFor(() => {
-            const creemaButton = screen.getByRole('button', { name: /Creema/i })
-            const minneButton = screen.getByRole('button', { name: /minne/i })
-            expect(creemaButton).toBeInTheDocument()
-            expect(minneButton).toBeInTheDocument()
+            const creemaButton = screen.getByRole('link', { name: /Creema/i })
+            const minneButton = screen.getByRole('link', { name: /minne/i })
+            expect(creemaButton).toHaveAttribute('href', 'https://creema.jp/item/1')
+            expect(minneButton).toHaveAttribute('href', 'https://minne.com/item/1')
         })
     })
 
