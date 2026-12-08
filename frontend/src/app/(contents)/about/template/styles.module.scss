@@ -65,14 +65,6 @@
         z-index: -1;
         background: linear-gradient(transparent 50%, #fffdf954 65%, #fffdf9ec 88%, var(--surface));
     }
-    span {
-        font:
-            italic 17px/1.8 Didot,
-            'Bodoni 72',
-            var(--roman, serif);
-        letter-spacing: 0.1em;
-        color: #815d49;
-    }
 }
 .intro {
     padding: 47px 3% 72px;
