@@ -22,7 +22,7 @@ const LinkTemplate = ({ shopLinks, socialLinks }: Props) => (
             <p id="work-links-guidance">お持ちのアカウントに合わせて、ショップをお選びください。</p>
             <ul className={styles['work-links']}>
                 {shopLinks.map(({ href, name }) => (
-                    <li key={href}>
+                    <li data-reveal="" key={href}>
                         <a aria-label={`${name}の作品一覧`} href={href} rel="noopener" target="_blank">
                             {name}
                         </a>
@@ -43,7 +43,7 @@ const LinkTemplate = ({ shopLinks, socialLinks }: Props) => (
                 {socialLinks.length > 1 ? <h2 className={styles['section-title']}>SNS</h2> : null}
                 <ul>
                     {socialLinks.map(({ href, icon: Icon, name }) => (
-                        <li key={href}>
+                        <li data-reveal="" key={href}>
                             <a className={styles['social-link']} href={href} rel="noopener" target="_blank">
                                 {Icon ? (
                                     <span aria-hidden="true">

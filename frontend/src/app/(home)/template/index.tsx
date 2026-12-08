@@ -39,7 +39,7 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
                 </div>
             </div>
             <section className={styles['featured']}>
-                <div className={styles['heading']}>
+                <div className={styles['heading']} data-reveal="">
                     <h2>季節のおすすめ</h2>
                     <Link className={styles['action']} href="/product">
                         すべての作品
@@ -48,7 +48,7 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
                 {featured.length ? (
                     <div className={styles['gallery']}>
                         {featured.map(({ apiPath, product }) => (
-                            <Link href={`/product/${product.uuid}`} key={product.uuid}>
+                            <Link data-reveal="" href={`/product/${product.uuid}`} key={product.uuid}>
                                 <div>
                                     <Image alt="" fill sizes="(max-width: 640px) 88vw, 28vw" src={apiPath} />
                                 </div>
@@ -61,7 +61,7 @@ const HomeTemplate = ({ carouselImages }: { carouselImages: IThumbnail[] }) => {
                     <p>ただいま、おすすめの作品を準備しています。</p>
                 )}
             </section>
-            <section className={styles['story']}>
+            <section className={styles['story']} data-reveal="">
                 <Image
                     alt="生成りの糸に淡いピンクと緑の石を並べた編みかけのブレスレット"
                     height={1024}

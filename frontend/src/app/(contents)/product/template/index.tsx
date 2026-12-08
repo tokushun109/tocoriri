@@ -1,6 +1,8 @@
 'use client'
 
+import Tune from '@mui/icons-material/Tune'
 import Link from 'next/link'
+import { useState } from 'react'
 
 import { IClassification } from '@/features/classification/type'
 import { ProductsByCategoryDisplay } from '@/features/product/components/ProductsByCategoryDisplay'
@@ -16,7 +18,8 @@ type Props = {
 }
 
 const ProductTemplate = ({ productsByCategory: initialProductsByCategory, categories, targets }: Props) => {
-    const { failed, isFetchingProducts, loadingCategoryUUIDs, onClickMore, onSelect, visibleProductsByCategory } = useProductTemplate({
+    const [expanded, setExpanded] = useState<boolean>(false)
+    const { activeCount, failed, isFetchingProducts, loadingCategoryUUIDs, onClickMore, onSelect, visibleProductsByCategory } = useProductTemplate({
         initialProductsByCategory,
     })
 
@@ -26,9 +29,21 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
     ] as const
     return (
         <div className={styles['catalog']}>
-            <h1>作品一覧</h1>
+            <div className={styles['heading']}>
+                <h1>作品一覧</h1>
+                <button
+                    aria-controls="product-filters"
+                    aria-expanded={expanded}
+                    className={styles['toggle']}
+                    onClick={() => setExpanded((open) => !open)}
+                    type="button"
+                >
+                    <Tune fontSize="small" />
+                    絞り込み{activeCount > 0 && <span>{activeCount}件適用中</span>}
+                </button>
+            </div>
             <p>天然石の色や、手元に着けたときの雰囲気から。</p>
-            <div className={styles['filters']}>
+            <div className={styles['filters']} data-expanded={expanded} id="product-filters">
                 {fields.map(([key, label, options]) => (
                     <label key={key}>
                         {label}

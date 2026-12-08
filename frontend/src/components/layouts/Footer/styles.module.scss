@@ -1,51 +1,37 @@
 .footer {
-    padding: 44px max(6vw, 18px) 14px;
+    padding: 30px 6vw;
     background: var(--paper, #fffdf9);
     color: var(--ink, #483c34);
     border-top: 1px solid #ebe3dc;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 12px;
     nav {
         display: flex;
-        gap: 24px;
+        gap: clamp(22px, 3vw, 44px);
     }
     a {
-        color: inherit;
-        font-size: 13px;
-        min-height: 44px;
         display: flex;
         align-items: center;
+        min-height: 44px;
+        color: inherit;
+        font-size: 14px;
+        &:hover {
+            color: #835f42;
+        }
     }
-    .brand {
-        font:
-            34px/1 Didot,
-            'Bodoni 72',
-            var(--roman, Baskerville, serif);
-        letter-spacing: 0.16em;
+    small {
+        font: 14px var(--roman, Baskerville, serif);
+        letter-spacing: 0.07em;
+        color: #715f51;
     }
-    a:hover {
-        color: #956f54;
-    }
-}
-.credit {
-    flex-basis: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #715f51;
-    border-top: 1px solid #ebe3dc;
-    padding-top: 10px;
-    font: 14px var(--roman, Baskerville, serif);
-}
-@media (max-width: 640px) {
-    .footer {
-        justify-content: center;
-        gap: 12px;
-        .brand {
-            font-size: 30px;
+    @media (max-width: 640px) {
+        flex-direction: column;
+        padding: 24px 5vw 32px;
+        gap: 9px;
+        small {
+            font-size: 13px;
         }
     }
 }

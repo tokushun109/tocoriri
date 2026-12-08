@@ -5,7 +5,7 @@ import { getProductsByCategory } from '@/apis/product'
 import { getTargets } from '@/apis/target'
 import Product from '@/app/(contents)/product/page'
 
-import { render, screen, waitFor } from '../helpers'
+import { fireEvent, render, screen, waitFor } from '../helpers'
 
 // APIモック
 vi.mock('@/apis/category')
@@ -21,6 +21,27 @@ describe('Product Page Integration Test', () => {
         vi.clearAllMocks()
     })
 
+    it('条件の開閉で選択値と適用数を維持する', async () => {
+        mockGetCategories.mockResolvedValue([{ uuid: 'cat', name: 'リング' }])
+        mockGetTargets.mockResolvedValue([{ uuid: 'women', name: 'レディース' }])
+        mockGetProductsByCategory.mockResolvedValue([])
+        render(await Product())
+        const toggle = screen.getByRole('button', { name: /絞り込み/ })
+        expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        fireEvent.click(toggle)
+        expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        const [category, target] = screen.getAllByRole('combobox')
+        fireEvent.change(category, { target: { value: 'cat' } })
+        fireEvent.change(target, { target: { value: 'women' } })
+        fireEvent.click(toggle)
+        expect(toggle).toHaveTextContent('2件適用中')
+        fireEvent.click(toggle)
+        expect(category).toHaveValue('cat')
+        expect(target).toHaveValue('women')
+        fireEvent.change(category, { target: { value: 'all' } })
+        fireEvent.change(target, { target: { value: 'all' } })
+        await waitFor(() => expect(toggle).not.toHaveTextContent('適用中'))
+    })
     it('商品一覧ページが正常に表示される', async () => {
         // モックデータの設定
         mockGetCategories.mockResolvedValue([

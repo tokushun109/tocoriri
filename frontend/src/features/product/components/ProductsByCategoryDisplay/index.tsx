@@ -15,7 +15,7 @@ export const ProductsByCategoryDisplay = ({ productsByCategory, hasMore, isLoadi
     if (!products.length) return null
     return (
         <section className={styles['group']}>
-            <h2>{category.name}</h2>
+            <h2 data-reveal="">{category.name}</h2>
             <div className={styles['grid']}>
                 {products.map((product) => (
                     <ProductThumbnail item={{ product, apiPath: product.productImages?.[0]?.apiPath || '' }} key={product.uuid} />

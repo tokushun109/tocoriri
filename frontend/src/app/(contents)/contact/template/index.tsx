@@ -75,7 +75,7 @@ const ContactTemplate = () => {
                                 'aria-describedby': message ? id + '-error' : undefined,
                             }
                             return (
-                                <div key={id}>
+                                <div data-reveal="" key={id}>
                                     <label htmlFor={id}>{label}</label>
                                     <small>{required ? '（必須）' : '（任意）'}</small>
                                     {type === 'textarea' ? <textarea {...props} maxLength={2000} rows={6} /> : <input {...props} type={type} />}
