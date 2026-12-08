@@ -1,42 +1,16 @@
-'use client'
+import Link from 'next/link'
 
-import { useMediaQuery } from '@mui/material'
-import { useRouter } from 'next/navigation'
-
-import { Chip } from '@/components/bases/Chip'
 import { Image } from '@/components/bases/Image'
-import { ColorType, FontSizeType } from '@/types'
 
 import styles from './styles.module.scss'
 import { IThumbnail } from '../../type'
-
-type Props = {
-    item: IThumbnail
-}
-
-const ProductThumbnail = ({ item }: Props) => {
-    const router = useRouter()
-
-    // スマホサイズ（600px以下）を検出
-    const isSmallScreen = useMediaQuery('(max-width:600px)')
-
-    const handleClick = () => {
-        router.push(`/product/${item.product.uuid}`)
-    }
-
-    return (
-        <div className={styles['container']} onClick={handleClick} style={{ cursor: 'pointer' }}>
-            <div className={styles['image-container']}>
-                <Image alt={item.product.name} src={item.apiPath} />
-                <div className={styles['chip']}>
-                    <Chip color={ColorType.Secondary} fontSize={isSmallScreen ? FontSizeType.Small : FontSizeType.SmMd}>
-                        {item.product.target.name}
-                    </Chip>
-                </div>
-            </div>
-            <div className={styles['name']}>{item.product.name}</div>
+const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) => (
+    <Link className={styles['tile']} href={`/product/${product.uuid}`}>
+        <div className={styles['photo']}>
+            <Image alt="" src={apiPath} />
         </div>
-    )
-}
-
+        <h3>{product.name}</h3>
+        <p>{product.category.name}</p>
+    </Link>
+)
 export default ProductThumbnail

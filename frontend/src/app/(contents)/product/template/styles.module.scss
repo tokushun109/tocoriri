@@ -1,58 +1,61 @@
-.container {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100svh - $pc-title-height - $pc-footer-height);
-
-    @include media(sm) {
-        min-height: calc(100svh - $sp-footer-height - $sp-menu-height);
+.catalog {
+    min-height: 52vh;
+    h1 {
+        font-weight: 400;
+        font-size: clamp(24px, 3vw, 36px);
+        letter-spacing: 0.14em;
     }
-
-    .search-area {
-        display: flex;
-        margin-bottom: 40px;
-
-        @include media(sm) {
-            display: block;
-            margin: 12px 0;
-        }
-
-        &__select {
-            width: 350px;
-
-            @include media(sm) {
-                width: auto;
-            }
-        }
+    > p,
+    nav {
+        font-size: 14px;
+        color: #705e50;
+        margin-top: 14px;
     }
-
-    .product-area {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-
-        &__no-product-message {
-            color: $primary;
-            font-size: $font-xlarge;
-            font-weight: $title-font-weight;
-            margin-top: 148px;
-            text-align: center;
-
-            @include media(sm) {
-                margin-top: 200px;
-                font-size: $font-normal;
-            }
-
-            .sm {
-                display: none;
-
-                @include media(sm) {
-                    display: block;
-                }
-            }
-        }
-
-        &__products-by-category {
-            margin-bottom: 64px;
-        }
+    nav {
+        margin-top: 64px;
+        font-size: 12px;
+    }
+    nav a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        animation: appear 0.55s var(--ease) both;
+    }
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 40px);
+    max-width: 600px;
+    margin: 36px 0;
+    label {
+        color: #705e50;
+        font-size: 13px;
+    }
+    select {
+        appearance: auto;
+        display: block;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #a89380;
+        border-radius: 0;
+        width: 100%;
+        height: 48px;
+        color: var(--ink);
+        font: inherit;
+        font-size: 16px;
     }
 }

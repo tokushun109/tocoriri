@@ -114,3 +114,5 @@ export const HairAccessory: Story = {
         },
     },
 }
+
+export const MissingPhoto: Story = { args: { item: { ...mockThumbnail, apiPath: '' } } }

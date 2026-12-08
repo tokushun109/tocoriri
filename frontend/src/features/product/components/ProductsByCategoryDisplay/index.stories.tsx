@@ -249,3 +249,5 @@ export const NecklaceCategory: Story = {
         },
     },
 }
+
+export const LoadingMore: Story = { args: { hasMore: true, isLoadingMore: true } }

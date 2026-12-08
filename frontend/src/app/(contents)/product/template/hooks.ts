@@ -22,6 +22,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
     const [productsByCategory, setProductsByCategory] = useState<IProductsByCategory[]>(initialProductsByCategory)
     const [isFetchingProducts, setIsFetchingProducts] = useState<boolean>(false)
     const [loadingCategoryUUIDs, setLoadingCategoryUUIDs] = useState<string[]>([])
+    const [failed, setFailed] = useState<boolean>(false)
     const latestRequestIdRef = useRef<number>(0)
 
     const visibleProductsByCategory = productsByCategory.filter((v) => v.products.length > 0)
@@ -30,6 +31,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
         const requestId = latestRequestIdRef.current + 1
         latestRequestIdRef.current = requestId
 
+        setFailed(false)
         setIsFetchingProducts(true)
         setLoadingCategoryUUIDs([])
 
@@ -46,6 +48,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
         } catch (error) {
             if (latestRequestIdRef.current !== requestId) return
 
+            setFailed(true)
             console.error('商品の一覧取得に失敗しました:', error)
             toast.error('商品の一覧取得に失敗しました。もう一度お試しください。')
         } finally {
@@ -65,6 +68,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
     const onClickMore = async (categoryUUID: string) => {
         if (isFetchingProducts || loadingCategoryUUIDs.includes(categoryUUID)) return
 
+        const requestId = latestRequestIdRef.current
         const targetCategory = productsByCategory.find((v) => v.category.uuid === categoryUUID)
         if (!targetCategory?.pageInfo.hasMore || !targetCategory.pageInfo.nextCursor) return
 
@@ -78,7 +82,7 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
                 target: filteredCondition.target?.value || 'all',
             })
             const nextCategoryProducts = nextProductsByCategory[0]
-            if (!nextCategoryProducts) return
+            if (latestRequestIdRef.current !== requestId || nextCategoryProducts?.category.uuid !== categoryUUID) return
 
             setProductsByCategory((prev) =>
                 prev.map((categoryProducts) => {
@@ -101,14 +105,16 @@ export const useProductTemplate = ({ initialProductsByCategory }: UseProductTemp
                 }),
             )
         } catch (error) {
+            if (latestRequestIdRef.current !== requestId) return
             console.error('商品の追加読み込みに失敗しました:', error)
             toast.error('商品の追加読み込みに失敗しました。もう一度お試しください。')
         } finally {
-            setLoadingCategoryUUIDs((prev) => prev.filter((v) => v !== categoryUUID))
+            if (latestRequestIdRef.current === requestId) setLoadingCategoryUUIDs((prev) => prev.filter((v) => v !== categoryUUID))
         }
     }
 
     return {
+        failed,
         isFetchingProducts,
         loadingCategoryUUIDs,
         onClickMore,

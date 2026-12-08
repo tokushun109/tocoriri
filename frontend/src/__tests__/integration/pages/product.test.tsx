@@ -93,8 +93,8 @@ describe('Product Page Integration Test', () => {
 
         // カテゴリーの表示を確認
         await waitFor(() => {
-            expect(screen.getAllByText('イヤリング')).toHaveLength(2)
-            expect(screen.getAllByText('リング')).toHaveLength(2)
+            expect(screen.getByRole('heading', { name: 'イヤリング', level: 2 })).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: 'リング', level: 2 })).toBeInTheDocument()
         })
 
         // 商品情報の表示を確認
@@ -178,7 +178,7 @@ describe('Product Page Integration Test', () => {
 
         // カテゴリーの表示を確認
         await waitFor(() => {
-            expect(screen.getAllByText('イヤリング')).toHaveLength(2)
+            expect(screen.getByRole('heading', { name: 'イヤリング', level: 2 })).toBeInTheDocument()
         })
 
         // 複数の商品情報が表示されることを確認
@@ -230,7 +230,7 @@ describe('Product Page Integration Test', () => {
 
         // フィルタリングオプションの表示を確認
         await waitFor(() => {
-            expect(screen.getAllByText('女性')).toHaveLength(2)
+            expect(screen.getByRole('option', { name: '女性' })).toBeInTheDocument()
             expect(screen.getAllByText('男性')).toHaveLength(1)
         })
 
