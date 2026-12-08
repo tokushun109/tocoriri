@@ -27,7 +27,7 @@ describe('Contact Page Integration Test', () => {
 
         // フォーム要素の表示を確認
         await waitFor(() => {
-            expect(screen.getByText('お問い合わせ・ご意見・ご相談はこちらから')).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: 'お問い合わせ' })).toBeInTheDocument()
             expect(screen.getByLabelText('お名前')).toBeInTheDocument()
             expect(screen.getByLabelText('会社名')).toBeInTheDocument()
             expect(screen.getByLabelText('電話番号(-を入れずに入力)')).toBeInTheDocument()
@@ -214,7 +214,7 @@ describe('Contact Page Integration Test', () => {
         })
     })
 
-    it('任意フィールドのみの入力でも送信が可能', async () => {
+    it('必須フィールドのみの入力でも送信が可能', async () => {
         // モックデータの設定
         mockPostContact.mockResolvedValue({ message: 'お問い合わせを受け付けました' })
 
