@@ -5,5 +5,5 @@
 # Frontend and infra use Node.js, backend API uses Go.
 
 nodejs 24.22.1 # Node.js LTS version for frontend and infrastructure
-golang 1.26.10 # Go version for backend API
+golang 1.26.11 # Go version for backend API
 opentofu 1.12.5 # IaC for the OpenTofu migration
