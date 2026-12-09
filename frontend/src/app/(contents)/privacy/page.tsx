@@ -43,13 +43,12 @@ const PrivacyPage = () => (
                     <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Google アナリティクス オプトアウト アドオン</a>
                 </li>
             </ul>
-            <p>管理者のログイン状態を保つためにもCookieを使用しています。</p>
         </section>
 
         <section className={styles['chapter']}>
             <h2>情報の保管と管理</h2>
             <p>お問い合わせ情報は、回答や対応履歴の確認に必要な期間保管します。</p>
-            <p>管理画面でお問い合わせの一覧を確認するには、管理者としてのログインが必要です。</p>
+            <p>お問い合わせ情報を閲覧できる人を、権限のある担当者に限っています。</p>
         </section>
 
         <section className={styles['chapter']} id="rights">
