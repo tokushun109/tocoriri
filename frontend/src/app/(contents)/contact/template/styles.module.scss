@@ -1,3 +1,24 @@
+.privacy-notice {
+    border-top: 1px solid var(--line, #dcd7d2);
+    padding-top: 12px;
+    font-size: 14px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+        min-height: 44px;
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.27em;
+        text-decoration-color: #a38b77;
+    }
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
 .page {
     max-width: 620px;
     margin: 0 auto 6vw;

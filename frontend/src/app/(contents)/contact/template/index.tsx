@@ -1,6 +1,8 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import OpenInNew from '@mui/icons-material/OpenInNew'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useForm, SubmitHandler } from 'react-hook-form'
@@ -86,6 +88,17 @@ const ContactTemplate = () => {
                             )
                         })}
                         {submitError && <p role="alert">{submitError}</p>}
+                        <p className={styles['privacy-notice']}>
+                            <Link
+                                aria-label="プライバシーポリシーを読む（新しいタブで開きます）"
+                                href="/privacy#inquiry"
+                                rel="noopener"
+                                target="_blank"
+                            >
+                                プライバシーポリシーを読む
+                                <OpenInNew aria-hidden="true" fontSize="inherit" />
+                            </Link>
+                        </p>
                         <button disabled={isSubmitting || !isValid} type="submit">
                             {isSubmitting ? '送信中...' : '送信する'}
                             <span aria-hidden="true">→</span>

@@ -9,7 +9,8 @@
     gap: 12px;
     nav {
         display: flex;
-        gap: clamp(22px, 3vw, 44px);
+        flex-wrap: wrap;
+        column-gap: clamp(16px, 3vw, 44px);
     }
     a {
         display: flex;
@@ -22,6 +23,7 @@
         }
     }
     small {
+        flex-shrink: 0;
         font: 14px var(--roman, Baskerville, serif);
         letter-spacing: 0.07em;
         color: #715f51;
@@ -30,6 +32,9 @@
         flex-direction: column;
         padding: 24px 5vw 32px;
         gap: 9px;
+        nav {
+            justify-content: center;
+        }
         small {
             font-size: 13px;
         }
