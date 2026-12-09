@@ -48,6 +48,7 @@ export const ProductImageGallery = ({ product }: { product: IProduct }) => {
                         fallback={<p>写真を表示できません</p>}
                         fill
                         key={current.uuid}
+                        loadingIndicator="status"
                         priority
                         sizes="(max-width:640px) 100vw, (max-width:1350px) 47vw, 630px"
                         src={current.apiPath}
@@ -94,7 +95,14 @@ export const ProductImageGallery = ({ product }: { product: IProduct }) => {
                                 onClick={() => setIndex(i)}
                                 type="button"
                             >
-                                <Photo alt={`${product.name} ${i + 1}`} fallback={i + 1} height={96} src={photo.apiPath} width={96} />
+                                <Photo
+                                    alt={`${product.name} ${i + 1}`}
+                                    fallback={i + 1}
+                                    height={96}
+                                    loadingIndicator="frame"
+                                    src={photo.apiPath}
+                                    width={96}
+                                />
                             </button>
                         ))}
                     </div>

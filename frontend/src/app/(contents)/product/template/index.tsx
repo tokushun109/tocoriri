@@ -54,7 +54,12 @@ const ProductTemplate = ({ productsByCategory: initialProductsByCategory, catego
     return (
         <div className={styles['catalog']} data-full-width="">
             <div className={styles['ribbon']}>
-                <h1>作品一覧</h1>
+                <div className={styles['heading']}>
+                    <h1>作品一覧</h1>
+                    <p className={styles['photo-status']} role="status">
+                        写真を読み込み中
+                    </p>
+                </div>
 
                 <details ref={filters} suppressHydrationWarning>
                     <summary aria-controls="product-filters" className={styles['toggle']}>

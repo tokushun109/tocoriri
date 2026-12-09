@@ -21,6 +21,7 @@ const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) 
                 alt=""
                 fallback={<span>写真を表示できません</span>}
                 fill
+                loadingIndicator="frame"
                 sizes="(max-width: 640px) 42vw, (max-width: 1364px) 22vw, 300px"
                 src={apiPath}
             />
