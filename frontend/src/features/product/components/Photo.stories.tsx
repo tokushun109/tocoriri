@@ -1,4 +1,4 @@
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 
 import { Photo } from './Photo'
 
@@ -24,6 +24,22 @@ export const Default: Story = {
     },
 }
 
+export const WithLoadingStatus: Story = {
+    args: { loadingIndicator: 'status' },
+    decorators: [
+        (Story) => (
+            <div style={{ height: 180, position: 'relative', width: 240 }}>
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvas }) => {
+        const photo = canvas.getByRole<HTMLImageElement>('img', { name: '手編みのアクセサリー' })
+        await waitFor(() => expect(photo.naturalWidth).toBeGreaterThan(0))
+        await expect(canvas.getByRole('status')).toBeEmptyDOMElement()
+    },
+}
+
 export const MissingSource: Story = {
     args: { src: '' },
     play: async ({ canvas }) => {
@@ -32,8 +48,9 @@ export const MissingSource: Story = {
 }
 
 export const LoadFailure: Story = {
-    args: { src: 'data:image/png;base64,AA==' },
+    args: { loadingIndicator: 'status', src: 'data:image/png;base64,AA==' },
     play: async ({ canvas }) => {
         await expect(await canvas.findByText('写真を表示できません')).toBeVisible()
+        await expect(canvas.queryByRole('status')).not.toBeInTheDocument()
     },
 }

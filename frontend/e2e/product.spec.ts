@@ -71,6 +71,61 @@ test('短い説明は最初から全文を専用セクションで読める', as
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
+test('遅い写真の枠に光を表示し、読み込み完了や失敗で消す', async ({ isMobile, page }) => {
+    const listPhoto = Promise.withResolvers<void>()
+    const detailPhoto = Promise.withResolvers<void>()
+    await page.route('**/_next/image?*', async (route) => {
+        const params = new URL(route.request().url()).searchParams
+        const source = params.get('url')
+        if (source === '/image/renewal/wrist.webp') await listPhoto.promise
+        if (source === '/image/renewal/stones-pair.webp' && Number(params.get('w')) > 192) {
+            await detailPhoto.promise
+            await route.abort()
+            return
+        }
+        await route.continue()
+    })
+
+    try {
+        if (isMobile) await page.setViewportSize({ width: 320, height: 800 })
+        await page.goto('/product', { waitUntil: 'domcontentloaded' })
+        const tile = page.getByRole('link', { name: productName })
+        const loading = tile.locator('[data-photo-loading]')
+        const status = page.getByText('写真を読み込み中', { exact: true })
+        await expect(loading).toBeVisible()
+        await expect(status).toBeVisible()
+        await expect(page.getByRole('link', { name: '小さなイヤリング' }).locator('[data-photo-loading]')).toHaveCount(0)
+        expect(await loading.evaluate((frame) => getComputedStyle(frame, '::after').animationName)).toBe('none')
+
+        const photoFrame = tile.locator('img').locator('..')
+        const before = await photoFrame.boundingBox()
+        listPhoto.resolve()
+        await expect(loading).toHaveCount(0)
+        await expect(status).toBeHidden()
+        expect(await photoFrame.boundingBox()).toEqual(before)
+
+        await tile.click()
+        await expect(page).toHaveURL(detailPath)
+        const main = page.getByRole('img', { exact: true, name: productName })
+        await expect.poll(() => main.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+        await expect(status).toBeHidden()
+        await page.getByRole('button', { name: '写真2を表示' }).click()
+        await expect(status).toBeVisible()
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        const mainLoading = main.locator('..').locator('[data-photo-loading]')
+        expect(await mainLoading.evaluate((frame) => getComputedStyle(frame, '::after').animationDuration)).toBe('4.8s')
+        detailPhoto.resolve()
+        await expect(page.getByText('写真を表示できません')).toBeVisible()
+        await expect(status).toBeHidden()
+        await page.getByRole('button', { name: '写真1を表示' }).click()
+        await expect.poll(() => main.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+        await expect(status).toBeHidden()
+    } finally {
+        listPhoto.resolve()
+        detailPhoto.resolve()
+    }
+})
+
 for (const [description, id] of [
     ['形式が不正な', 'invalid-product-id'],
     ['登録されていない', '00000000-0000-4000-8000-000000000001'],

@@ -1,0 +1,59 @@
+.loading,
+.status {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.loading {
+    z-index: 1;
+    overflow: hidden;
+    background: #f1e8df;
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                transparent calc(50% - 22px),
+                #fff9ef32 calc(50% - 12px),
+                #fffcf58a calc(50% - 5px),
+                #fffcf58a calc(50% + 5px),
+                #fff9ef32 calc(50% + 12px),
+                transparent calc(50% + 22px)
+            );
+            animation: diagonal-light 4.8s linear infinite;
+        }
+    }
+}
+
+.status {
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    color: #755f50;
+    font-size: 13px;
+    letter-spacing: 0.055em;
+}
+
+@keyframes diagonal-light {
+    0% {
+        opacity: 0;
+        transform: translate(-62.5%, -62.5%);
+    }
+    7% {
+        opacity: 1;
+        transform: translate(-50.83%, -50.83%);
+    }
+    68% {
+        opacity: 1;
+        transform: translate(50.83%, 50.83%);
+    }
+    75%,
+    100% {
+        opacity: 0;
+        transform: translate(62.5%, 62.5%);
+    }
+}
