@@ -53,6 +53,7 @@ createServer((request, response) => {
     const responses = {
         '/api/health_check': { message: 'ok' },
         '/api/category': categories,
+        '/api/creator': { name: 'とこりり', introduction: '作品を紹介しています。', logo: '', apiPath: '' },
         '/api/target': [target],
     }
     const send = (status, body) => response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(body))

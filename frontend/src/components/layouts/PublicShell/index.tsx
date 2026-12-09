@@ -1,4 +1,5 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
+import Link from 'next/link'
 
 import { Footer } from '@/components/layouts/Footer'
 import { Header } from '@/components/layouts/Header'
@@ -12,7 +13,14 @@ export const PublicShell = ({ children, track = true, isLinkPage = false }: Prop
     <div className={styles['shell']} data-links={isLinkPage || undefined}>
         <Header isLinkPage={isLinkPage} />
         <PublicMain>{children}</PublicMain>
-        {isLinkPage ? <footer className={styles['copyright']}>© tocoriri</footer> : <Footer />}
+        {isLinkPage ? (
+            <footer className={styles['copyright']}>
+                <Link href="/privacy">プライバシーポリシー</Link>
+                <small>© tocoriri</small>
+            </footer>
+        ) : (
+            <Footer />
+        )}
         {track && process.env.GOOGLE_TAG && <GoogleAnalytics gaId={process.env.GOOGLE_TAG} />}
     </div>
 )

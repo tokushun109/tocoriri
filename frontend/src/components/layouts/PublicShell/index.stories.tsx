@@ -1,4 +1,4 @@
-import { expect } from 'storybook/test'
+import { expect, within } from 'storybook/test'
 
 import { PublicShell } from '.'
 
@@ -24,6 +24,8 @@ export const LinkPage: Story = {
     args: { children: <h1>販売先・SNS</h1>, isLinkPage: true },
     parameters: { nextjs: { appDirectory: true, navigation: { pathname: '/link' } } },
     play: async ({ canvas }) => {
-        await expect(canvas.getByRole('contentinfo')).toHaveTextContent('© tocoriri')
+        const footer = canvas.getByRole('contentinfo')
+        await expect(footer).toHaveTextContent('© tocoriri')
+        await expect(within(footer).getByRole('link', { name: 'プライバシーポリシー' })).toHaveAttribute('href', '/privacy')
     },
 }

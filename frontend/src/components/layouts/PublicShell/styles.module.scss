@@ -48,12 +48,31 @@
 .copyright {
     width: var(--link-panel);
     justify-self: end;
-    padding: 21px 0 28px;
-    text-align: center;
-    font:
-        12px/1 Didot,
-        'Bodoni 72',
-        var(--roman);
-    letter-spacing: 0.13em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 20px;
+    padding: 10px 16px 16px;
     color: #806d60;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--ink);
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 0.27em;
+        text-decoration-color: #a38b77;
+    }
+
+    small {
+        font:
+            12px/1 Didot,
+            'Bodoni 72',
+            var(--roman);
+        letter-spacing: 0.13em;
+        white-space: nowrap;
+    }
 }

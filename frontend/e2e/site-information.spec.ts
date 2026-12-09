@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test'
+
+test('お問い合わせの入力を保ったまま、別タブで利用目的を読める', async ({ page }) => {
+    await page.goto('/contact')
+    const name = page.getByRole('textbox', { name: 'お名前' })
+    const content = page.getByRole('textbox', { name: 'お問い合わせ内容' })
+    await name.fill('動作確認')
+    await content.fill('フォームの案内を確認しています。')
+
+    const privacyLink = page.getByRole('link', { name: 'プライバシーポリシーを読む（新しいタブで開きます）' })
+    const [privacy] = await Promise.all([page.waitForEvent('popup'), privacyLink.click()])
+    await expect(privacy).toHaveURL('/privacy#inquiry')
+    await expect(privacy.getByRole('heading', { name: 'お問い合わせについて' })).toBeInViewport()
+    await expect(privacy.locator('#inquiry')).toContainText('内容の確認と回答')
+    await privacy.close()
+    await expect(page).toHaveURL('/contact')
+    await expect(name).toHaveValue('動作確認')
+    await expect(content).toHaveValue('フォームの案内を確認しています。')
+})
+
+test('通常のフッターから独立した利用案内を開き、販売先を確認できる', async ({ page }) => {
+    await page.goto('/about')
+    await expect(page.getByRole('heading', { name: 'とこりりについて' })).toBeVisible()
+    const footer = page.getByRole('contentinfo')
+    await footer.getByRole('link', { name: 'サイトのご利用について' }).click()
+    await expect(page).toHaveURL('/guide')
+    await expect(page.getByRole('heading', { name: 'サイトのご利用について' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'お問い合わせへ' })).toHaveAttribute('href', '/contact')
+    await page.getByRole('link', { name: '販売先を見る' }).click()
+    await expect(page).toHaveURL('/link')
+    await expect(page.getByRole('heading', { name: '作品を見る・購入する' })).toBeVisible()
+})
+
+test('販売先リンク集のフッターからプライバシーポリシーを開ける', async ({ isMobile, page }) => {
+    await page.setViewportSize(isMobile ? { width: 320, height: 720 } : { width: 1024, height: 540 })
+    await page.goto('/link')
+    const secondary = page.getByRole('main').getByRole('link', { name: 'Instagram' })
+    const privacyLink = page.getByRole('contentinfo').getByRole('link', { name: 'プライバシーポリシー' })
+    await expect(privacyLink).toBeVisible()
+    const [social, privacy] = await Promise.all([secondary.boundingBox(), privacyLink.boundingBox()])
+    expect(social && privacy && social.y + social.height <= privacy.y).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await privacyLink.click()
+    await expect(page).toHaveURL('/privacy')
+    await expect(page.getByRole('heading', { name: 'プライバシーポリシー' })).toBeVisible()
+})
