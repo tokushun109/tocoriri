@@ -50,7 +50,7 @@ const ProductDetail = async ({ params }: Props) => {
         const product = await getProduct(uuid)
         return <ProductDetailTemplate product={product} />
     } catch (error) {
-        if (error instanceof ApiError && error.statusCode === 404) notFound()
+        if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 404)) notFound()
         throw error
     }
 }

@@ -4,16 +4,16 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 
 import styles from './styles.module.scss'
 
-// 省略記号とボタンを含めた実際の行数で、3行に入る末尾を探す。
-function previewFor(probe: HTMLParagraphElement, text: string) {
-    const limit = parseFloat(getComputedStyle(probe).lineHeight) * 3 + 1
+// スマホでは文末のボタンも含め、PCでは本文だけの行数を測る。
+function previewFor(probe: HTMLParagraphElement, text: string, mobile: boolean) {
+    const limit = parseFloat(getComputedStyle(probe).lineHeight) * (mobile ? 3 : 8) + 1
     const content = probe.querySelector('span')!
     const button = probe.querySelector('button')!
     content.textContent = text
     button.hidden = true
     if (probe.offsetHeight <= limit) return null
-    button.hidden = false
-    const plain = text.trim().replace(/\s+/gu, ' ')
+    button.hidden = !mobile
+    const plain = mobile ? text.trim().replace(/\s+/gu, ' ') : text.trim()
     const chars =
         typeof Intl.Segmenter === 'function' ? Array.from(new Intl.Segmenter('ja').segment(plain), (part) => part.segment) : Array.from(plain)
     const excerpt = (n: number) =>
@@ -35,12 +35,10 @@ function previewFor(probe: HTMLParagraphElement, text: string) {
 
 export const ProductDescription = ({ text }: { text: string }) => {
     const id = useId()
-    const copy = useRef<HTMLDivElement>(null)
+    const copy = useRef<HTMLParagraphElement>(null)
     const probe = useRef<HTMLParagraphElement>(null)
     const [preview, setPreview] = useState<string | null>(null)
     const [expanded, setExpanded] = useState<boolean>(false)
-    const [overflow, setOverflow] = useState<boolean>(false)
-    const [fade, setFade] = useState<boolean>(false)
 
     useLayoutEffect(() => {
         const box = copy.current
@@ -49,16 +47,10 @@ export const ProductDescription = ({ text }: { text: string }) => {
         const mobile = window.matchMedia('(max-width: 640px)')
         let lastWidth = 0
         const update = () => {
-            const scrollable = !mobile.matches && box.scrollHeight > box.clientHeight + 1
-            setOverflow(scrollable)
-            setFade(scrollable && box.scrollTop + box.clientHeight < box.scrollHeight - 1)
-            if (!mobile.matches) {
-                lastWidth = 0
-                setPreview(null)
-            } else if (box.clientWidth !== lastWidth) {
-                lastWidth = box.clientWidth
-                setPreview(previewFor(measure, text))
-            }
+            const width = box.getBoundingClientRect().width
+            if (width === lastWidth) return
+            lastWidth = width
+            setPreview(previewFor(measure, text, mobile.matches))
         }
         const remeasure = () => {
             lastWidth = 0
@@ -66,13 +58,12 @@ export const ProductDescription = ({ text }: { text: string }) => {
         }
         const observer = new ResizeObserver(update)
         observer.observe(box)
-        observer.observe(box.firstElementChild!)
-        mobile.addEventListener('change', update)
+        mobile.addEventListener('change', remeasure)
         document.fonts?.addEventListener('loadingdone', remeasure)
         update()
         return () => {
             observer.disconnect()
-            mobile.removeEventListener('change', update)
+            mobile.removeEventListener('change', remeasure)
             document.fonts?.removeEventListener('loadingdone', remeasure)
         }
     }, [text])
@@ -83,24 +74,15 @@ export const ProductDescription = ({ text }: { text: string }) => {
     return (
         <section className={styles['story']}>
             <h2>作品について</h2>
-            <div className={styles['reader']} data-fade={fade || undefined}>
-                <div
-                    aria-label="作品について"
-                    className={styles['copy']}
-                    onScroll={({ currentTarget: box }) => setFade(overflow && box.scrollTop + box.clientHeight < box.scrollHeight - 1)}
-                    ref={copy}
-                    role="region"
-                    tabIndex={overflow ? 0 : undefined}
-                >
-                    <p>
-                        <span id={id}>{preview && !expanded ? preview : text}</span>
-                        {preview && (
-                            <button aria-controls={id} aria-expanded={expanded} onClick={toggle} type="button">
-                                {expanded ? '閉じる' : '続きを読む'}
-                            </button>
-                        )}
-                    </p>
-                </div>
+            <div className={styles['reader']}>
+                <p className={styles['copy']} data-collapsed={Boolean(preview) && !expanded ? '' : undefined} ref={copy}>
+                    <span id={id}>{preview && !expanded ? preview : text}</span>
+                    {preview && (
+                        <button aria-controls={id} aria-expanded={expanded} onClick={toggle} type="button">
+                            {expanded ? '閉じる' : '続きを読む'}
+                        </button>
+                    )}
+                </p>
                 <div aria-hidden="true" className={styles['probe']} inert>
                     <p ref={probe}>
                         <span />

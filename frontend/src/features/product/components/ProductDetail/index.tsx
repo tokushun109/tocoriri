@@ -22,10 +22,10 @@ export const ProductDetail = ({ product }: { product: IProduct }) => {
         () => window.matchMedia(mobileQuery).matches,
         () => false,
     )
-    const description = product.description?.trim() && <ProductDescription key={product.uuid} text={product.description} />
+    const description = product.description?.trim() && <ProductDescription key={`description-${product.uuid}`} text={product.description} />
     return (
         <article className={styles['detail']}>
-            <ProductImageGallery key={product.uuid} product={product} />
+            <ProductImageGallery key={`gallery-${product.uuid}`} product={product} />
             <div className={styles['information']}>
                 <div className={styles['identity']} data-page-copy="">
                     <p className={styles['caption']}>{product.category.name}</p>

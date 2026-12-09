@@ -165,19 +165,12 @@
     position: relative;
     line-height: 2.1;
     font-size: clamp(14px, 1.5vw, 16px);
-    &[data-fade]::after {
-        content: '';
-        position: absolute;
-        inset: auto 14px 0 0;
-        height: 2.6em;
-        pointer-events: none;
-        background: linear-gradient(transparent, #f8f3eb);
-    }
     p {
         white-space: pre-line;
         font: inherit;
         letter-spacing: 0.055em;
         margin: 0;
+        max-width: 39em;
     }
     button {
         position: relative;
@@ -199,17 +192,46 @@
     }
 }
 .copy {
-    max-height: 8lh;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #b89c80 transparent;
-    p {
-        max-width: 39em;
-        padding-right: 15px;
-    }
+    scroll-margin-top: 24px;
 }
 .probe {
-    display: none;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+@media (min-width: 641px) {
+    .copy > span {
+        display: block;
+    }
+    .copy[data-collapsed] > span {
+        mask-image: linear-gradient(#000 calc(100% - 0.75lh), transparent);
+    }
+    .copy button {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        min-height: 44px;
+        margin: 3px 0 0;
+        padding: 0 8px 0 0;
+        font-size: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        &::after {
+            position: static;
+            width: 0.45em;
+            height: 0.45em;
+            border: solid currentColor;
+            border-width: 0 1px 1px 0;
+            transform: translateY(-0.12em) rotate(45deg);
+        }
+        &[aria-expanded='true']::after {
+            transform: translateY(0.12em) rotate(225deg);
+        }
+    }
 }
 @media (min-width: 641px) and (max-width: 855px) {
     .detail {
@@ -267,26 +289,7 @@
     .purchase {
         grid-row: 4;
     }
-    .copy {
-        max-height: none;
-        overflow: visible;
-        scroll-margin-top: 24px;
-        p {
-            max-width: none;
-            padding: 0;
-        }
-    }
-    .reader[data-fade]::after {
-        display: none;
-    }
-    .probe {
-        display: block;
-        position: absolute;
-        inset: 0 0 auto;
-        height: 0;
-        visibility: hidden;
-        pointer-events: none;
-        clip-path: inset(50%);
-        overflow: hidden;
+    .reader p {
+        max-width: none;
     }
 }

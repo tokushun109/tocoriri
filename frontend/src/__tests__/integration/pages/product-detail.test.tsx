@@ -75,7 +75,15 @@ describe('Product Detail Page Integration Test', () => {
 
         // コンポーネントをレンダリング
         const params = Promise.resolve({ uuid: 'earrings-women-1' })
-        render(await ProductDetail({ params }))
+        const consoleError = vi.spyOn(console, 'error')
+        try {
+            render(await ProductDetail({ params }))
+            expect(consoleError.mock.calls.map(([message]) => message)).not.toContainEqual(
+                expect.stringContaining('Encountered two children with the same key'),
+            )
+        } finally {
+            consoleError.mockRestore()
+        }
 
         expect(screen.queryByRole('link', { name: '作品についてお問い合わせ' })).not.toBeInTheDocument()
 
@@ -116,12 +124,12 @@ describe('Product Detail Page Integration Test', () => {
         expect(screen.getByAltText('女性向けイヤリング1 1')).toBeInTheDocument()
     })
 
-    it('商品が見つからない場合のエラーハンドリング', async () => {
-        // モックで404エラーを発生させる
-        mockGetProduct.mockRejectedValue(new ApiError(new Response(null, { status: 404 })))
-
-        // notFound()が呼び出されることを確認
-        const params = Promise.resolve({ uuid: 'non-existent-uuid' })
+    it.each([
+        ['形式が不正な作品ID', 'invalid-product-id', 400],
+        ['登録されていない作品ID', '00000000-0000-4000-8000-000000000001', 404],
+    ])('%sは404にする', async (_label, uuid, status) => {
+        mockGetProduct.mockRejectedValueOnce(new ApiError(new Response(null, { status })))
+        const params = Promise.resolve({ uuid })
         await expect(ProductDetail({ params })).rejects.toThrow('NEXT_NOT_FOUND')
     })
 

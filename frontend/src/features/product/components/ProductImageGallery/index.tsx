@@ -94,7 +94,7 @@ export const ProductImageGallery = ({ product }: { product: IProduct }) => {
                                 onClick={() => setIndex(i)}
                                 type="button"
                             >
-                                <Photo alt={`${product.name} ${i + 1}`} fallback={i + 1} fill sizes="60px" src={photo.apiPath} />
+                                <Photo alt={`${product.name} ${i + 1}`} fallback={i + 1} height={96} src={photo.apiPath} width={96} />
                             </button>
                         ))}
                     </div>
