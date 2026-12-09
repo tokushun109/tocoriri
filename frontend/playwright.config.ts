@@ -2,6 +2,17 @@ import { defineConfig } from '@playwright/test'
 
 const siteUrl = 'http://127.0.0.1:3410'
 const apiUrl = 'http://127.0.0.1:3411/api'
+const nextDistDir = '.next-e2e'
+const standaloneDir = `${nextDistDir}/standalone`
+const production = !!process.env.CI
+const nextCommand = production
+    ? [
+          'pnpm build',
+          `cp -R public ${standaloneDir}/`,
+          `cp -R ${nextDistDir}/static ${standaloneDir}/${nextDistDir}/`,
+          `node ${standaloneDir}/server.js`,
+      ].join(' && ')
+    : 'pnpm exec next dev --hostname 127.0.0.1 --port 3410'
 
 export default defineConfig({
     testDir: './e2e',
@@ -20,15 +31,18 @@ export default defineConfig({
         },
         {
             name: 'E2E Next.js',
-            command: 'pnpm exec next dev --hostname 127.0.0.1 --port 3410',
+            command: nextCommand,
+            timeout: 180_000,
             url: `${siteUrl}/product`,
             env: {
                 API_BASE_URL: apiUrl,
                 BROWSER_BASE_URL: apiUrl,
                 DOMAIN_URL: siteUrl,
                 GOOGLE_TAG: '',
-                NEXT_DIST_DIR: '.next-e2e',
+                HOSTNAME: '127.0.0.1',
+                NEXT_DIST_DIR: nextDistDir,
                 NEXT_TELEMETRY_DISABLED: '1',
+                PORT: '3410',
             },
         },
     ],

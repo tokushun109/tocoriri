@@ -1,3 +1,5 @@
+import { expect } from 'storybook/test'
+
 import { IProduct } from '@/features/product/type'
 
 import { ProductDetail } from '.'
@@ -54,6 +56,32 @@ export default meta
 type Story = StoryObj<typeof ProductDetail>
 
 export const Default: Story = {}
+
+const mercariShopsUrl = 'https://example.test/mercari-shops'
+
+export const WithMercariShops: Story = {
+    args: {
+        product: {
+            ...mockProduct,
+            siteDetails: [
+                ...mockProduct.siteDetails,
+                {
+                    uuid: '3',
+                    detailUrl: mercariShopsUrl,
+                    salesSite: { uuid: '3', name: 'メルカリShops' },
+                },
+            ],
+        },
+    },
+    play: async ({ canvas }) => {
+        const link = canvas.getByRole('link', { name: /^メルカリShops$/ })
+        await expect(link).toBeVisible()
+        await expect(link).toHaveAttribute('href', mercariShopsUrl)
+        const styles = getComputedStyle(link)
+        await expect(styles.getPropertyValue('--stone').trim()).toBe('#92b5bd')
+        await expect(styles.fontFamily).toContain('Hiragino Mincho ProN')
+    },
+}
 
 export const WithoutTags: Story = {
     args: {

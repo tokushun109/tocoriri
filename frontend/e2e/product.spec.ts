@@ -14,12 +14,22 @@ test('作品を絞り込み、詳細で写真と説明を操作して一覧へ�
     await expect(otherProduct).toHaveCount(0)
     await page.getByRole('link', { name: productName }).click()
     await expect(page).toHaveURL(detailPath)
-    await expect(page.getByRole('heading', { name: productName })).toBeVisible()
+    const productHeading = page.getByRole('heading', { name: productName })
+    const mainPhoto = page.getByRole('img', { exact: true, name: productName })
+    await expect(productHeading).toBeVisible()
+    await expect(page.getByRole('article')).toHaveCSS('display', 'grid')
+    if (!isMobile) {
+        const [photo, heading] = await Promise.all([mainPhoto.boundingBox(), productHeading.boundingBox()])
+        expect(photo && heading && photo.x + photo.width < heading.x).toBe(true)
+    }
+
+    const shop = page.getByRole('link', { name: 'メルカリShops' })
+    await expect(shop).toHaveAttribute('href', 'https://example.test/bracelet')
+    await expect(shop).toHaveCSS('--stone', '#92b5bd')
 
     const secondPhoto = page.getByRole('button', { name: '写真2を表示' })
     await secondPhoto.click()
     await expect(secondPhoto).toHaveAttribute('aria-pressed', 'true')
-    const mainPhoto = page.getByRole('img', { exact: true, name: productName })
     await expect.poll(() => mainPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
 
     const description = page.getByRole('region', { name: '作品について' })

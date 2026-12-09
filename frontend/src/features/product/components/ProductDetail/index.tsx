@@ -55,7 +55,13 @@ export const ProductDetail = ({ product }: { product: IProduct }) => {
                     <div className={styles['shops']} data-reveal="">
                         {product.siteDetails.length ? (
                             product.siteDetails.map((site) => (
-                                <a data-market={site.salesSite.name} href={site.detailUrl} key={site.uuid} rel="noopener noreferrer" target="_blank">
+                                <a
+                                    data-market={site.salesSite.name.replace('メルカリ', 'mercari')}
+                                    href={site.detailUrl}
+                                    key={site.uuid}
+                                    rel="noopener noreferrer"
+                                    target="_blank"
+                                >
                                     {site.salesSite.name}
                                     <span aria-hidden="true">↗</span>
                                 </a>
