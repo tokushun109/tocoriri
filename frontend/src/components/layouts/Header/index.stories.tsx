@@ -16,5 +16,3 @@ export default meta
 type Story = StoryObj<typeof Header>
 
 export const Default: Story = {}
-
-export const Disabled: Story = { args: { isDisabled: true } }
