@@ -29,12 +29,12 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm lint
       - run: pnpm type-check
-      - run: pnpm build
       - run: pnpm test
       - run: pnpm test-integration
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec vitest --project=storybook --run
-      - run: pnpm test-e2e
+      - name: Build production frontend and run E2E
+        run: pnpm test-e2e
 
   backend:
     runs-on: ubuntu-latest

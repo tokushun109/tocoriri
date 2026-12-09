@@ -21,7 +21,7 @@ const product = {
         name: `photo-${index + 1}`,
         uuid: `photo-${index + 1}`,
     })),
-    siteDetails: [{ uuid: 'shop-detail', salesSite: { name: 'Creema', uuid: 'shop' }, detailUrl: 'https://example.test/bracelet' }],
+    siteDetails: [{ uuid: 'shop-detail', salesSite: { name: 'メルカリShops', uuid: 'shop' }, detailUrl: 'https://example.test/bracelet' }],
 }
 const other = {
     ...product,
