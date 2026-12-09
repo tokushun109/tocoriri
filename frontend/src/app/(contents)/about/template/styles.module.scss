@@ -1,135 +1,213 @@
-.container {
-    .content {
-        display: flex;
-
-        @include media(md) {
-            display: block;
+.about {
+    --surface: var(--paper, #fbfaf9);
+    text-align: center;
+    img {
+        display: block;
+        object-fit: cover;
+    }
+    h1,
+    h2,
+    p {
+        margin: 0;
+        font-weight: 400;
+    }
+    h1 {
+        font-size: clamp(22px, 6.35vw, 32px);
+        line-height: 1.6;
+        letter-spacing: 0.18em;
+        margin-top: 5px;
+        padding-left: 0.18em;
+    }
+    h2 {
+        font-size: clamp(18px, 5.2vw, 25px);
+        line-height: 1.85;
+        letter-spacing: 0.105em;
+        margin-bottom: 21px;
+    }
+    p {
+        font-size: clamp(12px, 3.52vw, 15px);
+        letter-spacing: 0.045em;
+        line-height: 2.15;
+    }
+    p + p {
+        margin-top: 1.25em;
+    }
+    a {
+        color: inherit;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    nav {
+        text-align: left;
+        margin: 0 7% 16px;
+        font-size: 12px;
+        color: #796555;
+        word-spacing: 9px;
+    }
+}
+.hero {
+    position: relative;
+    isolation: isolate;
+    height: min(99vw, 540px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    img {
+        z-index: -2;
+        object-position: 50% 50%;
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(transparent 50%, #fbfaf954 65%, #fbfaf9ec 88%, var(--surface));
+    }
+}
+.intro {
+    padding: 47px 3% 72px;
+    h2 {
+        font-size: clamp(17px, 4.85vw, 24px);
+        letter-spacing: 0.08em;
+    }
+}
+.photos {
+    position: relative;
+    height: min(88vw, 550px);
+    img {
+        position: absolute;
+        width: 81%;
+        height: 72%;
+        left: 0;
+        object-position: 50% 38%;
+    }
+    img + img {
+        width: 49%;
+        height: 49%;
+        bottom: 0;
+        left: auto;
+        right: 5%;
+        border: 6px solid var(--surface);
+        border-right: 0;
+        border-bottom: 0;
+        object-position: 50% 50%;
+    }
+}
+.copy {
+    text-align: left;
+    padding: 38px 6% 72px 9%;
+    &::before {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 8px;
+        margin: 0 0 20px;
+        background:
+            radial-gradient(circle, var(--stone, #a56568) 3.5px, transparent 4px),
+            linear-gradient(to right, #bf9b78 33%, transparent 33% 67%, #bf9b78 67%) center / 100% 1px no-repeat;
+    }
+}
+.wear {
+    --stone: #aa815a;
+    background: var(--silk-pattern, none), #f4f3f1;
+    img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.23;
+        object-position: 100% 42%;
+    }
+    .copy {
+        padding-bottom: 48px;
+    }
+}
+.end {
+    padding: clamp(50px, 6vw, 72px) 0;
+}
+.action {
+    border: 1px solid #aa917b;
+    min-width: 218px;
+    justify-content: center;
+    padding: 10px 24px;
+    gap: 29px;
+    letter-spacing: 0.16em;
+    &::after {
+        content: '';
+        width: 30px;
+        height: 7px;
+        background: currentColor;
+        clip-path: polygon(0 85%, 91% 85%, 76% 15%, 81% 15%, 100% 85%, 100% 100%, 0 100%);
+        transform: translateY(-3px);
+    }
+    &:is(:hover, :focus-visible) {
+        background: #f6efe6;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        &::after {
+            transition: transform 0.38s var(--ease, ease);
         }
-
-        &.relation {
-            @include media(md) {
-                display: flex;
-            }
-
-            @include media(sm) {
-                display: block;
-            }
-
-            .column {
-                &:nth-child(2) {
-                    @include media(md) {
-                        margin-top: 0;
-                    }
-                }
-
-                &:nth-child(2) {
-                    @include media(sm) {
-                        margin-top: 48px;
-                    }
-                }
-
-                @include media(sm) {
-                    width: 100%;
-                }
-            }
+        &:is(:hover, :focus-visible, :active)::after {
+            transform: translate(6px, -3px);
         }
-
-        .column {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 50%;
-
-            &:nth-child(2) {
-                @include media(md) {
-                    margin-top: 48px;
-                }
-            }
-
-            @include media(md) {
-                width: 100%;
-            }
-
-            .image {
-                position: relative;
-                border-radius: 12px;
-                width: 564px;
-                height: 564px;
-
-                @include media(lg) {
-                    width: 45vw;
-                    height: 45vw;
-                }
-
-                @include media(md) {
-                    width: 80vw;
-                    height: 80vw;
-                }
-
-                &.small {
-                    width: 550px;
-                    height: 420px;
-
-                    @include media(lg) {
-                        width: 44vw;
-                        height: 34vw;
-                    }
-
-                    @include media(md) {
-                        width: 76vw;
-                        height: 56vw;
-                    }
-                }
-            }
-
-            .sub-title {
-                color: $black-text-color;
-                font-size: $font-xlarge;
-                text-align: center;
-                margin: 24px 0;
-            }
-
-            .message {
-                line-height: 32px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-
-                @include media(sm) {
-                    font-size: $font-medium;
-                }
-            }
-
-            .site {
-                font-size: 32px;
-                text-align: center;
-                margin-bottom: 48px;
-            }
-
-            .button-area {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                align-items: center;
-                gap: 24px;
-
-                .sns-icon {
-                    text-align: center;
-                    height: 14px;
-                    margin-bottom: 6px;
-                }
-
-                .sns-name {
-                    font-size: $font-medium;
-                }
-
-                .sales-site-name {
-                    max-width: 76px;
-                    font-size: $font-normal;
-                    line-height: 1.25;
-                    text-align: center;
-                }
-            }
+    }
+}
+@media (min-width: 768px) {
+    .hero {
+        width: min(58vw, 880px);
+        height: min(38vw, 570px);
+        margin-inline: auto;
+        img {
+            object-position: 50% 68%;
+        }
+        &::after {
+            background: linear-gradient(transparent 62%, #fbfaf9ca 89%, var(--surface));
+        }
+    }
+    .intro {
+        padding: 54px 0 88px;
+        br {
+            display: none;
+        }
+        p {
+            line-height: 2.25;
+            max-width: 35em;
+            margin-inline: auto;
+            text-wrap: balance;
+        }
+    }
+    .craft,
+    .wear {
+        display: grid;
+        grid-template-columns: 52% 48%;
+        align-items: center;
+    }
+    .craft {
+        max-width: 1520px;
+        margin: auto;
+        padding: 0 0 min(9vw, 130px) 4%;
+    }
+    .photos {
+        height: min(47vw, 720px);
+    }
+    .copy {
+        padding: 4vw 1vw 4vw 5vw;
+        p {
+            font-size: clamp(13px, 1.58vw, 16px);
+        }
+        h2 {
+            font-size: clamp(19px, 2.55vw, 27px);
+        }
+    }
+    .wear {
+        grid-template-columns: 50% 50%;
+        img {
+            grid-area: 1/2;
+            height: 100%;
+            aspect-ratio: auto;
+            min-height: min(45vw, 760px);
+        }
+        .copy {
+            padding: 5vw 0 5vw 8vw;
         }
     }
 }

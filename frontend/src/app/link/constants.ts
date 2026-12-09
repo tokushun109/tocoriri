@@ -4,13 +4,6 @@ import { MERCARI_SHOP_URL } from '@/features/site/constants'
 
 export const DESCRIPTION = '天然石と手編みのアクセサリー'
 
-export const HERO_IMAGE = {
-    alt: '白い石をあしらった手編みのブレスレットを着けた、二人の手元',
-    height: 583,
-    src: '/image/link/bracelets.png',
-    width: 583,
-}
-
 export type ShopLink = {
     href: string
     name: string

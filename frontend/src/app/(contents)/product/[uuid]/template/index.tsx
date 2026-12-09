@@ -1,38 +1,15 @@
-'use client'
+import Link from 'next/link'
 
-import { Breadcrumbs } from '@/components/bases/Breadcrumbs'
 import { ProductDetail } from '@/features/product/components/ProductDetail'
 import { IProduct } from '@/features/product/type'
 
 import styles from './styles.module.scss'
-
-type Props = {
-    product: IProduct
-}
-
-const ProductDetailTemplate = ({ product }: Props) => {
-    return (
-        <div className={styles['container']}>
-            <div className={styles['product-detail-area']}>
-                <ProductDetail product={product} />
-            </div>
-            <Breadcrumbs
-                breadcrumbs={[
-                    {
-                        label: 'トップページ',
-                        link: '/',
-                    },
-                    {
-                        label: '商品一覧',
-                        link: '/product',
-                    },
-                    {
-                        label: product.name,
-                    },
-                ]}
-            />
-        </div>
-    )
-}
-
+const ProductDetailTemplate = ({ product }: { product: IProduct }) => (
+    <div data-full-width="">
+        <ProductDetail product={product} />
+        <nav aria-label="パンくず" className={styles['crumb']}>
+            <Link href="/">トップ</Link> / <Link href="/product">作品一覧</Link> / <span aria-current="page">{product.name}</span>
+        </nav>
+    </div>
+)
 export default ProductDetailTemplate

@@ -1,0 +1,59 @@
+.shell {
+    --paper: #fbfaf9;
+    --ink: #483c34;
+    --line: #dcd7d2;
+    --silk-width: clamp(132px, 17vw, 238px);
+    --silk-pattern:
+        url('/image/renewal/ripple-edge.svg') left top / var(--silk-width) auto repeat-y,
+        url('/image/renewal/ripple-right.svg') right top -210px / var(--silk-width) auto repeat-y;
+    --roman: Baskerville, 'Times New Roman', serif;
+    --ease: cubic-bezier(0.21, 0.8, 0.22, 1);
+    background: var(--silk-pattern), var(--paper);
+    color: var(--ink);
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif;
+    font-size: 15px;
+    letter-spacing: 0.055em;
+    line-height: 2;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+
+    > main {
+        flex: 1;
+        min-width: 0;
+    }
+    :focus-visible {
+        outline: 2px solid #886846;
+        outline-offset: 4px;
+    }
+}
+
+.shell[data-links] {
+    --ink: #42352a;
+    --link-panel: 100%;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    @media (min-width: 768px) {
+        --link-panel: calc(100% - min(49vw, 71svh));
+        align-content: center;
+        .copyright {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+        }
+    }
+}
+.copyright {
+    width: var(--link-panel);
+    justify-self: end;
+    padding: 21px 0 28px;
+    text-align: center;
+    font:
+        12px/1 Didot,
+        'Bodoni 72',
+        var(--roman);
+    letter-spacing: 0.13em;
+    color: #806d60;
+}

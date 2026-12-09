@@ -72,18 +72,6 @@ export const expectSearchResults = async (expectedCount: number) => {
     })
 }
 
-// カルーセル/スライドショーの確認
-export const expectCarouselToBeVisible = async () => {
-    await waitFor(() => {
-        const carousel = screen.getByTestId('carousel')
-        expect(carousel).toBeInTheDocument()
-
-        // 最初のスライドが表示されているか確認
-        const firstSlide = screen.getByTestId('carousel-item-0')
-        expect(firstSlide).toBeInTheDocument()
-    })
-}
-
 // モーダルの確認
 export const expectModalToBeOpen = async (modalTitle: string) => {
     await waitFor(() => {

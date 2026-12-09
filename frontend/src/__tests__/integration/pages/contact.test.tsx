@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { postContact } from '@/apis/contact'
 import ContactPage from '@/app/(contents)/contact/page'
+import { ContactSchema } from '@/features/contact/schema'
 
 import { render, screen, mockUseRouter, mockRouter, resetRouterMock } from '../helpers'
 
@@ -27,10 +28,10 @@ describe('Contact Page Integration Test', () => {
 
         // フォーム要素の表示を確認
         await waitFor(() => {
-            expect(screen.getByText('お問い合わせ・ご意見・ご相談はこちらから')).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: 'お問い合わせ' })).toBeInTheDocument()
             expect(screen.getByLabelText('お名前')).toBeInTheDocument()
-            expect(screen.getByLabelText('会社名')).toBeInTheDocument()
-            expect(screen.getByLabelText('電話番号(-を入れずに入力)')).toBeInTheDocument()
+            expect(screen.queryByLabelText(/会社名|電話番号/)).not.toBeInTheDocument()
+            expect(screen.getAllByRole('textbox')).toHaveLength(3)
             expect(screen.getByLabelText('メールアドレス')).toBeInTheDocument()
             expect(screen.getByLabelText('お問い合わせ内容')).toBeInTheDocument()
             expect(screen.getByRole('button', { name: '送信する' })).toBeInTheDocument()
@@ -46,14 +47,10 @@ describe('Contact Page Integration Test', () => {
 
         // フォームに入力
         const nameInput = screen.getByLabelText('お名前')
-        const companyInput = screen.getByLabelText('会社名')
-        const phoneInput = screen.getByLabelText('電話番号(-を入れずに入力)')
         const emailInput = screen.getByLabelText('メールアドレス')
         const contentInput = screen.getByLabelText('お問い合わせ内容')
 
         fireEvent.change(nameInput, { target: { value: '山田太郎' } })
-        fireEvent.change(companyInput, { target: { value: '株式会社テスト' } })
-        fireEvent.change(phoneInput, { target: { value: '09012345678' } })
         fireEvent.change(emailInput, { target: { value: 'test@example.com' } })
         fireEvent.change(contentInput, { target: { value: 'テストお問い合わせ内容' } })
 
@@ -70,8 +67,6 @@ describe('Contact Page Integration Test', () => {
             expect(mockPostContact).toHaveBeenCalledWith({
                 form: {
                     name: '山田太郎',
-                    company: '株式会社テスト',
-                    phoneNumber: '09012345678',
                     email: 'test@example.com',
                     content: 'テストお問い合わせ内容',
                 },
@@ -214,46 +209,8 @@ describe('Contact Page Integration Test', () => {
         })
     })
 
-    it('任意フィールドのみの入力でも送信が可能', async () => {
-        // モックデータの設定
-        mockPostContact.mockResolvedValue({ message: 'お問い合わせを受け付けました' })
-
-        // コンポーネントをレンダリング
-        render(<ContactPage />)
-
-        // 必須フィールドのみ入力
-        const nameInput = screen.getByLabelText('お名前')
-        const emailInput = screen.getByLabelText('メールアドレス')
-        const contentInput = screen.getByLabelText('お問い合わせ内容')
-
-        fireEvent.change(nameInput, { target: { value: '山田太郎' } })
-        fireEvent.change(emailInput, { target: { value: 'test@example.com' } })
-        fireEvent.change(contentInput, { target: { value: 'テストお問い合わせ内容' } })
-
-        // 送信ボタンを有効化するまで待機
-        await waitFor(() => {
-            expect(screen.getByRole('button', { name: '送信する' })).not.toBeDisabled()
-        })
-
-        // フォームを送信
-        fireEvent.click(screen.getByRole('button', { name: '送信する' }))
-
-        // APIが正しい値で呼び出されることを確認（任意フィールドは空）
-        await waitFor(() => {
-            expect(mockPostContact).toHaveBeenCalledWith({
-                form: {
-                    name: '山田太郎',
-                    company: '',
-                    phoneNumber: '',
-                    email: 'test@example.com',
-                    content: 'テストお問い合わせ内容',
-                },
-            })
-        })
-
-        // 成功メッセージが表示されることを確認
-        await waitFor(() => {
-            expect(screen.getByText(/お問い合わせを送信しました/)).toBeInTheDocument()
-        })
+    it('旧フォームの会社名と電話番号が残っていても送信データに含めない', () => {
+        const form = { name: 'テスト', email: 'test@example.com', content: 'お問い合わせ' }
+        expect(ContactSchema.parse({ ...form, company: 'テスト会社', phoneNumber: '00000000000' })).toStrictEqual(form)
     })
 })

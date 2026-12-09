@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getProduct } from '@/apis/product'
 import ProductDetail from '@/app/(contents)/product/[uuid]/page'
+import { ApiError } from '@/utils/error'
 
-import { render, screen, waitFor } from '../helpers'
+import { fireEvent, render, screen, waitFor } from '../helpers'
 
 // APIモック
 vi.mock('@/apis/product')
@@ -74,7 +75,17 @@ describe('Product Detail Page Integration Test', () => {
 
         // コンポーネントをレンダリング
         const params = Promise.resolve({ uuid: 'earrings-women-1' })
-        render(await ProductDetail({ params }))
+        const consoleError = vi.spyOn(console, 'error')
+        try {
+            render(await ProductDetail({ params }))
+            expect(consoleError.mock.calls.map(([message]) => message)).not.toContainEqual(
+                expect.stringContaining('Encountered two children with the same key'),
+            )
+        } finally {
+            consoleError.mockRestore()
+        }
+
+        expect(screen.queryByRole('link', { name: '作品についてお問い合わせ' })).not.toBeInTheDocument()
 
         // 商品情報の表示を確認
         await waitFor(() => {
@@ -101,15 +112,30 @@ describe('Product Detail Page Integration Test', () => {
             const images = screen.getAllByRole('img')
             expect(images.length).toBeGreaterThanOrEqual(2)
         })
+        fireEvent.error(screen.getByAltText('女性向けイヤリング1 2'))
+        expect(screen.getByRole('button', { name: '写真2を表示' })).toHaveTextContent('2')
+        fireEvent.click(screen.getByRole('button', { name: '次の写真' }))
+        expect(screen.getByAltText('女性向けイヤリング1')).toHaveAttribute('src', '/image/earrings-women-1-2.jpg')
+        expect(screen.getByRole('button', { name: '写真2を表示' })).toHaveAttribute('aria-pressed', 'true')
+        fireEvent.click(screen.getByRole('button', { name: '前の写真' }))
+        expect(screen.getByRole('button', { name: '写真1を表示' })).toHaveAttribute('aria-pressed', 'true')
+        fireEvent.error(screen.getByAltText('女性向けイヤリング1'))
+        expect(screen.getByText('写真を表示できません')).toBeInTheDocument()
+        expect(screen.getByAltText('女性向けイヤリング1 1')).toBeInTheDocument()
     })
 
-    it('商品が見つからない場合のエラーハンドリング', async () => {
-        // モックで404エラーを発生させる
-        mockGetProduct.mockRejectedValue(new Error('Product not found'))
-
-        // notFound()が呼び出されることを確認
-        const params = Promise.resolve({ uuid: 'non-existent-uuid' })
+    it.each([
+        ['形式が不正な作品ID', 'invalid-product-id', 400],
+        ['登録されていない作品ID', '00000000-0000-4000-8000-000000000001', 404],
+    ])('%sは404にする', async (_label, uuid, status) => {
+        mockGetProduct.mockRejectedValueOnce(new ApiError(new Response(null, { status })))
+        const params = Promise.resolve({ uuid })
         await expect(ProductDetail({ params })).rejects.toThrow('NEXT_NOT_FOUND')
+    })
+
+    it.each([new ApiError(new Response(null, { status: 503 })), new Error('offline')])('通信障害は一般エラー画面に渡す %s', async (error) => {
+        mockGetProduct.mockRejectedValueOnce(error)
+        await expect(ProductDetail({ params: Promise.resolve({ uuid: 'sample' }) })).rejects.toBe(error)
     })
 
     it('画像がない商品の場合でも正常に表示される', async () => {
@@ -135,7 +161,8 @@ describe('Product Detail Page Integration Test', () => {
         // 商品情報の表示を確認
         await waitFor(() => {
             expect(screen.getAllByText('女性向けイヤリング1')).toHaveLength(2)
-            expect(screen.getByText('価格は各販売サイトにてご確認ください')).toBeInTheDocument()
+            expect(screen.getByText('現在、販売先の掲載はありません。')).toBeInTheDocument()
+            expect(screen.queryByRole('button', { name: '次の写真' })).not.toBeInTheDocument()
         })
 
         // エラーが発生しないことを確認
@@ -183,10 +210,10 @@ describe('Product Detail Page Integration Test', () => {
 
         // ボタンが正しく表示されていることを確認
         await waitFor(() => {
-            const creemaButton = screen.getByRole('button', { name: /Creema/i })
-            const minneButton = screen.getByRole('button', { name: /minne/i })
-            expect(creemaButton).toBeInTheDocument()
-            expect(minneButton).toBeInTheDocument()
+            const creemaButton = screen.getByRole('link', { name: /Creema/i })
+            const minneButton = screen.getByRole('link', { name: /minne/i })
+            expect(creemaButton).toHaveAttribute('href', 'https://creema.jp/item/1')
+            expect(minneButton).toHaveAttribute('href', 'https://minne.com/item/1')
         })
     })
 

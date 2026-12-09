@@ -77,3 +77,13 @@ export const ManyImages: Story = {
         },
     },
 }
+
+export const Missing: Story = { args: { product: { ...mockProduct, productImages: [] } } }
+export const MissingSecondPhoto: Story = {
+    args: {
+        product: {
+            ...mockProduct,
+            productImages: mockProduct.productImages.map((photo, index) => (index === 1 ? { ...photo, apiPath: '' } : photo)),
+        },
+    },
+}

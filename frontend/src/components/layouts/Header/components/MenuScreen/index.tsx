@@ -1,77 +1,33 @@
-'use client'
-
-import { Close } from '@mui/icons-material'
-import Image from 'next/image'
-import { usePathname, useRouter } from 'next/navigation'
-
-import { Icon } from '@/components/bases/Icon'
-import { IconCard } from '@/components/composites/IconCard'
-import { MenuType, MenuList, ColorType } from '@/types'
-import { NavigationType } from '@/types/enum/navigation'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import styles from './styles.module.scss'
 
-type Props = {
-    onCloseClick: () => void
-}
+const links = [
+    ['/', 'トップ', 'Home'],
+    ['/product', '作品を見る', 'Collection'],
+    ['/about', 'とこりりについて', 'Our story'],
+    ['/link', '販売先・SNS', 'Stockists'],
+    ['/contact', 'お問い合わせ', 'Contact'],
+] as const
 
-export const MenuScreen = ({ onCloseClick }: Props) => {
-    const router = useRouter()
-    const pathname = usePathname() as NavigationType
-
-    const onClickIcon = (menu: MenuType | '/') => {
-        onCloseClick()
-
-        setTimeout(() => {
-            if (menu === '/') {
-                router.push(menu)
-            } else {
-                router.push(MenuList[menu].link)
-            }
-        }, 200)
-    }
-
+export const MenuScreen = ({ onCloseClick }: { onCloseClick: () => void }) => {
+    const path = usePathname()
     return (
-        <div className={styles['container']}>
-            <div className={styles['close-icon']}>
-                <Icon color={ColorType.Primary} contrast onClick={onCloseClick} size={72}>
-                    <Close fontSize="large" />
-                </Icon>
+        <nav aria-label="ページ一覧" className={styles['panel']}>
+            <div>
+                {links.map(([href, label, en]) => (
+                    <Link aria-current={path === href ? 'page' : undefined} href={href} key={href} onClick={onCloseClick}>
+                        <span>{label}</span>
+                        <em lang="en">{en}</em>
+                    </Link>
+                ))}
             </div>
-            <div
-                className={styles['logo-area']}
-                onClick={() => {
-                    onClickIcon('/')
-                }}
-            >
-                <h1>
-                    <Image
-                        alt="とこりり"
-                        height={200}
-                        priority
-                        src="/logo/tocoriri_logo_white.png"
-                        style={{
-                            objectFit: 'cover',
-                        }}
-                        width={400}
-                    />
-                </h1>
-            </div>
-            <div className={styles['icon-card-area']}>
-                <div className={styles['icon-card-area-wrapper']}>
-                    {Object.values(MenuType).map((menu) => (
-                        <div
-                            className={styles['icon-card']}
-                            key={MenuList[menu].label}
-                            onClick={() => {
-                                onClickIcon(menu)
-                            }}
-                        >
-                            <IconCard Icon={MenuList[menu].icon} isSelected={pathname === MenuList[menu].link} label={MenuList[menu].label} />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
+            <span aria-hidden="true" className={styles['ornament']}>
+                <span />
+                <span />
+                <span />
+            </span>
+        </nav>
     )
 }

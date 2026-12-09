@@ -1,0 +1,51 @@
+.maintenance,
+.notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 58svh;
+    padding: 64px 7vw;
+    h1 {
+        font-size: clamp(19px, 3.8vw, 34px);
+        letter-spacing: 0.08em;
+        font-weight: 400;
+        line-height: 1.7;
+        text-wrap: balance;
+    }
+    p {
+        margin: 24px 0 32px;
+        font-size: 15px;
+        line-height: 2;
+    }
+    a {
+        color: #fffdf9;
+        background: #584535;
+        min-height: 54px;
+        padding: 0 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 1.4em;
+        font-size: 14px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        a span {
+            transition: transform 0.35s;
+        }
+        a:hover span {
+            transform: translateX(5px);
+        }
+    }
+}
+.notice {
+    max-width: 900px;
+    margin: auto;
+}
+.maintenance {
+    min-height: 100svh;
+    align-items: center;
+    text-align: center;
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif;
+    background: #fffdf9;
+    color: #483c34;
+}

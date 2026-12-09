@@ -1,229 +1,236 @@
-$sans-font: 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
-$paper: #fcfaf6;
-$muted-text: #6f6258;
-$link-text: #654637;
-$stone-veil: linear-gradient(#fcfaf659, #fcfaf659);
-
-.page {
-    display: grid;
-    align-items: center;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: clamp(24px, 4.5vw, 52px);
-    background:
-        $stone-veil,
-        $paper url('/image/link/milky-stone-landscape.png') center / cover no-repeat;
-    color: #5d5148;
+.photo {
+    position: relative;
+    overflow: hidden;
+    height: 123vw;
+    mask-image: linear-gradient(#000 85%, transparent);
+    img {
+        object-fit: cover;
+        object-position: center top;
+        transform-origin: 58% 81%;
+        transform: scale(1.16);
+    }
 }
-
-.content {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(24px, 5vw, 56px);
-    width: min(100%, 936px);
-    margin-inline: auto;
+.hero {
+    position: relative;
+    h1 {
+        position: absolute;
+        @media (max-width: 767px) {
+            top: calc(68vw + 24px);
+        }
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.13em;
+        line-height: 1.7;
+    }
 }
-
-.hero-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 7px;
-    object-fit: cover;
+.panel {
+    --type: Didot, 'Bodoni 72', var(--roman);
+    position: relative;
+    width: var(--link-panel);
+    margin: -14px 0 0 auto;
+    padding-inline: max(9%, (100% - 480px) / 2);
+    text-align: center;
+    h2 {
+        font-size: 20px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 1.55;
+    }
+    p {
+        color: #705849;
+        margin: 9px -5px 23px;
+        font-size: clamp(12px, 3.45vw, 14px);
+        line-height: 1.8;
+        letter-spacing: 0.035em;
+        text-wrap: balance;
+    }
+    a {
+        color: inherit;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        transition:
+            background 0.32s,
+            transform 0.35s;
+        &:active {
+            transform: scale(0.975);
+        }
+    }
+    svg {
+        transition: transform 0.44s var(--ease);
+    }
 }
-
-.details {
-    min-width: 0;
-}
-
-.identity {
-    margin-bottom: 24px;
-}
-
-.brand-name {
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: 0.1em;
-}
-
-.roman-name {
-    margin-top: 3px;
-    color: $muted-text;
-    font:
-        500 14px / 1.3 Palatino,
-        Georgia,
-        serif;
-    letter-spacing: 0.19em;
-}
-
-.description {
-    margin-top: 13px;
-    color: $muted-text;
-    font: 400 12px / 1.7 $sans-font;
-    letter-spacing: 0.01em;
-}
-
-.section-title {
-    margin-bottom: 8px;
-    color: $muted-text;
-    font: 600 11px / 1.5 $sans-font;
-    letter-spacing: 0.09em;
-}
-
-.shopping .section-title,
-.inquiry .section-title {
-    margin-bottom: 4px;
-    color: #5d5148;
-    font-size: 14px;
-    letter-spacing: 0.04em;
-}
-
-.shop-guidance {
-    margin-bottom: 12px;
-    color: $muted-text;
-    font: 400 12px / 1.65 $sans-font;
-    text-wrap: pretty;
-}
-
-.work-links {
-    display: grid;
-    gap: 7px;
-}
-
-.work-link {
+.strand {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 49px;
-    padding-inline: 12px;
-    border: 1px solid #998678;
-    border-radius: 7px;
-    background-color: #fdfaf6;
-    color: $link-text;
-    font: 600 15px / 1.4 $sans-font;
-
+    justify-content: center;
+    gap: 13px;
+    height: 12px;
+    margin-bottom: 16px;
+    &::before,
     &::after {
+        content: '';
+        width: 26px;
+        height: 1px;
+        background: #c8a47a;
+    }
+    i {
         width: 8px;
         height: 8px;
-        flex: none;
-        margin-inline-end: 3px;
-        transform: rotate(45deg);
-        border: solid currentColor;
-        border-width: 1px 1px 0 0;
-        content: '';
-    }
-
-    &:hover,
-    &:active {
-        background-color: #f4ebe3;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 17%, #fff6e4, #d9997b 52%, #ab7860);
+        box-shadow:
+            11px 0 0 -2.5px #b58956,
+            -11px 0 0 -2.5px #b58956;
     }
 }
-
-.inquiry {
-    margin-top: 19px;
-    padding-top: 13px;
-    border-top: 1px solid #cfbfb4;
-
-    .section-title {
-        margin-bottom: 0;
+.shops {
+    border-top: 1px solid var(--line, #dcd7d2);
+    li {
+        border-bottom: 1px solid var(--line, #dcd7d2);
+        &:nth-child(2) {
+            --stone: #abb385;
+        }
+        &:nth-child(3) {
+            --stone: #93b6bf;
+        }
+    }
+    a {
+        min-height: 63px;
+        gap: 21px;
+        padding: 6px 6%;
+        font: 23px/1.35 var(--type);
+        letter-spacing: 0.055em;
+        &:is(:hover, :focus-visible, :active) {
+            background: #f4f2ef;
+            .arrow {
+                transform: translate(3px, -3px);
+            }
+            .gem {
+                transform: rotate(35deg) scale(1.12);
+            }
+        }
+    }
+    .arrow {
+        color: #795941;
+        margin-left: auto;
+        font:
+            19px/1 'Hiragino Mincho ProN',
+            serif;
+        transition: transform 0.44s var(--ease);
     }
 }
-
-.inquiry-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: $link-text;
-    font: 500 13px / 1.5 $sans-font;
-}
-
-.social {
-    margin-top: 18px;
-
-    .section-title {
-        margin-bottom: 0;
-    }
-}
-
-.social-links {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 18px;
-
-    > li:only-child {
-        margin-inline: auto;
-    }
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 44px;
-    min-height: 44px;
-    color: $link-text;
-    font: 500 12px / 1.35 $sans-font;
-}
-
-.social-icon {
-    display: flex;
-    flex: none;
-    color: $muted-text;
+.mercari {
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, serif;
     font-size: 16px;
+    letter-spacing: 0.06em;
+    span {
+        font: 20px var(--type);
+        letter-spacing: 0.045em;
+    }
 }
-
-.inquiry-link span,
-.social-label {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.32em;
+.gem {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 28% 22%, #fffdf6 3%, transparent 28%),
+        conic-gradient(
+            from 32deg,
+            #fff8ec99,
+            transparent 10%,
+            #92684135 30%,
+            #fff7d9a6 42%,
+            transparent 52%,
+            #fff6ef80 66%,
+            transparent 80%,
+            #fff7e966
+        ),
+        var(--stone, #d19b8b);
+    box-shadow:
+        inset 0 -1px 3px #6d573545,
+        1px 2px 3px #75522c29;
+    transition: transform 0.5s;
 }
-
-.work-link:focus-visible,
-.inquiry-link:focus-visible,
-.social-link:focus-visible {
-    outline: 2px solid #354b6a;
-    outline-offset: 2px;
+.secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 21px;
+    color: #5d493c;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    nav + nav {
+        font: 16px var(--type);
+        padding-left: 17px;
+        background: linear-gradient(var(--line, #dcd7d2), var(--line, #dcd7d2)) left center / 1px 15px no-repeat;
+    }
+    a {
+        gap: 7px;
+        justify-content: center;
+        &:is(:hover, :focus-visible, :active) svg {
+            transform: translateY(-2px) rotate(-8deg);
+        }
+    }
+    svg {
+        font-size: 16px;
+    }
 }
-
-@include media('sm') {
-    .page {
-        align-items: stretch;
-        padding: 0;
-        background: $paper;
+@media (min-width: 768px) {
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--link-panel);
+        min-height: 100svh;
+        align-items: center;
     }
-
-    .content {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
+    .hero {
+        align-self: stretch;
     }
-
-    .hero-image {
-        aspect-ratio: 8 / 5;
-        border-radius: 0;
-        object-position: 50% 45%;
+    .photo {
+        position: absolute;
+        inset: 0;
+        height: min(100%, 87vw);
+        margin-block: auto;
+        mask-image: linear-gradient(90deg, #000 84%, #000000f0 90%, #000000b8 94%, #00000042 98%, transparent);
+        img {
+            object-position: 50% 60%;
+            transform: none;
+        }
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0 0 0 89%;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            mask-image: linear-gradient(90deg, transparent, #000 88%);
+        }
     }
-
-    .details {
-        flex: 1;
-        padding: 21px 24px 12px;
-        background:
-            $stone-veil,
-            $paper url('/image/link/milky-stone.png') center 22% / cover no-repeat;
+    .hero h1 {
+        top: 0;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
-
-    .identity {
-        margin-bottom: 20px;
-        text-align: center;
+    .panel {
+        width: 100%;
+        margin: 0;
+        padding: 96px max(8%, (100% - 480px) / 2) 72px;
     }
-
-    .brand-name {
-        font-size: 34px;
+    .strand i {
+        background: radial-gradient(circle at 30% 15%, white, #94b6b1 48%, #6a8b8e);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .panel a,
+    .shops .arrow,
+    .panel svg,
+    .gem {
+        transition: none;
     }
 }

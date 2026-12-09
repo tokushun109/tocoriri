@@ -1,7 +1,3 @@
-import ErrorPage from './error'
-
-const NotFoundPage = () => {
-    return <ErrorPage errorMessage="お探しのページは見つかりませんでした" statusCode={404} />
-}
-
+import { Notice } from '@/components/layouts/Notice'
+const NotFoundPage = () => <Notice state="missing" />
 export default NotFoundPage

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { getProduct } from '@/apis/product'
 import ProductDetailTemplate from '@/app/(contents)/product/[uuid]/template'
+import { ApiError } from '@/utils/error'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,8 +49,9 @@ const ProductDetail = async ({ params }: Props) => {
     try {
         const product = await getProduct(uuid)
         return <ProductDetailTemplate product={product} />
-    } catch {
-        notFound()
+    } catch (error) {
+        if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 404)) notFound()
+        throw error
     }
 }
 

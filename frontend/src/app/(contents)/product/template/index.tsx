@@ -1,9 +1,9 @@
 'use client'
 
-import { KeyboardArrowDown } from '@mui/icons-material'
+import Tune from '@mui/icons-material/Tune'
+import Link from 'next/link'
+import { useLayoutEffect, useRef } from 'react'
 
-import { Breadcrumbs } from '@/components/bases/Breadcrumbs'
-import { Select } from '@/components/bases/Select'
 import { IClassification } from '@/features/classification/type'
 import { ProductsByCategoryDisplay } from '@/features/product/components/ProductsByCategoryDisplay'
 import { IProductsByCategory } from '@/features/product/type'
@@ -18,75 +18,105 @@ type Props = {
 }
 
 const ProductTemplate = ({ productsByCategory: initialProductsByCategory, categories, targets }: Props) => {
-    const { isFetchingProducts, loadingCategoryUUIDs, onClickMore, onSelect, visibleProductsByCategory } = useProductTemplate({
+    const filters = useRef<HTMLDetailsElement>(null)
+    useLayoutEffect(() => {
+        const panel = filters.current
+        if (!panel || !window.matchMedia) return
+        const mobile = window.matchMedia('(max-width: 640px)')
+        // 読み込み中のタップで開いた状態も維持する。
+        let mobileOpen = panel.open
+        const update = () => {
+            if (!mobile.matches) mobileOpen = panel.open
+            panel.open = !mobile.matches || mobileOpen
+        }
+        update()
+        mobile.addEventListener('change', update)
+        return () => mobile.removeEventListener('change', update)
+    }, [])
+    const {
+        activeCount,
+        categoryRef,
+        targetRef,
+        failed,
+        isFetchingProducts,
+        loadingCategoryUUIDs,
+        onClickMore,
+        onSelect,
+        visibleProductsByCategory,
+    } = useProductTemplate({
         initialProductsByCategory,
     })
 
+    const fields = [
+        ['category', '作品の種類', categories],
+        ['target', '対象', targets],
+    ] as const
     return (
-        <div className={styles['container']}>
-            <div className={styles['search-area']}>
-                <div className={styles['search-area__select']}>
-                    <Select
-                        onSelect={(option) => {
-                            onSelect(option, 'category')
-                        }}
-                        options={categories.map((v) => ({ value: v.uuid, label: v.name }))}
-                        suffix={<KeyboardArrowDown />}
-                        title="Category"
-                    />
-                </div>
-                <div className={styles['search-area__select']}>
-                    <Select
-                        onSelect={(option) => {
-                            onSelect(option, 'target')
-                        }}
-                        options={targets.map((v) => ({ value: v.uuid, label: v.name }))}
-                        suffix={<KeyboardArrowDown />}
-                        title="Target"
-                    />
-                </div>
+        <div className={styles['catalog']} data-full-width="">
+            <div className={styles['ribbon']}>
+                <h1>作品一覧</h1>
+
+                <details ref={filters} suppressHydrationWarning>
+                    <summary aria-controls="product-filters" className={styles['toggle']}>
+                        <Tune fontSize="small" />
+                        <span className={styles['visually-hidden']}>絞り込み</span>
+                        {activeCount > 0 && (
+                            <>
+                                <span aria-hidden="true" className={styles['badge']}>
+                                    {activeCount}
+                                </span>
+                                <span className={styles['visually-hidden']}>{activeCount}件適用中</span>
+                            </>
+                        )}
+                    </summary>
+                    <div className={styles['filters']} id="product-filters">
+                        {fields.map(([key, label, options]) => (
+                            <label key={key}>
+                                {label}
+                                <select onChange={onSelect} ref={key === 'category' ? categoryRef : targetRef}>
+                                    <option value="all">すべて</option>
+                                    {options.map((o) => (
+                                        <option key={o.uuid} value={o.uuid}>
+                                            {o.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                        ))}
+                    </div>
+                </details>
             </div>
-            <div className={styles['product-area']}>
-                {(() => {
-                    if (!isFetchingProducts && visibleProductsByCategory.length === 0) {
-                        return (
-                            <div className={styles['product-area__no-product-message']}>
-                                該当する商品が
-                                <br className={styles['sm']} />
-                                見つかりませんでした
-                            </div>
-                        )
-                    } else {
-                        return visibleProductsByCategory.map((v) => {
-                            return (
-                                <div className={styles['product-area__products-by-category']} key={v.category.uuid}>
-                                    <ProductsByCategoryDisplay
-                                        hasMore={v.pageInfo.hasMore}
-                                        isLoadingMore={loadingCategoryUUIDs.includes(v.category.uuid)}
-                                        onClickMoreButton={() => {
-                                            void onClickMore(v.category.uuid)
-                                        }}
-                                        productsByCategory={v}
-                                    />
-                                </div>
-                            )
-                        })
-                    }
-                })()}
+            <div className={styles['shelf']}>
+                <p role="status">
+                    {isFetchingProducts
+                        ? '読み込み中…'
+                        : failed
+                          ? '作品を読み込めませんでした。'
+                          : !visibleProductsByCategory.length
+                            ? '条件に合う作品が見つかりませんでした。'
+                            : ''}
+                </p>
+                {failed && (
+                    <button className={styles['retry']} onClick={onSelect} type="button">
+                        もう一度読み込む
+                    </button>
+                )}
+                {!failed &&
+                    !isFetchingProducts &&
+                    visibleProductsByCategory.map((v) => (
+                        <ProductsByCategoryDisplay
+                            hasMore={v.pageInfo.hasMore}
+                            isLoadingMore={loadingCategoryUUIDs.includes(v.category.uuid)}
+                            key={v.category.uuid}
+                            onClickMoreButton={() => onClickMore(v.category.uuid)}
+                            productsByCategory={v}
+                        />
+                    ))}
+                <nav aria-label="パンくず">
+                    <Link href="/">トップ</Link> / 作品一覧
+                </nav>
             </div>
-            <Breadcrumbs
-                breadcrumbs={[
-                    {
-                        label: 'トップページ',
-                        link: '/',
-                    },
-                    {
-                        label: '商品一覧',
-                    },
-                ]}
-            />
         </div>
     )
 }
-
 export default ProductTemplate

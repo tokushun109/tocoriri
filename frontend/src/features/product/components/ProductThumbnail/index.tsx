@@ -1,42 +1,31 @@
 'use client'
+import Link from 'next/link'
 
-import { useMediaQuery } from '@mui/material'
-import { useRouter } from 'next/navigation'
-
-import { Chip } from '@/components/bases/Chip'
-import { Image } from '@/components/bases/Image'
-import { ColorType, FontSizeType } from '@/types'
-
-import styles from './styles.module.scss'
 import { IThumbnail } from '../../type'
+import { Photo } from '../Photo'
+import { rememberPhoto } from '../photoTransition'
+import styles from './styles.module.scss'
 
-type Props = {
-    item: IThumbnail
-}
-
-const ProductThumbnail = ({ item }: Props) => {
-    const router = useRouter()
-
-    // スマホサイズ（600px以下）を検出
-    const isSmallScreen = useMediaQuery('(max-width:600px)')
-
-    const handleClick = () => {
-        router.push(`/product/${item.product.uuid}`)
-    }
-
-    return (
-        <div className={styles['container']} onClick={handleClick} style={{ cursor: 'pointer' }}>
-            <div className={styles['image-container']}>
-                <Image alt={item.product.name} src={item.apiPath} />
-                <div className={styles['chip']}>
-                    <Chip color={ColorType.Secondary} fontSize={isSmallScreen ? FontSizeType.Small : FontSizeType.SmMd}>
-                        {item.product.target.name}
-                    </Chip>
-                </div>
-            </div>
-            <div className={styles['name']}>{item.product.name}</div>
+const ProductThumbnail = ({ item: { product, apiPath } }: { item: IThumbnail }) => (
+    <Link
+        className={styles['tile']}
+        data-reveal=""
+        href={`/product/${product.uuid}`}
+        onClick={(e) => {
+            const photo = e.currentTarget.querySelector('div')
+            if (photo && !e.metaKey && !e.ctrlKey && !e.shiftKey) rememberPhoto(product.uuid, photo)
+        }}
+    >
+        <div className={styles['photo']}>
+            <Photo
+                alt=""
+                fallback={<span>写真を表示できません</span>}
+                fill
+                sizes="(max-width: 640px) 42vw, (max-width: 1364px) 22vw, 300px"
+                src={apiPath}
+            />
         </div>
-    )
-}
-
+        <h3>{product.name}</h3>
+    </Link>
+)
 export default ProductThumbnail

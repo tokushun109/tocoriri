@@ -1,98 +1,130 @@
-$thumbnail-gap: 4px;
-
-@mixin thumbnail-width($columns, $gap-size) {
-    width: calc((100% - #{$columns - 1} * #{$gap-size}) / #{$columns});
+.album {
+    min-width: 0;
 }
-
-.container {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.main-image-area {
+.frame {
     position: relative;
-    max-width: 604px;
     aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 8px;
-    background-color: $page-background-color;
+    display: grid;
+    place-items: center;
+    transform-origin: top left;
+    background: #f6f0e9;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    img {
+        object-fit: contain;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        img {
+            animation: show 0.38s ease;
+        }
+    }
+}
+.navigator {
     display: flex;
     align-items: center;
-    justify-content: center;
-
-    @include media(md) {
-        max-width: 100%;
+    justify-content: space-between;
+    margin: 6px 0;
+    button {
+        width: 46px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        &::before {
+            content: '';
+            width: 29px;
+            height: 8px;
+            clip-path: polygon(0 86%, 91% 86%, 70% 14%, 76% 14%, 100% 88%, 100% 100%, 0 100%);
+            background: currentColor;
+            transform: translateY(-3px);
+        }
+        &:first-child::before {
+            transform: translateY(-3px) scaleX(-1);
+        }
+        &:hover {
+            color: #9b7155;
+        }
     }
 }
-
-.main-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.thumbnail-area-wrapper {
+.counter {
     display: flex;
-    justify-content: center;
-}
-
-.thumbnail-area {
-    display: flex;
-    gap: $thumbnail-gap;
-    overflow-x: auto;
-    flex-wrap: wrap;
-
-    @include media(md) {
-        max-width: 100%;
-    }
-
-    // スクロールバーのスタイリング
-    &::-webkit-scrollbar {
-        height: $thumbnail-gap;
-    }
-
-    &::-webkit-scrollbar-track {
-        background: $page-background-color;
-        border-radius: 2px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background: $text-color;
-        border-radius: 2px;
+    align-items: center;
+    gap: 13px;
+    font: 15px/1 var(--roman, serif);
+    color: #806855;
+    letter-spacing: 0.11em;
+    > :first-child {
+        color: var(--ink);
     }
 }
-
-.thumbnail {
-    position: relative;
-    flex-shrink: 0;
-    @include thumbnail-width(6, $thumbnail-gap);
-    aspect-ratio: 1;
-    border: 2px solid transparent;
-    border-radius: 12px;
+.separator {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
     overflow: hidden;
-    background: none;
-    padding: 0;
-    cursor: pointer;
-    transition: border-color 0.2s ease;
-
-    &:hover {
-        border-color: $secondary;
-    }
-
-    &--active {
-        border-color: $accent;
-    }
-
-    @include media(sm) {
-        @include thumbnail-width(6, $thumbnail-gap);
+}
+.track {
+    height: 1px;
+    width: 64px;
+    background: #dfd3c6;
+    span:last-child {
+        display: block;
+        height: 100%;
+        background: #967251;
+        @media (prefers-reduced-motion: no-preference) {
+            transition: width 0.4s;
+        }
     }
 }
-
-.thumbnail-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+.options {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(6px, 1vw, 12px);
+    margin: 0 3px;
+    button {
+        position: relative;
+        aspect-ratio: 1;
+        min-width: 0;
+        background: #f5efe8;
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        &[aria-pressed='true']::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border: 1px solid #a28266;
+        }
+        &:hover {
+            opacity: 0.82;
+        }
+    }
+}
+@media (max-width: 640px) {
+    .navigator {
+        margin: 3px 5.5%;
+    }
+    .options {
+        margin: 0 5.5%;
+        gap: clamp(5px, 1.6vw, 10px);
+    }
+}
+@media (max-width: 345px) {
+    .options {
+        margin: 0 4%;
+        gap: 5px;
+    }
+}
+@keyframes show {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
 }

@@ -1,89 +1,73 @@
-import { Button } from '@/components/bases/Button'
-import { Chip } from '@/components/bases/Chip'
+'use client'
+
+import { useSyncExternalStore } from 'react'
+
 import { ProductImageGallery } from '@/features/product/components/ProductImageGallery'
 import { IProduct } from '@/features/product/type'
-import { ColorType, FontSizeType } from '@/types'
 
+import { ProductDescription } from './ProductDescription'
 import styles from './styles.module.scss'
 
-type Props = {
-    product: IProduct
+const mobileQuery = '(max-width: 640px)'
+const subscribe = (notify: () => void) => {
+    const media = window.matchMedia(mobileQuery)
+    media.addEventListener('change', notify)
+    return () => media.removeEventListener('change', notify)
 }
 
-const handleOpenExternal = (url: string) => {
-    window.open(url, '_blank', 'noopener')
-}
-
-export const ProductDetail = ({ product }: Props) => {
+export const ProductDetail = ({ product }: { product: IProduct }) => {
+    // 画面に並ぶ順番と読み上げ・Tab移動の順番を合わせる。
+    const mobile = useSyncExternalStore(
+        subscribe,
+        () => window.matchMedia(mobileQuery).matches,
+        () => false,
+    )
+    const description = product.description?.trim() && <ProductDescription key={`description-${product.uuid}`} text={product.description} />
     return (
-        <div className={styles['container']}>
-            <h1 className={styles['product-name']}>{product.name}</h1>
-            <div className={styles['detail-area']}>
-                <div className={styles['image-area']}>
-                    <ProductImageGallery product={product} />
+        <article className={styles['detail']}>
+            <ProductImageGallery key={`gallery-${product.uuid}`} product={product} />
+            <div className={styles['information']}>
+                <div className={styles['identity']} data-page-copy="">
+                    <p className={styles['caption']}>{product.category.name}</p>
+                    <h1>{product.name}</h1>
                 </div>
-                <div className={styles['info-area']}>
-                    <div className={styles['description-area']}>
-                        <pre className={styles['description']}>{product.description}</pre>
+                {mobile && description}
+                <div className={styles['purchase']}>
+                    <dl data-reveal="">
+                        {product.target.uuid && (
+                            <>
+                                <dt>対象</dt>
+                                <dd>{product.target.name}</dd>
+                            </>
+                        )}
+                        {product.tags.length > 0 && (
+                            <>
+                                <dt>タグ</dt>
+                                <dd>
+                                    {product.tags.map((tag) => (
+                                        <span key={tag.uuid}>{tag.name}</span>
+                                    ))}
+                                </dd>
+                            </>
+                        )}
+                    </dl>
+                    <h2>購入先</h2>
+                    <div className={styles['shops']} data-reveal="">
+                        {product.siteDetails.length ? (
+                            product.siteDetails.map((site) => (
+                                <a data-market={site.salesSite.name} href={site.detailUrl} key={site.uuid} rel="noopener noreferrer" target="_blank">
+                                    {site.salesSite.name}
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            ))
+                        ) : (
+                            <p>現在、販売先の掲載はありません。</p>
+                        )}
                     </div>
-
-                    {product.target.uuid && (
-                        <div className={styles['target-area']}>
-                            <p className={styles['label']}>対象</p>
-                            <div className={styles['content']}>
-                                <Chip color="secondary" fontSize={FontSizeType.SmMd}>
-                                    {product.target.name}
-                                </Chip>
-                            </div>
-                        </div>
-                    )}
-
-                    {product.category.uuid && (
-                        <div className={styles['category-area']}>
-                            <p className={styles['label']}>カテゴリー</p>
-                            <div className={styles['content']}>
-                                <Chip color="secondary" fontSize={FontSizeType.SmMd}>
-                                    {product.category.name}
-                                </Chip>
-                            </div>
-                        </div>
-                    )}
-
-                    {product.tags.length > 0 && (
-                        <div className={styles['tag-area']}>
-                            <p className={styles['label']}>タグ</p>
-                            <div className={styles['tag-content']}>
-                                {product.tags.map((tag) => (
-                                    <Chip color="secondary" fontSize={FontSizeType.SmMd} key={tag.uuid}>
-                                        {tag.name}
-                                    </Chip>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {product.siteDetails.length > 0 && (
-                        <div className={styles['sales-site-area']}>
-                            <p className={styles['label']}>販売サイト</p>
-                            <div className={styles['site-buttons']}>
-                                {product.siteDetails.map((siteDetail) => (
-                                    <Button
-                                        colorType={ColorType.Accent}
-                                        key={siteDetail.uuid}
-                                        onClick={() => handleOpenExternal(siteDetail.detailUrl)}
-                                    >
-                                        {siteDetail.salesSite.name}
-                                    </Button>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    <div className={styles['price-area']}>
-                        <p className={styles['price-notice']}>価格は各販売サイトにてご確認ください</p>
-                    </div>
+                    {product.siteDetails.length > 0 && <p className={styles['price']}>価格は各販売サイトにてご確認ください</p>}
                 </div>
             </div>
-        </div>
+            {!mobile && description}
+        </article>
     )
 }

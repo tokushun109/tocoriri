@@ -1,33 +1,51 @@
-.container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    text-align: center;
-
-    .image-container {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        border-radius: 12px;
-
-        .chip {
-            position: absolute;
-            z-index: 1;
-            bottom: 12px;
-            right: 12px;
+.tile {
+    color: inherit;
+    overflow-wrap: anywhere;
+    h3 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        font-size: clamp(15px, 1.48vw, 19px);
+        font-weight: 400;
+        letter-spacing: 0.095em;
+        line-height: 1.7;
+        margin: 12px 0 0;
+        &::after {
+            content: '';
+            flex: none;
+            background: currentColor;
+            width: 23px;
+            height: 7px;
+            margin-right: 5px;
+            color: #82634c;
+            clip-path: polygon(0 84%, 90% 84%, 70% 18%, 76% 18%, 100% 86%, 100% 100%, 0 100%);
         }
     }
-
-    .name {
-        overflow: hidden;
-        padding: 4px 0;
-        color: $text-color;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-size: $font-xlarge;
-
-        @include media(sm) {
-            font-size: $font-large;
+    @media (prefers-reduced-motion: no-preference) {
+        h3::after {
+            transition: transform 0.4s;
         }
+        &:is(:hover, :focus-visible) h3::after {
+            transform: translateX(5px);
+        }
+        &:is(:hover, :focus-visible, :active) img {
+            transform: scale(1.06);
+        }
+    }
+}
+.tile .photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: #745e50;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f5efe7;
+    img {
+        object-fit: cover;
+        transition: transform 0.75s var(--ease, ease);
     }
 }

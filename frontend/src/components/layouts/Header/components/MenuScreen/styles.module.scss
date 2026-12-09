@@ -1,47 +1,118 @@
-.container {
-    text-align: center;
-    background: $primary;
-    width: 100vw;
-    height: 100vh;
-
-    .logo-area {
-        display: inline-block;
-        user-select: none;
-        margin-top: 24px;
-        cursor: pointer;
-    }
-
-    .close-icon {
-        display: inline-block;
-        position: fixed;
-        top: 32px;
-        right: 32px;
-
-        @include media(sm) {
-            display: none;
+.panel {
+    width: min(64%, 580px);
+    margin: auto;
+    padding: 2vw 0 5vw;
+    a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: clamp(16px, 1.9vw, 21px) 0;
+        border-bottom: 1px solid var(--line, #d7ccc1);
+        color: #47382e;
+        font-size: 17px;
+        letter-spacing: 0.11em;
+        animation: rise 0.39s var(--ease, ease) both;
+        @for $i from 1 through 5 {
+            &:nth-child(#{$i}) {
+                animation-delay: 50ms + ($i - 1) * 43ms;
+            }
+        }
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 -1px;
+            height: 1px;
+            background: #a38469;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s ease;
+        }
+        &:hover::after,
+        &:focus-visible::after {
+            transform: scaleX(1);
+        }
+        &:last-child {
+            border-bottom: 0;
+        }
+        &[aria-current] span::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 12px;
+            background: radial-gradient(circle at 30% 22%, #fff5e3, #cd9578 57%, #90664a);
+            vertical-align: middle;
         }
     }
-
-    .icon-card-area {
-        align-items: center;
-        max-width: $lg;
-        text-align: center;
-        margin: 0 auto;
-        padding: 24px;
-
-        &-wrapper {
-            display: flex;
-            gap: 24px;
-            width: 100%;
-
-            .icon-card {
-                width: calc(100% / 3 - 16px);
-                transition: $transition;
-
-                &:hover {
-                    transform: translateY(-16px);
-                }
-            }
+    em {
+        font: italic 17px var(--roman, Baskerville, serif);
+        letter-spacing: 0.035em;
+        color: #806c59;
+    }
+}
+.ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: clamp(30px, 4.8vw, 52px) auto 3px;
+    &::before,
+    &::after {
+        content: '';
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #c2a27c);
+    }
+    &::after {
+        transform: rotate(180deg);
+    }
+    span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 24%, #fffcf4, #dec998 52%, #a28651);
+        box-shadow: 0 1px 2px #87613922;
+        &:nth-child(2) {
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle at 32% 25%, #fff7ed, #e4b6a1 50%, #b9806c);
+        }
+        &:last-child {
+            background: radial-gradient(circle at 32% 25%, #fffdf0, #c1c4a9 50%, #889479);
+        }
+    }
+}
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 760px) {
+    .panel {
+        width: min(84%, 580px);
+        padding: 10px 0 32px;
+        a {
+            padding: 16px 0;
+            font-size: clamp(13px, 3.9vw, 16px);
+            letter-spacing: 0.055em;
+        }
+        em {
+            font-size: 15px;
+        }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .panel a {
+        animation: none;
+        &::after {
+            transition: none;
         }
     }
 }

@@ -1,44 +1,104 @@
 'use client'
+import { useEffect, useRef, useState } from 'react'
 
-import { useState } from 'react'
-
-import { Image } from '@/components/bases/Image'
-import { IProduct } from '@/features/product/type'
-
+import { IProduct } from '../../type'
+import { Photo } from '../Photo'
+import { revealPhoto } from '../photoTransition'
 import styles from './styles.module.scss'
+export const ProductImageGallery = ({ product }: { product: IProduct }) => {
+    const photos = product.productImages || []
+    const [index, setIndex] = useState<number>(0)
 
-type Props = {
-    product: IProduct
-}
-
-export const ProductImageGallery = ({ product }: Props) => {
-    const [selectedImageIndex, setSelectedImageIndex] = useState(0)
-
-    // 管理画面で設定済みの順序で取得されるため、ソートは不要
-    const images = product.productImages || []
-
-    const hasImages = images.length > 0
-
-    const currentImage = hasImages ? images[selectedImageIndex] : null
+    const frame = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+        const id = requestAnimationFrame(() => {
+            if (frame.current) revealPhoto(product.uuid, frame.current)
+        })
+        return () => cancelAnimationFrame(id)
+    }, [product.uuid])
+    const start = useRef<number | null>(null)
+    const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length)
+    const number = (n: number) => String(n).padStart(2, '0')
+    const current = photos[index]
 
     return (
-        <div className={styles['container']}>
-            <div className={styles['main-image-area']}>
-                <Image alt={product.name} src={currentImage?.apiPath || ''} />
+        <div className={styles['album']}>
+            <div
+                className={styles['frame']}
+                onPointerCancel={() => {
+                    start.current = null
+                }}
+                onPointerDown={(event) => {
+                    if (photos.length < 2 || !event.isPrimary || event.button !== 0) return
+                    start.current = event.clientX
+                    event.currentTarget.setPointerCapture(event.pointerId)
+                }}
+                onPointerUp={(event) => {
+                    if (start.current === null || !event.isPrimary) return
+                    const delta = event.clientX - start.current
+                    start.current = null
+                    if (Math.abs(delta) > 35) setIndex((i) => Math.max(0, Math.min(photos.length - 1, i - Math.sign(delta))))
+                }}
+                ref={frame}
+            >
+                {current ? (
+                    <Photo
+                        alt={product.name}
+                        draggable={false}
+                        fallback={<p>写真を表示できません</p>}
+                        fill
+                        key={current.uuid}
+                        priority
+                        sizes="(max-width:640px) 100vw, (max-width:1350px) 47vw, 630px"
+                        src={current.apiPath}
+                    />
+                ) : (
+                    <p>写真を準備しています</p>
+                )}
             </div>
-
-            {hasImages && images.length > 1 && (
-                <div className={styles['thumbnail-area']}>
-                    {images.map((image, index) => (
-                        <div
-                            className={`${styles['thumbnail']} ${index === selectedImageIndex ? styles['thumbnail--active'] : ''}`}
-                            key={image.uuid}
-                            onClick={() => setSelectedImageIndex(index)}
-                        >
-                            <Image alt={`${product.name} ${index + 1}`} src={image.apiPath} />
+            {photos.length > 1 && (
+                <>
+                    <div className={styles['navigator']}>
+                        <button aria-label="前の写真" onClick={() => move(-1)} type="button" />
+                        <div aria-atomic="true" aria-live="polite" className={styles['counter']} role="status">
+                            <span>{number(index + 1)}</span>
+                            <span className={styles['track']}>
+                                {' '}
+                                <span className={styles['separator']}> / </span>
+                                <span style={{ width: ((index + 1) / photos.length) * 100 + '%' }} />
+                            </span>
+                            <span>{number(photos.length)}</span>
                         </div>
-                    ))}
-                </div>
+                        <button aria-label="次の写真" onClick={() => move(1)} type="button" />
+                    </div>
+                    <div
+                        aria-label="作品の写真"
+                        className={styles['options']}
+                        onKeyDown={(event) => {
+                            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+                            event.preventDefault()
+                            const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
+                            const next =
+                                (buttons.indexOf(event.target as HTMLButtonElement) + (event.key === 'ArrowLeft' ? -1 : 1) + photos.length) %
+                                photos.length
+                            setIndex(next)
+                            buttons[next].focus()
+                        }}
+                        role="group"
+                    >
+                        {photos.map((photo, i) => (
+                            <button
+                                aria-label={`写真${i + 1}を表示`}
+                                aria-pressed={i === index}
+                                key={photo.uuid}
+                                onClick={() => setIndex(i)}
+                                type="button"
+                            >
+                                <Photo alt={`${product.name} ${i + 1}`} fallback={i + 1} height={96} src={photo.apiPath} width={96} />
+                            </button>
+                        ))}
+                    </div>
+                </>
             )}
         </div>
     )

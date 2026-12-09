@@ -48,7 +48,9 @@
 - MUI は基本的にアイコンのみ使用。UI コンポーネントは自前実装を優先。
 - 型安全: `useState<Type>()` で型明示。Zod + React Hook Form でスキーマ検証。
 - SEO: `generateMetadata` を活用。`app/admin/` 配下は必ず `noindex, nofollow`。
-- インポート順序: perfectionist/sort-imports に準拠。変更時は Storybook も更新。
+- インポート順序は perfectionist/sort-imports に準拠する。
+- UI部品を新設・変更したら Storybook を追加・更新する。旧部品を削除したら、専用ストーリーとスタイル、ガイドの記載も整理する。
+- 主要な画面遷移やフォーム送信など、画面・APIをまたぐ動作を変更したら、CIで再実行できるPlaywright E2Eを追加・更新する。テスト層と実行方法は [frontend/CLAUDE.md](frontend/CLAUDE.md) を参照。
 
 参照: `frontend/CLAUDE.md`
 
@@ -72,7 +74,7 @@
 - ルート / Docker
   - `docker-compose up`
 - frontend
-  - `pnpm install` / `pnpm dev` / `pnpm build` / `pnpm lint` / `pnpm test` / `pnpm sb`
+  - `pnpm install` / `pnpm dev` / `pnpm build` / `pnpm lint` / `pnpm test` / `pnpm test-e2e` / `pnpm sb`
 - backend
   - `air`（ホットリロード）/ `go run main.go` / `go build`
 - infra

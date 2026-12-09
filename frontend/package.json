@@ -22,6 +22,7 @@
         "test": "vitest --project=unit",
         "test-storybook": "pnpm build-storybook --quiet && vitest --project=storybook",
         "test-integration": "vitest --project=integration",
+        "test-e2e": "playwright test",
         "test-all": "vitest",
         "test-coverage": "vitest --coverage",
         "prepare": "cd .. && husky frontend/.husky"
@@ -57,6 +58,7 @@
         "@eslint/js": "^9.34.0",
         "@mdx-js/react": "^3.1.1",
         "@next/eslint-plugin-next": "^15.5.28",
+        "@playwright/test": "1.62.0",
         "@storybook/addon-a11y": "^9.1.21",
         "@storybook/addon-controls": "^9.0.8",
         "@storybook/addon-docs": "^9.1.21",

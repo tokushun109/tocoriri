@@ -1,3 +1,4 @@
+import { renderToString } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getCategories } from '@/apis/category'
@@ -5,7 +6,7 @@ import { getProductsByCategory } from '@/apis/product'
 import { getTargets } from '@/apis/target'
 import Product from '@/app/(contents)/product/page'
 
-import { render, screen, waitFor } from '../helpers'
+import { fireEvent, render, screen, waitFor } from '../helpers'
 
 // APIモック
 vi.mock('@/apis/category')
@@ -21,6 +22,61 @@ describe('Product Page Integration Test', () => {
         vi.clearAllMocks()
     })
 
+    it('読み込み前に選択された2条件をまとめて一度だけ検索する', async () => {
+        mockGetCategories.mockResolvedValue([{ uuid: 'cat', name: 'リング' }])
+        mockGetTargets.mockResolvedValue([{ uuid: 'women', name: 'レディース' }])
+        mockGetProductsByCategory.mockResolvedValue([])
+        const page = await Product()
+        mockGetProductsByCategory.mockClear()
+        const container = document.body.appendChild(document.createElement('div'))
+        container.innerHTML = renderToString(page)
+        const [category, target] = container.querySelectorAll('select')
+        category.value = 'cat'
+        target.value = 'women'
+        render(page, { container, hydrate: true })
+        await screen.findByText('条件に合う作品が見つかりませんでした。')
+        expect(mockGetProductsByCategory).toHaveBeenCalledTimes(1)
+        expect(mockGetProductsByCategory).toHaveBeenCalledWith(expect.objectContaining({ category: 'cat', target: 'women' }))
+        expect(screen.getByText('2件適用中')).toBeInTheDocument()
+    })
+
+    it('絞り込みに失敗しても同じ条件を選び直さずに再取得できる', async () => {
+        mockGetCategories.mockResolvedValue([{ uuid: 'cat', name: 'リング' }])
+        mockGetTargets.mockResolvedValue([])
+        mockGetProductsByCategory.mockResolvedValue([]).mockResolvedValueOnce([]).mockRejectedValueOnce(new Error('offline'))
+        render(await Product())
+        fireEvent.change(screen.getByLabelText('作品の種類'), { target: { value: 'cat' } })
+        fireEvent.click(await screen.findByRole('button', { name: 'もう一度読み込む' }))
+        await screen.findByText('条件に合う作品が見つかりませんでした。')
+        expect(mockGetProductsByCategory).toHaveBeenCalledTimes(3)
+        expect(mockGetProductsByCategory.mock.calls[2]).toEqual(mockGetProductsByCategory.mock.calls[1])
+        expect(screen.getByLabelText('作品の種類')).toHaveValue('cat')
+        expect(screen.queryByRole('button', { name: 'もう一度読み込む' })).not.toBeInTheDocument()
+    })
+
+    it('条件の開閉で選択値と適用数を維持する', async () => {
+        const media = window.matchMedia('(max-width: 640px)')
+        vi.mocked(window.matchMedia).mockReturnValueOnce({ ...media, matches: true })
+        mockGetCategories.mockResolvedValue([{ uuid: 'cat', name: 'リング' }])
+        mockGetTargets.mockResolvedValue([{ uuid: 'women', name: 'レディース' }])
+        mockGetProductsByCategory.mockResolvedValue([])
+        render(await Product())
+        const toggle = screen.getByText('絞り込み').closest('summary')!
+        expect(toggle.closest('details')).not.toHaveAttribute('open')
+        fireEvent.click(toggle)
+        expect(toggle.closest('details')).toHaveAttribute('open')
+        const [category, target] = screen.getAllByRole('combobox')
+        fireEvent.change(category, { target: { value: 'cat' } })
+        fireEvent.change(target, { target: { value: 'women' } })
+        fireEvent.click(toggle)
+        expect(toggle).toHaveTextContent('2件適用中')
+        fireEvent.click(toggle)
+        expect(category).toHaveValue('cat')
+        expect(target).toHaveValue('women')
+        fireEvent.change(category, { target: { value: 'all' } })
+        fireEvent.change(target, { target: { value: 'all' } })
+        await waitFor(() => expect(toggle).not.toHaveTextContent('適用中'))
+    })
     it('商品一覧ページが正常に表示される', async () => {
         // モックデータの設定
         mockGetCategories.mockResolvedValue([
@@ -93,8 +149,8 @@ describe('Product Page Integration Test', () => {
 
         // カテゴリーの表示を確認
         await waitFor(() => {
-            expect(screen.getAllByText('イヤリング')).toHaveLength(2)
-            expect(screen.getAllByText('リング')).toHaveLength(2)
+            expect(screen.getByRole('heading', { name: 'イヤリング', level: 2 })).toBeInTheDocument()
+            expect(screen.getByRole('heading', { name: 'リング', level: 2 })).toBeInTheDocument()
         })
 
         // 商品情報の表示を確認
@@ -178,7 +234,7 @@ describe('Product Page Integration Test', () => {
 
         // カテゴリーの表示を確認
         await waitFor(() => {
-            expect(screen.getAllByText('イヤリング')).toHaveLength(2)
+            expect(screen.getByRole('heading', { name: 'イヤリング', level: 2 })).toBeInTheDocument()
         })
 
         // 複数の商品情報が表示されることを確認
@@ -230,7 +286,7 @@ describe('Product Page Integration Test', () => {
 
         // フィルタリングオプションの表示を確認
         await waitFor(() => {
-            expect(screen.getAllByText('女性')).toHaveLength(2)
+            expect(screen.getByRole('option', { name: '女性' })).toBeInTheDocument()
             expect(screen.getAllByText('男性')).toHaveLength(1)
         })
 
