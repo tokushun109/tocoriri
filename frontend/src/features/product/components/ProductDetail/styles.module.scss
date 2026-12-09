@@ -172,27 +172,33 @@
         margin: 0;
         max-width: 39em;
     }
-    button {
-        position: relative;
-        margin-left: 0.42em;
-        white-space: nowrap;
-        font: inherit;
-        font-size: 13px;
-        letter-spacing: 0.035em;
-        color: #816650;
-        &::after {
-            content: '';
-            position: absolute;
-            inset: -9px -4px;
-        }
-        &:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-    }
 }
 .copy {
     scroll-margin-top: 24px;
+}
+.read-more {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-height: 44px;
+    margin: 3px 0 0;
+    padding: 0 8px 0 0;
+    font: inherit;
+    letter-spacing: 0.035em;
+    color: #816650;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    &::after {
+        content: '';
+        width: 0.45em;
+        height: 0.45em;
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+        transform: translateY(-0.12em) rotate(45deg);
+    }
+    &[aria-expanded='true']::after {
+        transform: translateY(0.12em) rotate(225deg);
+    }
 }
 .probe {
     position: absolute;
@@ -204,33 +210,8 @@
     overflow: hidden;
 }
 @media (min-width: 641px) {
-    .copy > span {
-        display: block;
-    }
-    .copy[data-collapsed] > span {
+    .copy[data-collapsed] {
         mask-image: linear-gradient(#000 calc(100% - 0.75lh), transparent);
-    }
-    .copy button {
-        display: flex;
-        align-items: center;
-        gap: 0.7em;
-        min-height: 44px;
-        margin: 3px 0 0;
-        padding: 0 8px 0 0;
-        font-size: inherit;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        &::after {
-            position: static;
-            width: 0.45em;
-            height: 0.45em;
-            border: solid currentColor;
-            border-width: 0 1px 1px 0;
-            transform: translateY(-0.12em) rotate(45deg);
-        }
-        &[aria-expanded='true']::after {
-            transform: translateY(0.12em) rotate(225deg);
-        }
     }
 }
 @media (min-width: 641px) and (max-width: 855px) {
@@ -280,10 +261,16 @@
     .story {
         grid-row: 3;
         display: block;
-        padding: 0;
-        background: transparent;
+        margin-bottom: 12px;
+        padding: 20px 18px 13px;
         h2 {
-            display: none;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+        h2::after {
+            margin-top: 8px;
+            width: 48px;
+            height: 7px;
         }
     }
     .purchase {

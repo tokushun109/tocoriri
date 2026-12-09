@@ -22,13 +22,26 @@ test('作品を絞り込み、詳細で写真と説明を操作して一覧へ�
     const mainPhoto = page.getByRole('img', { exact: true, name: productName })
     await expect.poll(() => mainPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
 
-    const lastLine = page.getByText('お手入れにはやわらかい布をお使いください。', { exact: false })
-    const more = page.getByRole('button', { name: '続きを読む' })
+    const description = page.getByRole('region', { name: '作品について' })
+    await expect(description.getByRole('heading', { name: '作品について' })).toBeVisible()
+    await expect(description).toHaveCSS('background-color', 'rgb(248, 243, 235)')
+    const lastLine = description.getByText('お手入れにはやわらかい布をお使いください。', { exact: false })
+    const more = description.getByRole('button', { name: '続きを読む' })
     await expect(more).toHaveAttribute('aria-expanded', 'false')
+    const collapsed = await more.evaluate((button) => {
+        const text = document.getElementById(button.getAttribute('aria-controls') ?? '')!
+        const bounds = text.getBoundingClientRect()
+        return {
+            lines: Math.round(bounds.height / parseFloat(getComputedStyle(text).lineHeight)),
+            buttonBelow: button.getBoundingClientRect().top >= bounds.bottom,
+        }
+    })
+    expect(collapsed.lines).toBeLessThanOrEqual(isMobile ? 3 : 8)
+    expect(collapsed.buttonBelow).toBe(true)
     await expect(lastLine).toHaveCount(0)
     await more.click()
     await expect(lastLine).toBeVisible()
-    const close = page.getByRole('button', { name: '閉じる' })
+    const close = description.getByRole('button', { name: '閉じる' })
     await expect(close).toHaveAttribute('aria-expanded', 'true')
     await close.click()
     await expect(lastLine).toHaveCount(0)
@@ -36,6 +49,16 @@ test('作品を絞り込み、詳細で写真と説明を操作して一覧へ�
     await page.getByRole('navigation', { name: 'パンくず' }).getByRole('link', { name: '作品一覧' }).click()
     await expect(page).toHaveURL('/product')
     await expect(listHeading).toBeVisible()
+})
+
+test('短い説明は最初から全文を専用セクションで読める', async ({ isMobile, page }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto('/product/22222222-2222-4222-8222-222222222222')
+    await expect(page.getByRole('heading', { name: '小さなイヤリング' })).toBeVisible()
+    const description = page.getByRole('region', { name: '作品について' })
+    await expect(description.locator('p[id]')).toHaveText('淡い色の天然石を使ったイヤリングです。')
+    await expect(description.getByRole('button', { name: '続きを読む' })).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
 for (const [description, id] of [

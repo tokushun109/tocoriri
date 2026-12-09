@@ -4,15 +4,11 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 
 import styles from './styles.module.scss'
 
-// スマホでは文末のボタンも含め、PCでは本文だけの行数を測る。
+// スマホは3行、PCは8行までの本文を表示する。
 function previewFor(probe: HTMLParagraphElement, text: string, mobile: boolean) {
     const limit = parseFloat(getComputedStyle(probe).lineHeight) * (mobile ? 3 : 8) + 1
-    const content = probe.querySelector('span')!
-    const button = probe.querySelector('button')!
-    content.textContent = text
-    button.hidden = true
+    probe.textContent = text
     if (probe.offsetHeight <= limit) return null
-    button.hidden = !mobile
     const plain = mobile ? text.trim().replace(/\s+/gu, ' ') : text.trim()
     const chars =
         typeof Intl.Segmenter === 'function' ? Array.from(new Intl.Segmenter('ja').segment(plain), (part) => part.segment) : Array.from(plain)
@@ -26,7 +22,7 @@ function previewFor(probe: HTMLParagraphElement, text: string, mobile: boolean) 
         hi = chars.length
     while (lo < hi) {
         const mid = Math.ceil((lo + hi) / 2)
-        content.textContent = excerpt(mid)
+        probe.textContent = excerpt(mid)
         if (probe.offsetHeight <= limit) lo = mid
         else hi = mid - 1
     }
@@ -72,22 +68,19 @@ export const ProductDescription = ({ text }: { text: string }) => {
         setExpanded((value) => !value)
     }
     return (
-        <section className={styles['story']}>
-            <h2>作品について</h2>
+        <section aria-labelledby={`${id}-heading`} className={styles['story']}>
+            <h2 id={`${id}-heading`}>作品について</h2>
             <div className={styles['reader']}>
-                <p className={styles['copy']} data-collapsed={Boolean(preview) && !expanded ? '' : undefined} ref={copy}>
-                    <span id={id}>{preview && !expanded ? preview : text}</span>
-                    {preview && (
-                        <button aria-controls={id} aria-expanded={expanded} onClick={toggle} type="button">
-                            {expanded ? '閉じる' : '続きを読む'}
-                        </button>
-                    )}
+                <p className={styles['copy']} data-collapsed={Boolean(preview) && !expanded ? '' : undefined} id={id} ref={copy}>
+                    {preview && !expanded ? preview : text}
                 </p>
+                {preview && (
+                    <button aria-controls={id} aria-expanded={expanded} className={styles['read-more']} onClick={toggle} type="button">
+                        {expanded ? '閉じる' : '続きを読む'}
+                    </button>
+                )}
                 <div aria-hidden="true" className={styles['probe']} inert>
-                    <p ref={probe}>
-                        <span />
-                        <button type="button">続きを読む</button>
-                    </p>
+                    <p ref={probe} />
                 </div>
             </div>
         </section>

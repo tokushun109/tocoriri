@@ -17,7 +17,9 @@ type Story = StoryObj<typeof ProductDescription>
 
 export const Default: Story = {
     play: async ({ args, canvas }) => {
-        await expect(canvas.getByText(args.text, { selector: 'span[id]' })).toBeVisible()
+        const section = canvas.getByRole('region', { name: '作品について' })
+        await expect(section).toBeVisible()
+        await expect(canvas.getByText(args.text, { selector: 'p[id]' })).toBeVisible()
         await expect(canvas.queryByRole('button', { name: '続きを読む' })).not.toBeInTheDocument()
     },
 }
@@ -25,6 +27,7 @@ export const Default: Story = {
 export const LongDescription: Story = {
     args: { text: longText },
     play: async ({ canvas, userEvent }) => {
+        await expect(canvas.getByRole('heading', { name: '作品について' })).toBeVisible()
         const more = await canvas.findByRole('button', { name: '続きを読む' })
         await expect(more).toHaveAttribute('aria-expanded', 'false')
         await userEvent.click(more)
@@ -37,3 +40,4 @@ export const LongDescription: Story = {
 }
 
 export const MobileDescription: Story = { ...LongDescription, globals: { viewport: { value: 'mobile1' } } }
+export const MobileShortDescription: Story = { ...Default, globals: { viewport: { value: 'mobile1' } } }
