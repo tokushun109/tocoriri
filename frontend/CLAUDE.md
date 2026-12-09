@@ -66,8 +66,11 @@ pnpm test-integration
 # Storybookテスト実行
 pnpm test-storybook
 
-# 全テスト実行
+# Vitestの単体・結合・Storybookテストを実行
 pnpm test-all
+
+# ブラウザE2E（初回のみ pnpm exec playwright install chromium）
+pnpm test-e2e
 
 # カバレッジ付きテスト実行
 pnpm test-coverage
@@ -103,7 +106,6 @@ frontend/
 │   │   ├── bases/               # 基本コンポーネント
 │   │   │   ├── Button/          # ボタン関連
 │   │   │   ├── Input/           # 入力関連
-│   │   │   ├── Card/            # 表示関連
 │   │   │   └── ...              # その他基本コンポーネント
 │   │   ├── composites/          # 複合コンポーネント
 │   │   │   └── ...              # その他複合コンポーネント
@@ -126,17 +128,21 @@ frontend/
 │   │   └── layouts.scss         # レイアウト用スタイル
 │   └── __tests__/              # テスト関連
 ├── public/                      # 静的ファイル
+├── e2e/                         # Playwrightで起動したサイトを検証
 ├── .storybook/                  # Storybook設定
 └── storybook-static/           # Storybookビルド成果物
 ```
 
 ## 開発環境の特徴
 
-### テスト環境（3層構造）
+### テスト環境
 
 1. **Unit Test**: 個別コンポーネント・関数テスト
 2. **Integration Test**: ページレベル統合テスト
 3. **Storybook Test**: Storybookコンポーネントテスト
+4. **E2E Test**: PlaywrightでNext.jsと検証用HTTP APIを起動し、ブラウザで利用者の操作を再現するテスト
+
+ページ単体のAPIエラーや入力検証は結合テスト、UI部品の表示状態や操作はStorybookで検証します。画面遷移や送信、画面をまたぐ回帰は `e2e/` に追加・更新してください。`pnpm test-e2e` は専用ポートで動作し、CIでも同じコマンドを実行します。テストデータは `e2e/fixtures/` に置き、実アカウントや本番APIに依存しないようにします。
 
 ### Storybook
 
@@ -403,7 +409,7 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 
 #### Storybook作成・更新規約
 
-コンポーネントを**新規作成**または**プロパティを追加・修正**した場合は、必ずStorybookを作成・更新してください。
+コンポーネントを**新規作成**したら専用ストーリーを追加してください。親のストーリーに含まれる部品も、単体で表示や操作を確認できるようにします。既存コンポーネントのプロパティや利用者に見える状態・操作を変更したら、対応するストーリーを更新してください。
 
 **例外**: 各ルーティングディレクトリ内の`template/index.tsx`は除外します。
 
@@ -439,6 +445,8 @@ export const Disabled: Story = {
 - `Default`: 基本状態
 - **各プロパティのバリエーション**: disabled、error、required等の状態
 - **実用例**: FormExampleなど実際の使用例
+
+開閉のように利用者が操作して状態を変える部品には、操作結果を確認する `play` を追加します。部品を削除するときは呼び出し元を確認し、その部品専用のストーリーやスタイル、ガイドの参照を一緒に整理してください。
 
 #### インポート順序
 

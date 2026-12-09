@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url))
 
@@ -96,6 +96,7 @@ export default defineConfig({
                     name: 'unit',
                     environment: 'jsdom',
                     setupFiles: ['./src/__tests__/setup.ts'],
+                    exclude: [...configDefaults.exclude, 'e2e/**'],
                     globals: true,
                 },
             },

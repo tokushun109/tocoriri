@@ -18,7 +18,7 @@ const compat = new FlatCompat({
 
 const configs = [
     {
-        ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'coverage/**', 'storybook-static/**'],
+        ignores: ['node_modules/**', '.next/**', '.next-e2e/**', 'out/**', 'build/**', 'next-env.d.ts', 'coverage/**', 'storybook-static/**'],
     },
     ...compat.extends('next', 'next/core-web-vitals', 'eslint:recommended', 'plugin:storybook/recommended'),
     {
