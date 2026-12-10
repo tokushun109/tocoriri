@@ -1,6 +1,6 @@
 # Frontend Dockerfile for Next.js development
 
-FROM node:24.22.1-alpine
+FROM node:24.24.0-alpine
 
 # pnpmをグローバルインストール
 RUN npm install -g pnpm@8
