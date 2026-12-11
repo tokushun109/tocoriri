@@ -4,12 +4,12 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/interface/http/middleware"
-	"github.com/tokushun109/tku/backend/internal/interface/http/presenter"
-	"github.com/tokushun109/tku/backend/internal/interface/http/request"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseUser "github.com/tokushun109/tku/backend/internal/usecase/user"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/middleware"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/presenter"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseUser "github.com/tokushun109/tocoriri/backend/internal/usecase/user"
 )
 
 type UserHandler struct {

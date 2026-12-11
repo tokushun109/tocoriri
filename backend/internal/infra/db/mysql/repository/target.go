@@ -6,8 +6,8 @@ import (
 	"fmt"
 
 	"github.com/jmoiron/sqlx"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/target"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/target"
 )
 
 type TargetRepository struct {

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	usecaseTarget "github.com/tokushun109/tku/backend/internal/usecase/target"
+	usecaseTarget "github.com/tokushun109/tocoriri/backend/internal/usecase/target"
 )
 
 type CreateTargetRequest struct {

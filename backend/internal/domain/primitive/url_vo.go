@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"strings"
 
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
 )
 
 type URL string

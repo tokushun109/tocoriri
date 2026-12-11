@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/infra/config"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/config"
 )
 
 func TestNewMiddlewaresNilConfig(t *testing.T) {

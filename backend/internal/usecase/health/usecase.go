@@ -3,8 +3,8 @@ package health
 import (
 	"context"
 
-	domain "github.com/tokushun109/tku/backend/internal/domain/health"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/health"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type Usecase interface {

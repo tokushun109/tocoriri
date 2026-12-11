@@ -8,9 +8,9 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	domain "github.com/tokushun109/tku/backend/internal/domain/contact"
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
-	"github.com/tokushun109/tku/backend/internal/infra/db/mysql/mysqlutil"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/contact"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/mysqlutil"
 )
 
 type ContactRepository struct {

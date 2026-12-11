@@ -5,11 +5,11 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/tokushun109/tku/backend/internal/interface/http/presenter"
-	"github.com/tokushun109/tku/backend/internal/interface/http/request"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseTarget "github.com/tokushun109/tku/backend/internal/usecase/target"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/presenter"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseTarget "github.com/tokushun109/tocoriri/backend/internal/usecase/target"
 )
 
 type TargetHandler struct {

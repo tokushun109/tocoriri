@@ -5,13 +5,13 @@ import (
 	"errors"
 	"testing"
 
-	domainCategory "github.com/tokushun109/tku/backend/internal/domain/category"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainSalesSite "github.com/tokushun109/tku/backend/internal/domain/sales_site"
-	domainTag "github.com/tokushun109/tku/backend/internal/domain/tag"
-	domainTarget "github.com/tokushun109/tku/backend/internal/domain/target"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	domainCategory "github.com/tokushun109/tocoriri/backend/internal/domain/category"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainSalesSite "github.com/tokushun109/tocoriri/backend/internal/domain/sales_site"
+	domainTag "github.com/tokushun109/tocoriri/backend/internal/domain/tag"
+	domainTarget "github.com/tokushun109/tocoriri/backend/internal/domain/target"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 const (

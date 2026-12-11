@@ -1,10 +1,10 @@
 package presenter
 
 import (
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
-	usecaseCreator "github.com/tokushun109/tku/backend/internal/usecase/creator"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
+	usecaseCreator "github.com/tokushun109/tocoriri/backend/internal/usecase/creator"
 
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 func ToCreatorResponse(detail *usecaseCreator.CreatorDetail) *response.CreatorResponse {

@@ -9,9 +9,9 @@ import (
 	"testing"
 
 	"github.com/gorilla/mux"
-	domain "github.com/tokushun109/tku/backend/internal/domain/tag"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/shared/id"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/tag"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
 )
 
 var tagTestUUID = id.GenerateUUID()

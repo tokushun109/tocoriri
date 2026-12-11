@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type stubRepo struct {

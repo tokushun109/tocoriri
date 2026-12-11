@@ -5,7 +5,7 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	domainUser "github.com/tokushun109/tku/backend/internal/domain/user"
+	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
 )
 
 type PasswordHasherBcrypt struct{}

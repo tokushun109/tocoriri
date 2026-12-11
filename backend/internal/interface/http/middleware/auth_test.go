@@ -7,10 +7,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainSession "github.com/tokushun109/tku/backend/internal/domain/session"
-	domainUser "github.com/tokushun109/tku/backend/internal/domain/user"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainSession "github.com/tokushun109/tocoriri/backend/internal/domain/session"
+	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type stubUserUC struct {

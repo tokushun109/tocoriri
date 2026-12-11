@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/shared/id"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type stubQueryReader struct {

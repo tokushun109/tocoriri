@@ -1,7 +1,7 @@
 package di
 
 import (
-	"github.com/tokushun109/tku/backend/internal/interface/http/handler"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/handler"
 )
 
 type handlers struct {

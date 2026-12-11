@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/tokushun109/tku/backend/internal/interface/http/handler"
-	"github.com/tokushun109/tku/backend/internal/interface/http/middleware"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/handler"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/middleware"
 )
 
 func NewRouter(

@@ -4,11 +4,11 @@ import (
 	"context"
 	"strings"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainSession "github.com/tokushun109/tku/backend/internal/domain/session"
-	domainUser "github.com/tokushun109/tku/backend/internal/domain/user"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseSession "github.com/tokushun109/tku/backend/internal/usecase/session"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainSession "github.com/tokushun109/tocoriri/backend/internal/domain/session"
+	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseSession "github.com/tokushun109/tocoriri/backend/internal/usecase/session"
 )
 
 type Usecase interface {

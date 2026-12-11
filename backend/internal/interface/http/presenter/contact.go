@@ -1,9 +1,9 @@
 package presenter
 
 import (
-	domain "github.com/tokushun109/tku/backend/internal/domain/contact"
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/contact"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 func ToContactResponse(contact *domain.Contact) *response.ContactResponse {

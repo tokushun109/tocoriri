@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/infra/config"
-	"github.com/tokushun109/tku/backend/internal/infra/db/mysql"
-	"github.com/tokushun109/tku/backend/internal/interface/http/router"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/config"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/router"
 )
 
 func BuildServer() (*config.Config, http.Handler, error) {

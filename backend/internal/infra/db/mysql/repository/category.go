@@ -6,8 +6,8 @@ import (
 	"fmt"
 
 	"github.com/jmoiron/sqlx"
-	domain "github.com/tokushun109/tku/backend/internal/domain/category"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/category"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 )
 
 type CategoryRepository struct {

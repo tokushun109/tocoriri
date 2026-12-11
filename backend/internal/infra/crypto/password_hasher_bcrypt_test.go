@@ -3,7 +3,7 @@ package crypto
 import (
 	"testing"
 
-	domainUser "github.com/tokushun109/tku/backend/internal/domain/user"
+	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
 )
 
 func TestPasswordHasherBcrypt(t *testing.T) {

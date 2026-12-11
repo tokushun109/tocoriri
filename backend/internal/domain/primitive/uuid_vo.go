@@ -3,7 +3,7 @@ package primitive
 import (
 	"regexp"
 
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
 )
 
 var uuidPattern = regexp.MustCompile(`(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`)

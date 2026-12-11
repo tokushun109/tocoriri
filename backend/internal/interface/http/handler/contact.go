@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/interface/http/presenter"
-	"github.com/tokushun109/tku/backend/internal/interface/http/request"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseContact "github.com/tokushun109/tku/backend/internal/usecase/contact"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/presenter"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseContact "github.com/tokushun109/tocoriri/backend/internal/usecase/contact"
 )
 
 type ContactHandler struct {

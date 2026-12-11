@@ -5,13 +5,13 @@ import (
 	"errors"
 	"testing"
 
-	domainCategory "github.com/tokushun109/tku/backend/internal/domain/category"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainProduct "github.com/tokushun109/tku/backend/internal/domain/product"
-	domainTarget "github.com/tokushun109/tku/backend/internal/domain/target"
-	"github.com/tokushun109/tku/backend/internal/shared/id"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	domainCategory "github.com/tokushun109/tocoriri/backend/internal/domain/category"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainProduct "github.com/tokushun109/tocoriri/backend/internal/domain/product"
+	domainTarget "github.com/tokushun109/tocoriri/backend/internal/domain/target"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 type stubProductRepoForCreateImages struct {

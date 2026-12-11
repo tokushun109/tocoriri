@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
-	usecase "github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
+	usecase "github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 const (

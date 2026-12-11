@@ -3,8 +3,8 @@ package product
 import (
 	"context"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	usecaseProductQuery "github.com/tokushun109/tku/backend/internal/usecase/product/query"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
 
 const (

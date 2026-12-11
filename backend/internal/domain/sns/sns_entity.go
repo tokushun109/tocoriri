@@ -1,6 +1,6 @@
 package sns
 
-import "github.com/tokushun109/tku/backend/internal/domain/primitive"
+import "github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 
 type Sns struct {
 	id   primitive.ID

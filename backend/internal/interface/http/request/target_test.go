@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	usecaseTarget "github.com/tokushun109/tku/backend/internal/usecase/target"
+	usecaseTarget "github.com/tokushun109/tocoriri/backend/internal/usecase/target"
 )
 
 func TestParseListTargetQuery(t *testing.T) {

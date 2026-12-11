@@ -7,10 +7,10 @@ import (
 	"strings"
 
 	"github.com/jmoiron/sqlx"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/product"
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
-	"github.com/tokushun109/tku/backend/internal/infra/db/mysql/mysqlutil"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/product"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/mysqlutil"
 )
 
 type ProductRepository struct {

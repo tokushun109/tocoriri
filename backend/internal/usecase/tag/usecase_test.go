@@ -5,10 +5,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/tag"
-	"github.com/tokushun109/tku/backend/internal/shared/id"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/tag"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 var testUUID = id.GenerateUUID()

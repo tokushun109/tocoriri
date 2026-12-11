@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	usecaseCategory "github.com/tokushun109/tku/backend/internal/usecase/category"
+	usecaseCategory "github.com/tokushun109/tocoriri/backend/internal/usecase/category"
 )
 
 type CreateCategoryRequest struct {

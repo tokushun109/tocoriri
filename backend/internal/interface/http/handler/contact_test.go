@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	domain "github.com/tokushun109/tku/backend/internal/domain/contact"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/contact"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 type stubContactUC struct {

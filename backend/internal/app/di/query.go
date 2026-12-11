@@ -2,8 +2,8 @@ package di
 
 import (
 	"github.com/jmoiron/sqlx"
-	mysqlQuery "github.com/tokushun109/tku/backend/internal/infra/db/mysql/query"
-	usecaseProductQuery "github.com/tokushun109/tku/backend/internal/usecase/product/query"
+	mysqlQuery "github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/query"
+	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
 
 type queries struct {

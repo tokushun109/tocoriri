@@ -3,9 +3,9 @@ package presenter
 import (
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/target"
-	"github.com/tokushun109/tku/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/target"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
 )
 
 func TestToTargetResponse(t *testing.T) {

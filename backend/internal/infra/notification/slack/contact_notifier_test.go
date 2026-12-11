@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/infra/config"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/config"
 )
 
 const testWebhookURL = "https://hooks.example.com/services/test-webhook"

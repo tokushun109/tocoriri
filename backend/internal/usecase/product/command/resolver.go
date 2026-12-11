@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainTag "github.com/tokushun109/tku/backend/internal/domain/tag"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainTag "github.com/tokushun109/tocoriri/backend/internal/domain/tag"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 func (s *Service) resolveCategoryUUID(ctx context.Context, rawUUID string) (*string, error) {

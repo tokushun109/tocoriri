@@ -3,7 +3,7 @@ package sns
 import (
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 )
 
 func TestNewSns(t *testing.T) {

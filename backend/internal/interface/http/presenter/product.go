@@ -1,8 +1,8 @@
 package presenter
 
 import (
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	usecaseProductQuery "github.com/tokushun109/tku/backend/internal/usecase/product/query"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
 
 func ToProductResponse(product *usecaseProductQuery.Product) *response.ProductResponse {

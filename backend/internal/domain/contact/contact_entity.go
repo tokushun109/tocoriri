@@ -3,8 +3,8 @@ package contact
 import (
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
 )
 
 type Contact struct {

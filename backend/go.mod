@@ -1,4 +1,4 @@
-module github.com/tokushun109/tku/backend
+module github.com/tokushun109/tocoriri/backend
 
 go 1.26.0
 

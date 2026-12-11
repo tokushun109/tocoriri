@@ -7,10 +7,10 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	domain "github.com/tokushun109/tku/backend/internal/domain/creator"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainVO "github.com/tokushun109/tku/backend/internal/domain/vo"
-	"github.com/tokushun109/tku/backend/internal/infra/db/mysql/mysqlutil"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/creator"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainVO "github.com/tokushun109/tocoriri/backend/internal/domain/vo"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/mysqlutil"
 )
 
 type CreatorRepository struct {

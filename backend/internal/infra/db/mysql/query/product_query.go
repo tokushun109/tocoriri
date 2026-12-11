@@ -9,9 +9,9 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	dbcursor "github.com/tokushun109/tku/backend/internal/infra/db/cursor"
-	"github.com/tokushun109/tku/backend/internal/infra/db/mysql/mysqlutil"
-	usecaseProductQuery "github.com/tokushun109/tku/backend/internal/usecase/product/query"
+	dbcursor "github.com/tokushun109/tocoriri/backend/internal/infra/db/cursor"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/mysqlutil"
+	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
 
 type ProductQueryReader struct {
