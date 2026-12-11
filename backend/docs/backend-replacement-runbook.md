@@ -24,8 +24,8 @@
 
 ### Go module / import path
 
-- Go module 名は `github.com/tokushun109/tku/backend`
-- import path も `github.com/tokushun109/tku/backend/...` に統一する
+- Go module 名は `github.com/tokushun109/tocoriri/backend`
+- import path も `github.com/tokushun109/tocoriri/backend/...` に統一する
 
 ### ローカル開発
 

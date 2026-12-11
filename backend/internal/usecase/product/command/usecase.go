@@ -7,16 +7,16 @@ import (
 	"net/http"
 	"strings"
 
-	domainCategory "github.com/tokushun109/tku/backend/internal/domain/category"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainProduct "github.com/tokushun109/tku/backend/internal/domain/product"
-	domainSalesSite "github.com/tokushun109/tku/backend/internal/domain/sales_site"
-	domainSiteDetail "github.com/tokushun109/tku/backend/internal/domain/site_detail"
-	domainTag "github.com/tokushun109/tku/backend/internal/domain/tag"
-	domainTarget "github.com/tokushun109/tku/backend/internal/domain/target"
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	domainCategory "github.com/tokushun109/tocoriri/backend/internal/domain/category"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainProduct "github.com/tokushun109/tocoriri/backend/internal/domain/product"
+	domainSalesSite "github.com/tokushun109/tocoriri/backend/internal/domain/sales_site"
+	domainSiteDetail "github.com/tokushun109/tocoriri/backend/internal/domain/site_detail"
+	domainTag "github.com/tokushun109/tocoriri/backend/internal/domain/tag"
+	domainTarget "github.com/tokushun109/tocoriri/backend/internal/domain/target"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 type Usecase interface {

@@ -1,6 +1,6 @@
 package uuid
 
-import "github.com/tokushun109/tku/backend/internal/shared/id"
+import "github.com/tokushun109/tocoriri/backend/internal/shared/id"
 
 type Generator struct{}
 

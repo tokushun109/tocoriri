@@ -8,9 +8,9 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 const maxProductImageSize = 20 << 20 // 20MB

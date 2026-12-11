@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/shared/id"
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
 )
 
 func LoggingMiddleware(next http.Handler) http.Handler {

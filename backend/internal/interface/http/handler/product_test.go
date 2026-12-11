@@ -12,10 +12,10 @@ import (
 	"testing"
 
 	"github.com/gorilla/mux"
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	"github.com/tokushun109/tku/backend/internal/interface/http/middleware"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
-	usecaseProductQuery "github.com/tokushun109/tku/backend/internal/usecase/product/query"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/middleware"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
+	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
 
 type stubProductUC struct {

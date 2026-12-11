@@ -1,6 +1,6 @@
 package skill_market
 
-import "github.com/tokushun109/tku/backend/internal/domain/primitive"
+import "github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 
 type SkillMarket struct {
 	id   primitive.ID

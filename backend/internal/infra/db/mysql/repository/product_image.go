@@ -7,8 +7,8 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/product"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/product"
 )
 
 type ProductImageRepository struct {

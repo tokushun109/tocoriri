@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 func TestProductDuplicate(t *testing.T) {

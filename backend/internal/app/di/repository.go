@@ -2,7 +2,7 @@ package di
 
 import (
 	"github.com/jmoiron/sqlx"
-	mysqlRepo "github.com/tokushun109/tku/backend/internal/infra/db/mysql/repository"
+	mysqlRepo "github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/repository"
 )
 
 type repositories struct {

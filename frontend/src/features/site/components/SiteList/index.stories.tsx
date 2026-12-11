@@ -30,12 +30,12 @@ const mockSnsSites: ISite[] = [
     {
         uuid: '1',
         name: 'Instagram',
-        url: 'https://www.instagram.com/tku_handmade',
+        url: 'https://example.com/instagram/tocoriri',
     },
     {
         uuid: '2',
         name: 'Twitter',
-        url: 'https://twitter.com/tku_handmade',
+        url: 'https://example.com/twitter/tocoriri',
     },
     {
         uuid: '3',
@@ -53,12 +53,12 @@ const mockSalesSites: ISite[] = [
     {
         uuid: '5',
         name: 'minne',
-        url: 'https://minne.com/@tku-handmade',
+        url: 'https://example.com/minne/@tocoriri',
     },
     {
         uuid: '6',
         name: 'BASE',
-        url: 'https://tku-handmade.thebase.in',
+        url: 'https://example.com/base/tocoriri',
     },
 ]
 
@@ -107,12 +107,12 @@ export const ManySites: Story = {
             {
                 uuid: '8',
                 name: 'Pinterest',
-                url: 'https://www.pinterest.jp/tku_handmade',
+                url: 'https://example.com/pinterest/tocoriri',
             },
             {
                 uuid: '9',
                 name: 'Facebook',
-                url: 'https://www.facebook.com/tku.handmade',
+                url: 'https://example.com/facebook/tocoriri',
             },
         ],
         siteType: SiteType.Sns,

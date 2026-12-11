@@ -6,7 +6,7 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	"github.com/tokushun109/tku/backend/internal/infra/db/mysql/txctx"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/db/mysql/txctx"
 )
 
 type queryExecutor interface {

@@ -1,9 +1,9 @@
 package presenter
 
 import (
-	domainSession "github.com/tokushun109/tku/backend/internal/domain/session"
-	domainUser "github.com/tokushun109/tku/backend/internal/domain/user"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	domainSession "github.com/tokushun109/tocoriri/backend/internal/domain/session"
+	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 func ToCurrentUserResponse(u *domainUser.User) *response.CurrentUserResponse {

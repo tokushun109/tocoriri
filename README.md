@@ -17,7 +17,7 @@
 ## プロジェクト構成
 
 ```text
-tku/
+tocoriri/
 ├── frontend/          # Next.js フロントエンド
 ├── backend/           # Go REST API
 └── infra/             # OpenTofu によるインフラと Lambda 運用コード

@@ -1,8 +1,8 @@
 package presenter
 
 import (
-	domain "github.com/tokushun109/tku/backend/internal/domain/target"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/target"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 func ToTargetResponse(t *domain.Target) *response.TargetResponse {

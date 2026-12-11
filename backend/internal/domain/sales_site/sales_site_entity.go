@@ -1,6 +1,6 @@
 package sales_site
 
-import "github.com/tokushun109/tku/backend/internal/domain/primitive"
+import "github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 
 type SalesSite struct {
 	id   primitive.ID

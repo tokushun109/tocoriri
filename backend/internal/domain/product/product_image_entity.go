@@ -1,6 +1,6 @@
 package product
 
-import "github.com/tokushun109/tku/backend/internal/domain/primitive"
+import "github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 
 type ProductImage struct {
 	id           primitive.ID

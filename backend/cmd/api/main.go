@@ -3,8 +3,8 @@ package main
 import (
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/app/di"
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
+	"github.com/tokushun109/tocoriri/backend/internal/app/di"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
 )
 
 func main() {

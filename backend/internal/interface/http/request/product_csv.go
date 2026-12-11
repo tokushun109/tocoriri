@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 )
 
 var (

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
 )
 
 type ErrorResponse struct {

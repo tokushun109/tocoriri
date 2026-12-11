@@ -5,11 +5,11 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/tokushun109/tku/backend/internal/interface/http/presenter"
-	"github.com/tokushun109/tku/backend/internal/interface/http/request"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseSalesSite "github.com/tokushun109/tku/backend/internal/usecase/sales_site"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/presenter"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseSalesSite "github.com/tokushun109/tocoriri/backend/internal/usecase/sales_site"
 )
 
 type SalesSiteHandler struct {

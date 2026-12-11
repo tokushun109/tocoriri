@@ -1,8 +1,8 @@
 package presenter
 
 import (
-	domain "github.com/tokushun109/tku/backend/internal/domain/sales_site"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/sales_site"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 func ToSalesSiteResponse(s *domain.SalesSite) *response.SalesSiteResponse {

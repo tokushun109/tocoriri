@@ -16,9 +16,9 @@ import (
 	"github.com/saintfish/chardet"
 	"golang.org/x/net/html/charset"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 const (

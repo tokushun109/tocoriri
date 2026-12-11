@@ -4,9 +4,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseUser "github.com/tokushun109/tku/backend/internal/usecase/user"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseUser "github.com/tokushun109/tocoriri/backend/internal/usecase/user"
 )
 
 type AuthMiddleware struct {

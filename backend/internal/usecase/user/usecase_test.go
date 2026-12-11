@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainSession "github.com/tokushun109/tku/backend/internal/domain/session"
-	domainUser "github.com/tokushun109/tku/backend/internal/domain/user"
-	"github.com/tokushun109/tku/backend/internal/shared/id"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainSession "github.com/tokushun109/tocoriri/backend/internal/domain/session"
+	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 var testUUID = id.GenerateUUID()

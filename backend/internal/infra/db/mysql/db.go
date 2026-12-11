@@ -8,7 +8,7 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/jmoiron/sqlx"
 
-	"github.com/tokushun109/tku/backend/internal/infra/config"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/config"
 )
 
 var ErrNilConfig = errors.New("nil config")

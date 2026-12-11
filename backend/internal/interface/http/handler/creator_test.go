@@ -11,9 +11,9 @@ import (
 	"testing"
 
 	"github.com/gorilla/mux"
-	domain "github.com/tokushun109/tku/backend/internal/domain/creator"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	usecaseCreator "github.com/tokushun109/tku/backend/internal/usecase/creator"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/creator"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	usecaseCreator "github.com/tokushun109/tocoriri/backend/internal/usecase/creator"
 )
 
 type stubCreatorUC struct {

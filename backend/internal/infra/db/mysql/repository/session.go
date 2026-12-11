@@ -8,8 +8,8 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/session"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/session"
 )
 
 type SessionRepository struct {

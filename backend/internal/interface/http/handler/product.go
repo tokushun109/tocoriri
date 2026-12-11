@@ -9,13 +9,13 @@ import (
 	"strconv"
 
 	"github.com/gorilla/mux"
-	"github.com/tokushun109/tku/backend/internal/interface/http/middleware"
-	"github.com/tokushun109/tku/backend/internal/interface/http/presenter"
-	"github.com/tokushun109/tku/backend/internal/interface/http/request"
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
-	usecaseProductQuery "github.com/tokushun109/tku/backend/internal/usecase/product/query"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/middleware"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/presenter"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
+	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
 
 const maxProductCSVSize = 5 << 20 // 5MB

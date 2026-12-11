@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	usecaseHealth "github.com/tokushun109/tku/backend/internal/usecase/health"
+	usecaseHealth "github.com/tokushun109/tocoriri/backend/internal/usecase/health"
 )
 
 type testUsecase interface {

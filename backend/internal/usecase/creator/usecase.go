@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	domain "github.com/tokushun109/tku/backend/internal/domain/creator"
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/creator"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 const (

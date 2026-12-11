@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 )
 
 type stubHealthUC struct {

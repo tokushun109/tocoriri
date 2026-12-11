@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 const (

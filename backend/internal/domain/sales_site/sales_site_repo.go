@@ -3,7 +3,7 @@ package sales_site
 import (
 	"context"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 )
 
 type Repository interface {

@@ -1,6 +1,6 @@
 # DDD + Clean Architecture 移行方針
 
-本ドキュメントは、`tku/backend` を DDD + Clean Architecture で再構築するための合意事項をまとめたものです。
+本ドキュメントは、`tocoriri/backend` を DDD + Clean Architecture で再構築するための合意事項をまとめたものです。
 ここに記載された方針を優先し、実装中の迷いを減らします。
 
 ## 目的
@@ -11,13 +11,13 @@
 
 ## モジュール配置
 
-- `go.mod` と `go.sum` は `tku/backend` のルートに置く
+- `go.mod` と `go.sum` は `tocoriri/backend` のルートに置く
 - `internal/` は非公開パッケージの格納先（モジュールルートにはしない）
 
 ## ディレクトリ構成（確定版）
 
 ```
-tku/backend/
+tocoriri/backend/
   go.mod
   go.sum
   cmd/
@@ -510,14 +510,14 @@ func getOrCreateRequestID(r *http.Request) string {
 
 ## Docker 配置方針
 
-- `tku/backend/docker/` に集約して管理する
-- 旧 `tku/backend/api/docker` から移行した内容をベースに保守する
+- `tocoriri/backend/docker/` に集約して管理する
+- 旧構成の `backend/api/docker` から移行した内容をベースに保守する
 - 重複期間は両方のディレクトリが存在してよい
 
 ### 想定構成
 
 ```
-tku/backend/
+tocoriri/backend/
   docker/
     api/
     db/

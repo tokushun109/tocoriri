@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/shared/logger"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/logger"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type errorResp struct {

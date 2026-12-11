@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domainProduct "github.com/tokushun109/tku/backend/internal/domain/product"
-	domainSalesSite "github.com/tokushun109/tku/backend/internal/domain/sales_site"
-	domainSiteDetail "github.com/tokushun109/tku/backend/internal/domain/site_detail"
-	domainTag "github.com/tokushun109/tku/backend/internal/domain/tag"
-	"github.com/tokushun109/tku/backend/internal/shared/id"
-	"github.com/tokushun109/tku/backend/internal/usecase"
-	usecaseProduct "github.com/tokushun109/tku/backend/internal/usecase/product"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domainProduct "github.com/tokushun109/tocoriri/backend/internal/domain/product"
+	domainSalesSite "github.com/tokushun109/tocoriri/backend/internal/domain/sales_site"
+	domainSiteDetail "github.com/tokushun109/tocoriri/backend/internal/domain/site_detail"
+	domainTag "github.com/tokushun109/tocoriri/backend/internal/domain/tag"
+	"github.com/tokushun109/tocoriri/backend/internal/shared/id"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 )
 
 type stubDuplicateSource struct {

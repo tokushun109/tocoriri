@@ -3,7 +3,7 @@ package session
 import (
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 )
 
 type Session struct {

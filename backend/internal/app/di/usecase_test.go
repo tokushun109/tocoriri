@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/jmoiron/sqlx"
-	"github.com/tokushun109/tku/backend/internal/infra/config"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/config"
 )
 
 type stubTxManager struct{}

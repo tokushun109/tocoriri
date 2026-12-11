@@ -3,8 +3,8 @@ package di
 import (
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/infra/config"
-	"github.com/tokushun109/tku/backend/internal/interface/http/middleware"
+	"github.com/tokushun109/tocoriri/backend/internal/infra/config"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/middleware"
 )
 
 type middlewares struct {

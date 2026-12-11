@@ -7,8 +7,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 const (

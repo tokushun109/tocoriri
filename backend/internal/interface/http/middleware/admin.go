@@ -3,8 +3,8 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/tokushun109/tku/backend/internal/interface/http/response"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type AdminMiddleware struct{}

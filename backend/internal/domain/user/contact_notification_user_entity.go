@@ -1,6 +1,6 @@
 package user
 
-import "github.com/tokushun109/tku/backend/internal/domain/primitive"
+import "github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 
 // お問い合わせ通知の送信先ユーザー情報
 type ContactNotificationUser struct {

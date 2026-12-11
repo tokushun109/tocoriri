@@ -10,7 +10,7 @@
 
 ## プロジェクト概要
 
-ハンドメイドアクセサリー作家「tku」の商品販売サイト（`tocoriri.com`）です。
+ハンドメイドアクセサリー作家「とこりり」の商品販売サイト（`tocoriri.com`）です。
 
 - **frontend**: Next.js + TypeScript による公開サイト / 管理画面
 - **backend**: Go 製 REST API
@@ -20,7 +20,7 @@
 ## リポジトリ構成
 
 ```text
-tku/
+tocoriri/
 ├── frontend/   # Next.js アプリ
 ├── backend/    # Go API
 └── infra/      # 定期実行タスクなどの IaC

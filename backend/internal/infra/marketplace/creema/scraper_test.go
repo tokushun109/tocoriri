@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 func TestNewScraperUsesHTTP1WithHTTP2CapableServer(t *testing.T) {

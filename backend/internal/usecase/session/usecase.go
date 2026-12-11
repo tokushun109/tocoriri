@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/tokushun109/tku/backend/internal/domain/primitive"
-	domain "github.com/tokushun109/tku/backend/internal/domain/session"
-	"github.com/tokushun109/tku/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
+	domain "github.com/tokushun109/tocoriri/backend/internal/domain/session"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase"
 )
 
 type Usecase interface {
