@@ -8,6 +8,7 @@ import (
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 	usecaseContact "github.com/tokushun109/tocoriri/backend/internal/usecase/contact"
 )
 
@@ -26,6 +27,10 @@ func (h *ContactHandler) List(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if err := audit.Commit(r.Context(), 1); err != nil {
+		response.WriteAppError(w, err)
+		return
+	}
 	res := presenter.ToContactResponses(list)
 	response.WriteJSON(w, http.StatusOK, res)
 }

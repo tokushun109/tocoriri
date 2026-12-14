@@ -38,6 +38,17 @@ jobs:
 
   backend:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_DATABASE: audit_test
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=20
     defaults:
       run:
         working-directory: ./backend
@@ -58,7 +69,9 @@ jobs:
             exit 1
           fi
       - run: go build ./...
-      - run: go test ./...
+      - run: go test -race ./...
+        env:
+          AUDIT_TEST_ADDR: 127.0.0.1:${{ job.services.mysql.ports[3306] }}
 
   lambda:
     runs-on: ubuntu-latest

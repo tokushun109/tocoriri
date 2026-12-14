@@ -7,6 +7,7 @@ import (
 
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 )
 
 type OriginMiddleware struct {
@@ -43,6 +44,7 @@ func (m *OriginMiddleware) RequireTrustedOrigin(next http.Handler) http.Handler 
 		}
 
 		if requestOrigin == "" || !m.isAllowedOrigin(requestOrigin) {
+			audit.Reason(r.Context(), "origin")
 			response.WriteAppError(w, usecase.NewAppError(usecase.ErrForbidden))
 			return
 		}

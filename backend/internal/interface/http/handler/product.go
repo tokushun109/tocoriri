@@ -14,6 +14,7 @@ import (
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 	usecaseProduct "github.com/tokushun109/tocoriri/backend/internal/usecase/product"
 	usecaseProductQuery "github.com/tokushun109/tocoriri/backend/internal/usecase/product/query"
 )
@@ -116,6 +117,10 @@ func (h *ProductHandler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if err := audit.Commit(r.Context(), 1); err != nil {
+		response.WriteAppError(w, err)
+		return
+	}
 	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write(csvBuffer.Bytes())
@@ -147,6 +152,9 @@ func (h *ProductHandler) Get(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if op := audit.Current(r.Context()); op != nil && !product.IsActive && authUser.IsAdmin {
+		op.Action = "private_product"
+	}
 	res := presenter.ToProductResponse(product)
 	response.WriteJSON(w, http.StatusOK, res)
 }
@@ -164,6 +172,9 @@ func (h *ProductHandler) Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if op := audit.Current(r.Context()); op != nil {
+		op.Target = createdProductUUID.Value()
+	}
 	res := response.CreateProductResponse{
 		UUID: createdProductUUID.Value(),
 	}

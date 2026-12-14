@@ -6,6 +6,7 @@ import (
 
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 	usecaseUser "github.com/tokushun109/tocoriri/backend/internal/usecase/user"
 )
 
@@ -60,6 +61,7 @@ func (m *AuthMiddleware) authenticate(r *http.Request) (AuthenticatedUser, error
 		return AuthenticatedUser{}, usecase.NewAppError(usecase.ErrUnauthorized)
 	}
 
+	audit.Identity(r.Context(), user.UUID().Value(), user.IsAdmin())
 	return AuthenticatedUser{
 		UUID:         user.UUID().Value(),
 		Name:         user.Name().Value(),

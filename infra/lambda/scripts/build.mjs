@@ -7,7 +7,7 @@ import { resolveNodeRuntime } from './runtime-version.mjs'
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)))
 const distDir = join(rootDir, 'dist')
-const handlers = ['warmup', 'health-check']
+const handlers = ['warmup', 'health-check', 'security-monitor']
 const nodeTarget = resolveNodeRuntime(
   readFileSync(join(rootDir, '../../.tool-versions'), 'utf8'),
   readFileSync(join(rootDir, '../opentofu/aws-runtime.tf'), 'utf8'),

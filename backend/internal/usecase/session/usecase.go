@@ -7,6 +7,7 @@ import (
 	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 	domain "github.com/tokushun109/tocoriri/backend/internal/domain/session"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 )
 
 type Usecase interface {
@@ -31,6 +32,9 @@ func (s *Service) Validate(ctx context.Context, token string) error {
 }
 
 func (s *Service) Resolve(ctx context.Context, token string) (*domain.Session, error) {
+	if token == "" {
+		audit.Reason(ctx, "missing_session")
+	}
 	uuid, err := parseToken(token)
 	if err != nil {
 		return nil, err
@@ -46,6 +50,7 @@ func (s *Service) Resolve(ctx context.Context, token string) (*domain.Session, e
 		return nil, usecase.NewAppError(usecase.ErrUnauthorized)
 	}
 	if s.ttl > 0 && s.clock.Now().After(sess.CreatedAt().Add(s.ttl)) {
+		audit.Reason(ctx, "expired_session")
 		if err := s.repo.DeleteByUUID(ctx, uuid); err != nil {
 			return nil, usecase.NewAppErrorWithMessage(usecase.ErrInternal, err.Error())
 		}

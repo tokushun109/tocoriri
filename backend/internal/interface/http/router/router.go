@@ -6,6 +6,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/handler"
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/middleware"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 )
 
 func NewRouter(
@@ -26,11 +27,13 @@ func NewRouter(
 	origin *middleware.OriginMiddleware,
 	logging func(http.Handler) http.Handler,
 	cors func(http.Handler) http.Handler,
+	store audit.Recorder,
 ) http.Handler {
 	r := mux.NewRouter().StrictSlash(true)
 	r.Use(logging)
+	observe := func(h http.Handler) http.Handler { return middleware.Observe(store, h) }
 	requireAdmin := func(hf http.HandlerFunc) http.Handler {
-		return auth.RequireSession(origin.RequireTrustedOrigin(admin.RequireAdmin(http.HandlerFunc(hf))))
+		return observe(auth.RequireSession(origin.RequireTrustedOrigin(admin.RequireAdmin(http.HandlerFunc(hf)))))
 	}
 
 	// health check
@@ -82,7 +85,7 @@ func NewRouter(
 	r.HandleFunc("/api/carousel_image", productHandler.ListCarousel).Methods(http.MethodGet)
 	r.HandleFunc("/api/category/product", productHandler.ListByCategory).Methods(http.MethodGet)
 	r.Handle("/api/product", requireAdmin(productHandler.List)).Methods(http.MethodGet)
-	r.Handle("/api/product/{product_uuid}", auth.OptionalSession(http.HandlerFunc(productHandler.Get))).Methods(http.MethodGet)
+	r.Handle("/api/product/{product_uuid}", observe(auth.OptionalSession(http.HandlerFunc(productHandler.Get)))).Methods(http.MethodGet)
 	r.Handle("/api/product", requireAdmin(productHandler.Create)).Methods(http.MethodPost)
 	r.Handle("/api/product/duplicate", requireAdmin(productHandler.Duplicate)).Methods(http.MethodPost)
 	r.Handle("/api/product/{product_uuid}", requireAdmin(productHandler.Update)).Methods(http.MethodPut)
@@ -101,8 +104,8 @@ func NewRouter(
 
 	// user
 	r.Handle("/api/user/me", auth.RequireSession(http.HandlerFunc(userHandler.GetCurrentUser))).Methods(http.MethodGet)
-	r.HandleFunc("/api/user/login", userHandler.Login).Methods(http.MethodPost)
-	r.Handle("/api/user/logout", auth.RequireSession(origin.RequireTrustedOrigin(http.HandlerFunc(userHandler.Logout)))).Methods(http.MethodPost)
+	r.Handle("/api/user/login", observe(http.HandlerFunc(userHandler.Login))).Methods(http.MethodPost)
+	r.Handle("/api/user/logout", observe(auth.RequireSession(origin.RequireTrustedOrigin(http.HandlerFunc(userHandler.Logout))))).Methods(http.MethodPost)
 
 	return cors(r)
 }

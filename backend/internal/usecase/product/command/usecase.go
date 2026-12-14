@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
+
 	domainCategory "github.com/tokushun109/tocoriri/backend/internal/domain/category"
 	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 	domainProduct "github.com/tokushun109/tocoriri/backend/internal/domain/product"
@@ -451,7 +453,7 @@ func (s *Service) Delete(ctx context.Context, productUUID string) error {
 		if !deleted {
 			return usecase.ErrNotFound
 		}
-		return nil
+		return audit.Commit(txCtx, 1)
 	}); err != nil {
 		if errors.Is(err, usecase.ErrNotFound) {
 			return usecase.NewAppError(usecase.ErrNotFound)
@@ -478,7 +480,9 @@ func (s *Service) UploadCSV(ctx context.Context, rows []usecaseProduct.ProductCS
 		categoryCache := make(map[string]*domainCategory.Category)
 		targetCache := make(map[string]*domainTarget.Target)
 
+		affected := map[string]struct{}{}
 		for _, row := range normalizedRows {
+			affected[row.uuid] = struct{}{}
 			productUUID, err := primitive.NewUUID(row.uuid)
 			if err != nil {
 				return fmt.Errorf("product uuid is invalid: uuid=%s: %w", row.uuid, usecase.ErrInvalidInput)
@@ -538,7 +542,7 @@ func (s *Service) UploadCSV(ctx context.Context, rows []usecaseProduct.ProductCS
 			}
 		}
 
-		return nil
+		return audit.Commit(txCtx, len(affected))
 	}); err != nil {
 		if errors.Is(err, usecase.ErrInvalidInput) ||
 			errors.Is(err, domainCategory.ErrInvalidName) ||
