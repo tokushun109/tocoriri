@@ -1,6 +1,6 @@
 # 管理APIの監査とセキュリティ通知
 
-初期状態では監査と配信は無効。OpenTofuの `security_monitor` も未指定なら監視用リソースを追加しない。コードをマージしただけでは通知は届かない。
+初期状態では監査と配信は無効。OpenTofuの `security_monitor` と `site_monitor_slack` が両方未指定なら監視用リソースを追加しない。コードをマージしただけでは通知は届かない。
 
 ## 通知が来たら
 
@@ -41,11 +41,11 @@
 ## 導入手順
 
 1. 承認後に golang-migrate で 000031 を適用する。機能停止状態で全台を更新し、旧版が混在したまま有効化しない。監査開始前に作成されたセッションには追跡IDがない。
-2. 外部監視は別途費用と構成の承認を得る。infra/lambda で pnpm build を実行し、security-monitor のZIPを既存health-checkアーカイブバケットの固有キー tku/security-monitor/ 配下に配置する。既存の毎時チェックを置換しない。security_monitor に archive_key、監視担当が受信する operator_topic_arn、enabled=false を指定し、plan、レビュー、承認後のapply、検証の順で関数を用意する。SNSの購読とCloudWatchからの配信権限を確認する。
-3. probe に SECURITY_HEALTH_URL（対象APIのHTTPSの /api/security/health）、SECURITY_MONITOR_TOKEN、SECURITY_EXPECTED_MODE（audit または alerts）を設定する。notify には LINE_HEALTH_CHECK_TOKEN と LINE_HEALTH_CHECK_USER_ID を設定する。相互の資格情報は渡さない。
-4. 監査のみで起動し、外部監視を同じ承認手順で enabled=true にする。終日1分ごとに認証付きで状態を確認する。APIが応答不能、DB異常、モード不一致、処理の最終成功から180秒超、判定・配信の5分超の滞留、要調査、提供終了記録の欠落を確認する。監査保存エラーは発生プロセスで5分間異常として扱う。複数台のうち別の台を確認した場合や再起動直後に見逃す可能性があるため、Railwayの audit save failed と security worker failed も確認する。
-5. CloudWatchのErrorsと定期実行欠測をLINEと別経路のSNSへ通知する。LINE関数の失敗はSNSで確認する。アラームの判定・配信には遅延がある。確認処理の正常はSlackへの実到達を保証しない。通知がない時期のWebhook失効は実送信まで検知できない。
-6. 通常の削除・拒否件数を確認後、配信を有効化し期待モードも alerts に変える。承認したテスト操作と監査記録、Slack到達（正常時1分以内が目標）、LINE・SNSの異常通知と復旧、滞留なしを確認する。監査のみの期間の操作は遡って配信しない。運用担当が1週間後に件数と誤報を評価する。
+2. [AWS監視の導入手順](../../infra/opentofu/site-monitor.md)に従い、専用SNS、Amazon Qと probe を準備する。管理APIの専用Webhookも同じ非公開Slack「サイト監視」に接続する。
+3. probe に SECURITY_HEALTH_URL（対象APIのHTTPSの /api/security/health）、SECURITY_MONITOR_TOKEN、SECURITY_EXPECTED_MODE（audit または alerts）を設定する。Webhookは管理APIだけに設定する。
+4. 監査のみで起動し、外部監視を承認後に security_monitor.enabled=true にする。正常を確認してから site_monitor_slack.probe_actions=true にする。終日1分ごとに認証付きで状態を確認する。APIが応答不能、DB異常、モード不一致、処理の最終成功から180秒超、判定・配信の5分超の滞留、要調査、提供終了記録の欠落を確認する。監査保存エラーは発生プロセスで5分間異常として扱う。複数台のうち別の台を確認した場合や再起動直後に見逃す可能性があるため、Railwayの audit save failed と security worker failed も確認する。
+5. CloudWatchのErrorsと定期実行欠測を専用SNSとAmazon Q経由で同じSlackに通知する。Slack停止時は即時通知が届かないため、AWSのアラーム履歴・配信記録と監査記録を照合する。アラームの判定・配信には遅延がある。確認処理の正常はSlackへの実到達を保証しない。通知がない時期のWebhook失効は実送信まで検知できない。
+6. 通常の削除・拒否件数を確認後、配信を有効化し期待モードも alerts に変える。承認したテスト操作と監査記録、Slack到達（正常時1分以内が目標）、AWS経由の異常・復旧のSlack到達と履歴、滞留なしを確認する。監査のみの期間の操作は遡って配信しない。運用担当が1週間後に件数と誤報を評価する。
 
 ## 保留・復旧
 

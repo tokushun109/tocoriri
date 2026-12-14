@@ -37,7 +37,10 @@ pnpm build
 - **warmup**
   - フロントエンドの応答性維持を目的に定期実行する
 - **health-check**
-  - API の生存確認を目的に定期実行する
+  - API_HEALTH_URL（HTTPS の /api/health_check）で API・DB を確認する。日本時間 6〜20 時の毎時に実行する。
+- **security-monitor**
+  - 監査開始後に probe で監査・配信状態を終日毎分確認する。
+  - 両関数の異常・復旧は CloudWatch → 専用 SNS → Amazon Q → 非公開 Slack の順で通知する。初期状態は無効。[切り替えと復旧手順](opentofu/site-monitor.md)を参照。
 
 ### EventBridge
 
