@@ -5,6 +5,7 @@ import (
 
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 )
 
 type AdminMiddleware struct{}
@@ -21,6 +22,7 @@ func (m *AdminMiddleware) RequireAdmin(next http.Handler) http.Handler {
 			return
 		}
 		if !authUser.IsAdmin {
+			audit.Reason(r.Context(), "role")
 			response.WriteAppError(w, usecase.NewAppError(usecase.ErrForbidden))
 			return
 		}

@@ -10,6 +10,7 @@ import (
 )
 
 type Config struct {
+	Security                   Security
 	Port                       string
 	Env                        string
 	APIBaseURL                 string
@@ -52,7 +53,12 @@ func Load() (*Config, error) {
 	if err != nil {
 		return nil, fmt.Errorf("invalid SESSION_TTL: %w", err)
 	}
+	sec, err := loadSecurity()
+	if err != nil {
+		return nil, err
+	}
 	cfg := &Config{
+		Security:                   sec,
 		Port:                       port,
 		Env:                        env,
 		APIBaseURL:                 apiBaseURL,

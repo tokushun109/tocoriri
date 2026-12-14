@@ -6,10 +6,11 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-
 	"github.com/tokushun109/tocoriri/backend/internal/domain/primitive"
 	domain "github.com/tokushun109/tocoriri/backend/internal/domain/session"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 )
 
 type SessionRepository struct {
@@ -23,6 +24,9 @@ func NewSessionRepository(db *sqlx.DB) *SessionRepository {
 func (r *SessionRepository) Create(ctx context.Context, s *domain.Session) (*domain.Session, error) {
 	executor := getExecutor(ctx, r.db)
 
+	if op := audit.Current(ctx); op != nil {
+		op.Trace = uuid.NewString()
+	}
 	_, err := executor.ExecContext(
 		ctx,
 		`INSERT INTO session (uuid, user_uuid, created_at)
@@ -37,6 +41,11 @@ func (r *SessionRepository) Create(ctx context.Context, s *domain.Session) (*dom
 		return nil, err
 	}
 
+	if op := audit.Current(ctx); op != nil {
+		if _, err := executor.ExecContext(ctx, "UPDATE session SET audit_trace=? WHERE uuid=?", op.Trace, s.UUID().Value()); err != nil {
+			return nil, err
+		}
+	}
 	var row struct {
 		ID        uint      `db:"id"`
 		UUID      string    `db:"uuid"`
@@ -60,26 +69,28 @@ func (r *SessionRepository) Create(ctx context.Context, s *domain.Session) (*dom
 }
 
 func (r *SessionRepository) FindByUUID(ctx context.Context, uuid primitive.UUID) (*domain.Session, error) {
-	type row struct {
+	var rrow struct {
 		ID        uint      `db:"id"`
 		UUID      string    `db:"uuid"`
 		UserUUID  string    `db:"user_uuid"`
 		CreatedAt time.Time `db:"created_at"`
+		Trace     string    `db:"audit_trace"`
 	}
-	var rrow row
-	err := getExecutor(ctx, r.db).GetContext(
-		ctx,
-		&rrow,
-		`SELECT s.id, s.uuid, s.user_uuid, s.created_at
-		 FROM session s
-		 WHERE s.uuid = ?`,
-		uuid.Value(),
-	)
+	// 無効時は移行前のスキーマでも稼働できる。
+	columns := "s.id, s.uuid, s.user_uuid, s.created_at"
+	op := audit.Current(ctx)
+	if op != nil {
+		columns += ", COALESCE(s.audit_trace,'') AS audit_trace"
+	}
+	err := getExecutor(ctx, r.db).GetContext(ctx, &rrow, "SELECT "+columns+" FROM session s WHERE s.uuid = ?", uuid.Value())
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
 		}
 		return nil, err
+	}
+	if op != nil {
+		op.Trace = rrow.Trace
 	}
 	sess, err := domain.Rebuild(rrow.ID, rrow.UUID, rrow.UserUUID, rrow.CreatedAt)
 	if err != nil {
@@ -100,4 +111,17 @@ func (r *SessionRepository) DeleteByUserUUID(ctx context.Context, userUUID primi
 		userUUID.Value(),
 	)
 	return err
+}
+
+// RevokeTrace は運用担当が指定したログインだけを失効する。再ログイン後は何も消さない。
+func (r *SessionRepository) RevokeTrace(ctx context.Context, account, trace string) (bool, error) {
+	if account == "" || trace == "" {
+		return false, nil
+	}
+	res, err := getExecutor(ctx, r.db).ExecContext(ctx, "DELETE FROM session WHERE user_uuid=? AND audit_trace=?", account, trace)
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n == 1, err
 }

@@ -8,6 +8,7 @@ import (
 	domainSession "github.com/tokushun109/tocoriri/backend/internal/domain/session"
 	domainUser "github.com/tokushun109/tocoriri/backend/internal/domain/user"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 	usecaseSession "github.com/tokushun109/tocoriri/backend/internal/usecase/session"
 )
 
@@ -48,6 +49,7 @@ func New(
 }
 
 func (s *Service) Login(ctx context.Context, email string, password string) (*domainSession.Session, error) {
+	audit.Reason(ctx, "input")
 	trimmedEmail := strings.TrimSpace(email)
 	if trimmedEmail == "" || password == "" {
 		return nil, usecase.NewAppError(usecase.ErrUnauthorized)
@@ -62,14 +64,17 @@ func (s *Service) Login(ctx context.Context, email string, password string) (*do
 		return nil, usecase.NewAppErrorWithMessage(usecase.ErrInternal, err.Error())
 	}
 	if u == nil {
+		audit.Unknown(ctx, trimmedEmail)
 		return nil, usecase.NewAppError(usecase.ErrUnauthorized)
 	}
 
+	audit.Identity(ctx, u.UUID().Value(), u.IsAdmin())
 	ok, err := s.passwordHasher.Verify(password, u.PasswordHash())
 	if err != nil {
 		return nil, usecase.NewAppErrorWithMessage(usecase.ErrInternal, err.Error())
 	}
 	if !ok {
+		audit.Reason(ctx, "credentials")
 		return nil, usecase.NewAppError(usecase.ErrUnauthorized)
 	}
 
@@ -85,7 +90,7 @@ func (s *Service) Login(ctx context.Context, email string, password string) (*do
 			return err
 		}
 		sess = createdSession
-		return nil
+		return audit.Commit(txCtx, 1)
 	}); err != nil {
 		return nil, usecase.NewAppErrorWithMessage(usecase.ErrInternal, err.Error())
 	}

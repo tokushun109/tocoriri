@@ -9,6 +9,7 @@ import (
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/request"
 	"github.com/tokushun109/tocoriri/backend/internal/interface/http/response"
 	"github.com/tokushun109/tocoriri/backend/internal/usecase"
+	"github.com/tokushun109/tocoriri/backend/internal/usecase/audit"
 	usecaseUser "github.com/tokushun109/tocoriri/backend/internal/usecase/user"
 )
 
@@ -21,6 +22,7 @@ func NewUserHandler(userUC usecaseUser.Usecase) *UserHandler {
 }
 
 func (h *UserHandler) Login(w http.ResponseWriter, r *http.Request) {
+	audit.Reason(r.Context(), "input")
 	var req request.LoginUserRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		response.WriteAppError(w, usecase.NewAppError(usecase.ErrInvalidInput))
