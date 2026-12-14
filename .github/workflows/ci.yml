@@ -116,6 +116,8 @@ jobs:
         run: tofu init -backend=false
       - name: Validate configuration
         run: tofu validate
+      - name: Test site monitoring with mock providers
+        run: tofu test -filter=tests/site-monitor.tftest.hcl
       - name: Initialize bootstrap configuration without a remote backend
         run: tofu -chdir=bootstrap init -backend=false
       - name: Validate bootstrap configuration
