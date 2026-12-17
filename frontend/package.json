@@ -105,7 +105,7 @@
             "next>sharp": "0.35.5",
             "storybook>@vitest/mocker": "4.1.12",
             "@storybook/react-vite@9.1.21>@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1",
-            "vite@>=7.0.0 <7.3.7": "7.3.7",
+            "vite@>=7.0.0 <7.3.7": "7.3.8",
             "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
             "terser@>=5.0.0 <5.51.3": "5.51.3",
             "postcss@>=8.0.0 <8.5.23": "8.5.31",
