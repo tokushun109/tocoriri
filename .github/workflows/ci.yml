@@ -11,7 +11,7 @@ jobs:
         working-directory: ./frontend
     steps:
       - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
         with:
           version: 10
       - name: Read Node.js version
@@ -80,7 +80,7 @@ jobs:
         working-directory: ./infra/lambda
     steps:
       - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
         with:
           version: 10
       - name: Read Node.js version
@@ -107,7 +107,7 @@ jobs:
         working-directory: ./infra/opentofu
     steps:
       - uses: actions/checkout@v6
-      - uses: opentofu/setup-opentofu@v1
+      - uses: opentofu/setup-opentofu@v2
         with:
           tofu_version: "1.12.0"
       - name: Check formatting
@@ -134,7 +134,7 @@ jobs:
         working-directory: ./infra/opentofu
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
-      - uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
           tofu_version: "1.12.0"
       - name: Configure AWS credentials
