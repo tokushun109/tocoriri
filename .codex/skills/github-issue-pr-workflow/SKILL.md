@@ -1,6 +1,6 @@
 ---
 name: github-issue-pr-workflow
-description: Use this skill when the user asks Codex to handle a repository task end-to-end through GitHub: create an issue from the request, create or switch to a branch, implement the change, open a pull request with an appropriate Japanese description, wait for or fetch PR review feedback, decide a response plan, apply fixes, and push updates.
+description: "Use this skill when the user asks Codex to handle a repository task end-to-end through GitHub: create an issue from the request, create or switch to a branch, implement the change, open a pull request with an appropriate Japanese description, wait for or fetch PR review feedback, decide a response plan, apply fixes, and push updates."
 ---
 
 # GitHub Issue PR Workflow
@@ -13,7 +13,8 @@ Use it when the user wants work managed through GitHub rather than only local ed
 
 ## Required Context
 
-- Read `AGENTS.md` and the relevant `CLAUDE.md` files before editing.
+- Read the root and applicable directory `AGENTS.md` files and follow their links to the development guides before editing.
+- Follow the approval boundaries in the root guide. Confirm the scope of each external action, including issue creation, pushes, PRs and review replies, before acting. Stop at the requested endpoint.
 - Inspect `git status --short` before changes. Do not overwrite unrelated user changes.
 - Prefer GitHub MCP tools when available. Otherwise use `gh` CLI. If neither is authenticated, stop after local preparation and explain the blocker.
 - Use Japanese for user-facing updates, issue bodies, PR descriptions, and commit messages unless the repository convention says otherwise.
@@ -39,16 +40,16 @@ If the request is ambiguous enough that implementation would be risky, ask one c
 2. Create a branch named from the issue, for example `issue-123-fix-product-image-upload`.
 3. If an appropriate branch already exists, switch to it after checking it is not carrying unrelated work.
 
-Do not use destructive git commands. Avoid force-push unless the user explicitly approves it.
+Do not use destructive git commands. Do not force-push or rewrite history.
 
 ### 3. Implement
 
 1. Make the smallest coherent change that satisfies the issue.
 2. Follow the repository guides:
-   - Root: `AGENTS.md`, `CLAUDE.md`
-   - Frontend: `frontend/CLAUDE.md`
-   - Backend: `backend/CLAUDE.md`
-   - Infra: `infra/CLAUDE.md`
+   - Root: `AGENTS.md`
+   - Frontend: `frontend/AGENTS.md`
+   - Backend: `backend/AGENTS.md`
+   - Infra: `infra/AGENTS.md`
 3. Keep commits focused. Do not include `.gitignore` targets, secrets, build artifacts, or local editor settings.
 4. Run targeted tests, lint, build, or type checks proportional to the change.
 
@@ -71,12 +72,12 @@ When a change spans frontend/backend/infra, validate each touched area enough to
 
 ## リスクとロールバック
 
-## 参照資料（関連する CLAUDE.md 節、Issue など）
+## 参照資料（関連する AGENTS.md 節、Issue など）
 
-Closes #<issue-number>
+Refs #<issue-number>
 ```
 
-4. Include exact validation commands and results. If a check could not be run, say why.
+4. Use `Closes` only when closing the issue on merge is authorized. Include exact validation commands and results. If a check could not be run, say why.
 
 ### 5. Review Handling
 
@@ -90,8 +91,8 @@ When the user says reviews are available, or asks Codex to continue after review
    - Ask the reviewer for clarification
 4. Apply accepted fixes locally.
 5. Re-run relevant validation.
-6. Commit and push the updates.
-7. Reply to resolved review threads when the tool surface supports it.
+6. Commit and push the updates only within the approved scope.
+7. Reply to resolved review threads only when authorized and supported.
 
 For detailed triage guidance, read `.codex/skills/github-issue-pr-workflow/references/review-response.md` only when review feedback exists.
 
@@ -114,6 +115,8 @@ gh pr checks
 Keep temporary PR body files outside committed changes or remove them before finishing.
 
 ## Done Criteria
+
+Apply these criteria to the authorized steps only.
 
 - Issue exists and is linked from the PR.
 - Branch is pushed.
