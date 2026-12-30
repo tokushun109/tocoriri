@@ -40,7 +40,7 @@
 
 ### ガイド類
 
-- `backend/CLAUDE.md` を新構成向けに作り直す
+- `backend/DEVELOPMENT.md` を新構成向けに作り直す
 - `backend/docs/` 配下の設計メモは `backend` 基準のパス表記へ更新する
 
 ## Railway で手作業が必要な項目
@@ -79,4 +79,4 @@ go test ./...
 ## 備考
 
 - root 直下の `.backup/` は作業用退避ディレクトリであり、Git 管理対象外
-- 追加の運用メモは `backend/CLAUDE.md` と `backend/docs/` を参照する
+- 追加の運用メモは `backend/DEVELOPMENT.md` と `backend/docs/` を参照する
